@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Pianta della sala · Tavoli</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1565C0}a:hover{color:#0D47A1}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F4F6; font-family: Inter, sans-serif; color: #111827; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="background: #1F2937; padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<button aria-label="Indietro" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #374151; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-size: 19px; font-weight: 700; color: #FFFFFF">Pianta della sala</h1>
+<p style="margin: 0; font-size: 12.5px; color: #9CA3AF">I tavoli che hai nel locale, con misure e posti</p>
+</div>
+</div>
+<nav aria-label="Sezioni" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #374151; padding: 4px; border-radius: 12px">
+<button style="height: 38px; border: none; border-radius: 9px; background: transparent; color: #D1D5DB; font: 600 13px Inter, sans-serif">Sala</button>
+<button style="height: 38px; border: none; border-radius: 9px; background: #FFFFFF; color: #111827; font: 700 13px Inter, sans-serif">Tavoli</button>
+<button style="height: 38px; border: none; border-radius: 9px; background: transparent; color: #D1D5DB; font: 600 13px Inter, sans-serif">Disponi</button>
+<button style="height: 38px; border: none; border-radius: 9px; background: transparent; color: #D1D5DB; font: 600 13px Inter, sans-serif">Salvate</button>
+</nav>
+</header>
+
+<main style="flex: 1; overflow: hidden; padding: 12px 14px 0; display: flex; flex-direction: column; gap: 10px">
+
+<div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; color: #1E3A8A">In totale hai <strong>20 tavoli</strong> per <strong>88 posti</strong> normali. Le sedie si disegnano da sole: 45 cm di profondità, 60 cm di larghezza a persona.</div>
+
+<article style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 12px; display: flex; gap: 12px; align-items: center">
+<svg width="64" height="64" viewBox="-60 -60 200 200" role="img" aria-label="Tavolo quadrato con 4 sedie"><rect x="-45" y="15" width="35" height="50" rx="8" fill="#CBD5E1"/><rect x="90" y="15" width="35" height="50" rx="8" fill="#CBD5E1"/><rect x="15" y="-45" width="50" height="35" rx="8" fill="#CBD5E1"/><rect x="15" y="90" width="50" height="35" rx="8" fill="#CBD5E1"/><rect x="0" y="0" width="80" height="80" rx="6" fill="#FFFFFF" stroke="#1F2937" stroke-width="6"/></svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 15px; font-weight: 700">Quadrato</div>
+<div style="font-size: 12.5px; color: #4B5563">80 × 80 cm · 4 posti</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-size: 11px; color: #4B5563">ne ho</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button aria-label="Uno in meno" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; font: 700 18px Inter, sans-serif; color: #374151">−</button>
+<span style="min-width: 28px; text-align: center; font-size: 17px; font-weight: 800">10</span>
+<button aria-label="Uno in più" style="width: 36px; height: 36px; border-radius: 10px; border: none; background: #1565C0; font: 700 18px Inter, sans-serif; color: #FFFFFF">+</button>
+</div>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 12px; display: flex; gap: 12px; align-items: center">
+<svg width="64" height="64" viewBox="-60 -40 280 200" role="img" aria-label="Tavolo rettangolare con 6 sedie"><rect x="15" y="-45" width="50" height="35" rx="8" fill="#CBD5E1"/><rect x="95" y="-45" width="50" height="35" rx="8" fill="#CBD5E1"/><rect x="15" y="90" width="50" height="35" rx="8" fill="#CBD5E1"/><rect x="95" y="90" width="50" height="35" rx="8" fill="#CBD5E1"/><rect x="-45" y="15" width="35" height="50" rx="8" fill="#CBD5E1"/><rect x="170" y="15" width="35" height="50" rx="8" fill="#CBD5E1"/><rect x="0" y="0" width="160" height="80" rx="6" fill="#FFFFFF" stroke="#1F2937" stroke-width="6"/></svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 15px; font-weight: 700">Rettangolare</div>
+<div style="font-size: 12.5px; color: #4B5563">160 × 80 cm · 6 posti</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-size: 11px; color: #4B5563">ne ho</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button aria-label="Uno in meno" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; font: 700 18px Inter, sans-serif; color: #374151">−</button>
+<span style="min-width: 28px; text-align: center; font-size: 17px; font-weight: 800">4</span>
+<button aria-label="Uno in più" style="width: 36px; height: 36px; border-radius: 10px; border: none; background: #1565C0; font: 700 18px Inter, sans-serif; color: #FFFFFF">+</button>
+</div>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 12px; display: flex; gap: 12px; align-items: center">
+<svg width="64" height="64" viewBox="-70 -70 230 230" role="img" aria-label="Tavolo tondo con 4 sedie"><rect x="20" y="-55" width="50" height="35" rx="8" fill="#CBD5E1"/><rect x="20" y="110" width="50" height="35" rx="8" fill="#CBD5E1"/><rect x="-55" y="20" width="35" height="50" rx="8" fill="#CBD5E1"/><rect x="110" y="20" width="35" height="50" rx="8" fill="#CBD5E1"/><circle cx="45" cy="45" r="45" fill="#FFFFFF" stroke="#1F2937" stroke-width="6"/></svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 15px; font-weight: 700">Tondo</div>
+<div style="font-size: 12.5px; color: #4B5563">Ø 90 cm · 4 posti</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-size: 11px; color: #4B5563">ne ho</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button aria-label="Uno in meno" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; font: 700 18px Inter, sans-serif; color: #374151">−</button>
+<span style="min-width: 28px; text-align: center; font-size: 17px; font-weight: 800">6</span>
+<button aria-label="Uno in più" style="width: 36px; height: 36px; border-radius: 10px; border: none; background: #1565C0; font: 700 18px Inter, sans-serif; color: #FFFFFF">+</button>
+</div>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1.5px solid #1565C0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 700; color: #1565C0">Nuovo tipo di tavolo</div>
+<div role="radiogroup" aria-label="Forma" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px">
+<button role="radio" aria-checked="false" style="height: 40px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #374151">Quadrato</button>
+<button role="radio" aria-checked="true" style="height: 40px; border-radius: 10px; border: 2px solid #1565C0; background: #EFF6FF; font: 700 13px Inter, sans-serif; color: #1565C0">Rettangolo</button>
+<button role="radio" aria-checked="false" style="height: 40px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #374151">Tondo</button>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #4B5563">Lunghezza cm<input value="200" inputmode="numeric" style="height: 40px; border-radius: 10px; border: 1px solid #9CA3AF; text-align: center; font: 700 15px Inter, sans-serif; color: #111827"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #4B5563">Larghezza cm<input value="90" inputmode="numeric" style="height: 40px; border-radius: 10px; border: 1px solid #9CA3AF; text-align: center; font: 700 15px Inter, sans-serif; color: #111827"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #4B5563">Posti<input value="8" inputmode="numeric" style="height: 40px; border-radius: 10px; border: 1px solid #9CA3AF; text-align: center; font: 700 15px Inter, sans-serif; color: #111827"></label>
+</div>
+<p style="margin: 0; font-size: 12px; color: #4B5563">L'app propone 8 posti (3 + 3 sui lati lunghi, 1 per testata). Puoi cambiarli.</p>
+</article>
+</main>
+
+<footer style="padding: 10px 14px 14px; display: flex; gap: 8px; background: #FFFFFF; border-top: 1px solid #E5E7EB; margin-top: 10px">
+<button style="flex: 1; height: 50px; border: none; border-radius: 12px; background: #455A64; color: #FFFFFF; font: 700 14px Inter, sans-serif">ANNULLA</button>
+<button style="flex: 1.4; height: 50px; border: none; border-radius: 12px; background: #2E7D32; color: #FFFFFF; font: 700 14px Inter, sans-serif">AGGIUNGI TAVOLO</button>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

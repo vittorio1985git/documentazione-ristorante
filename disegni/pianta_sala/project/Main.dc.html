@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Pianta della sala · Sala</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1565C0}a:hover{color:#0D47A1}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F4F6; font-family: Inter, sans-serif; color: #111827; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="background: #1F2937; padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<button aria-label="Indietro" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #374151; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-size: 19px; font-weight: 700; color: #FFFFFF">Pianta della sala</h1>
+<p style="margin: 0; font-size: 12.5px; color: #9CA3AF">La sala si disegna una volta, poi si modifica quando serve</p>
+</div>
+</div>
+<nav aria-label="Sezioni" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #374151; padding: 4px; border-radius: 12px">
+<button style="height: 38px; border: none; border-radius: 9px; background: #FFFFFF; color: #111827; font: 700 13px Inter, sans-serif">Sala</button>
+<button style="height: 38px; border: none; border-radius: 9px; background: transparent; color: #D1D5DB; font: 600 13px Inter, sans-serif">Tavoli</button>
+<button style="height: 38px; border: none; border-radius: 9px; background: transparent; color: #D1D5DB; font: 600 13px Inter, sans-serif">Disponi</button>
+<button style="height: 38px; border: none; border-radius: 9px; background: transparent; color: #D1D5DB; font: 600 13px Inter, sans-serif">Salvate</button>
+</nav>
+</header>
+
+<main style="flex: 1; overflow: hidden; padding: 12px 14px 0; display: flex; flex-direction: column; gap: 10px">
+
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 10px 10px 8px">
+<svg viewBox="-70 -70 1640 860" width="100%" role="img" aria-label="Pianta a forma di L: sala 12 per 7 metri con una zona di 3 per 3 metri in fondo a destra, bancone in alto selezionato, divanetto a sinistra, colonna al centro, porta in basso">
+<defs><pattern id="griglia" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#EEF2F7" stroke-width="3"/></pattern></defs>
+<polygon points="0,0 1200,0 1200,400 1500,400 1500,700 0,700" fill="url(#griglia)" stroke="#334155" stroke-width="14" stroke-linejoin="round"/>
+<rect x="1200" y="400" width="300" height="300" fill="#DBEAFE" fill-opacity="0.55"/>
+<text x="1350" y="560" text-anchor="middle" font-size="44" font-weight="700" fill="#1E40AF">Zona</text>
+<text x="1350" y="610" text-anchor="middle" font-size="38" fill="#1E40AF">3,00 × 3,00</text>
+<rect x="60" y="8" width="400" height="60" rx="8" fill="#FDE68A" stroke="#1565C0" stroke-width="8"/>
+<text x="260" y="50" text-anchor="middle" font-size="36" font-weight="700" fill="#78350F">Bancone</text>
+<circle cx="60" cy="38" r="16" fill="#1565C0"/><circle cx="460" cy="38" r="16" fill="#1565C0"/>
+<rect x="8" y="250" width="70" height="200" rx="14" fill="#E9D5FF" stroke="#7C3AED" stroke-width="5"/>
+<text x="43" y="350" text-anchor="middle" font-size="30" font-weight="700" fill="#5B21B6" transform="rotate(-90 43 350)">Divanetto</text>
+<rect x="620" y="330" width="40" height="40" fill="#9CA3AF" stroke="#4B5563" stroke-width="5"/>
+<text x="640" y="420" text-anchor="middle" font-size="32" fill="#374151">Colonna</text>
+<rect x="500" y="686" width="120" height="28" fill="#FFFFFF"/>
+<path d="M500 700 A120 120 0 0 1 620 580" fill="none" stroke="#94A3B8" stroke-width="5" stroke-dasharray="14 10"/>
+<text x="560" y="770" text-anchor="middle" font-size="34" fill="#475569">Porta</text>
+<text x="600" y="-26" text-anchor="middle" font-size="40" font-weight="700" fill="#334155">12,00 m</text>
+<text x="-30" y="350" text-anchor="middle" font-size="40" font-weight="700" fill="#334155" transform="rotate(-90 -30 350)">7,00 m</text>
+</svg>
+<p style="margin: 2px 4px 0; font-size: 12px; color: #4B5563">Trascina gli arredi con il dito · due dita per ruotare · tocca per le misure</p>
+</section>
+
+<section aria-labelledby="forma" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 id="forma" style="margin: 0; font-size: 12px; letter-spacing: 0.05em; color: #4B5563; font-weight: 700">FORMA DELLA SALA</h2>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div><div style="font-size: 14.5px; font-weight: 700">Sala principale</div><div style="font-size: 12.5px; color: #4B5563">12,00 × 7,00 m</div></div>
+<button style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #1565C0; font: 700 13px Inter, sans-serif">Misure</button>
+</div>
+<div style="height: 1px; background: #F3F4F6"></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div><div style="font-size: 14.5px; font-weight: 700">Zona · angolo in fondo a destra</div><div style="font-size: 12.5px; color: #4B5563">3,00 × 3,00 m · attaccata alla parete destra</div></div>
+<button style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #1565C0; font: 700 13px Inter, sans-serif">Misure</button>
+</div>
+<button style="min-height: 44px; border-radius: 10px; border: 1.5px dashed #93C5FD; background: #EFF6FF; color: #1565C0; font: 700 13.5px Inter, sans-serif">+ Aggiungi zona (angolo, nicchia, saletta)</button>
+</section>
+
+<section aria-labelledby="arredi" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 id="arredi" style="margin: 0; font-size: 12px; letter-spacing: 0.05em; color: #4B5563; font-weight: 700">ARREDI FISSI</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="padding: 7px 10px; border-radius: 999px; background: #FEF3C7; color: #78350F; font-size: 12.5px; font-weight: 600; outline: 2px solid #1565C0">Bancone 4,00 × 0,60</span>
+<span style="padding: 7px 10px; border-radius: 999px; background: #F3E8FF; color: #5B21B6; font-size: 12.5px; font-weight: 600">Divanetto 2,00 × 0,70</span>
+<span style="padding: 7px 10px; border-radius: 999px; background: #F3F4F6; color: #374151; font-size: 12.5px; font-weight: 600">Colonna 0,40 × 0,40</span>
+<span style="padding: 7px 10px; border-radius: 999px; background: #F1F5F9; color: #334155; font-size: 12.5px; font-weight: 600">Porta 1,20</span>
+</div>
+<button style="min-height: 44px; border-radius: 10px; border: 1.5px dashed #D1D5DB; background: #FFFFFF; color: #374151; font: 700 13.5px Inter, sans-serif">+ Aggiungi arredo (bancone, divanetto, colonna, altro…)</button>
+</section>
+</main>
+
+<footer style="padding: 10px 14px 14px; display: flex; gap: 8px; background: #FFFFFF; border-top: 1px solid #E5E7EB; margin-top: 10px">
+<button style="flex: 1; height: 50px; border: none; border-radius: 12px; background: #455A64; color: #FFFFFF; font: 700 14px Inter, sans-serif">ANNULLA</button>
+<button style="flex: 1.4; height: 50px; border: none; border-radius: 12px; background: #2E7D32; color: #FFFFFF; font: 700 14px Inter, sans-serif">SALVA SALA</button>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

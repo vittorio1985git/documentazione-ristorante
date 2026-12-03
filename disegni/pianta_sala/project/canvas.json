@@ -1,0 +1,76 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Disponi.dc.html": {
+      "h": 844,
+      "title": "3 · Disponi (con le dita)",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "title": "1 · Sala (si disegna una volta)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Salvate.dc.html": {
+      "h": 844,
+      "title": "4 · Disposizioni salvate (max 10)",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Tablet.dc.html": {
+      "h": 834,
+      "title": "Tablet orizzontale · Disponi",
+      "w": 1194,
+      "x": 0,
+      "y": 964
+    },
+    "Tavoli.dc.html": {
+      "h": 844,
+      "title": "2 · I miei tavoli",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Unione.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Unire i tavoli (in fila, a L, tavolata)"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-28T20:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "titolo": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "Pianta della sala — proposta (telefono e tablet)",
+      "w": 240,
+      "x": -32,
+      "y": -259
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Tavoli.dc.html",
+    "Disponi.dc.html",
+    "Salvate.dc.html",
+    "Tablet.dc.html",
+    "Unione.dc.html"
+  ],
+  "pages": [],
+  "title": "Pianta della sala"
+}
