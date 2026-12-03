@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassa – restyling</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1565C0}a:hover{color:#0D47A1}
+</style>
+
+</head>
+<body style="margin:0;background:#E5E7EB">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F4F6; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; position: relative">
+
+  <button aria-label="Apri strumenti cassa" style="position: absolute; right: 0; top: 330px; width: 32px; height: 60px; border: 2px solid #B0BEC5; border-right: 0; border-radius: 12px 0 0 12px; background: #263238; color: #FFC107; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 2">◀</button>
+
+  <header style="background: #1F2937; color: #FFFFFF; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="HomeNuova.html" aria-label="Indietro" style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; flex: 1">Cassa</span>
+      <button style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 700">CHIUDI SERVIZIO</button>
+    </div>
+    <nav style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: rgba(255,255,255,0.08); padding: 4px; border-radius: 12px">
+      <button style="height: 36px; border: 0; border-radius: 9px; background: #FFFFFF; color: #111827; font-size: 12px; font-weight: 600">Conto</button>
+      <button style="height: 36px; border: 0; border-radius: 9px; background: transparent; color: #E5E7EB; font-size: 12px; font-weight: 600">Aperti (3)</button>
+      <button style="height: 36px; border: 0; border-radius: 9px; background: transparent; color: #E5E7EB; font-size: 12px; font-weight: 600">Listino</button>
+      <button style="height: 36px; border: 0; border-radius: 9px; background: transparent; color: #E5E7EB; font-size: 12px; font-weight: 600">Storico</button>
+    </nav>
+  </header>
+
+  <main style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; overflow: hidden">
+
+    <button style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; color: inherit">
+      <span style="width: 44px; height: 44px; border-radius: 12px; background: #1F2937; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center">20</span>
+      <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Tavolo 20</span><span style="font-size: 12px; color: #4B5563">4 adulti · aperto 19:48 · cena</span></div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #E5E7EB; padding: 4px; border-radius: 12px">
+      <button style="height: 38px; border: 0; border-radius: 9px; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #111827">Ordine dettagliato</button>
+      <button style="height: 38px; border: 0; border-radius: 9px; background: transparent; font-size: 13px; font-weight: 600; color: #374151">Scontrino</button>
+    </div>
+
+    <section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #E5E7EB; display: flex; flex-direction: column; overflow: hidden">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #F3F4F6">
+        <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Coperto adulti × 4</span><span style="font-size: 12px; color: #4B5563">1 non pagato</span></div>
+        <span style="font-size: 14px; font-weight: 600">€ 6,00</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #F3F4F6">
+        <span style="flex: 1; font-size: 14px; font-weight: 600">Filetto <span style="font-weight: 400; color: #4B5563">· 500 g</span></span>
+        <span style="font-size: 14px; font-weight: 600">€ 5,00</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #F3F4F6; color: #6B7280">
+        <span style="flex: 1; font-size: 14px; text-decoration: line-through">Patatine fritte</span>
+        <span style="font-size: 11px; font-weight: 700; color: #6B21A8; background: #F3E8FF; border-radius: 6px; padding: 3px 8px">NON PAGA</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: #FFF7ED">
+        <div style="display: flex; justify-content: space-between"><span style="font-size: 14px; font-weight: 600">Bistecca <span style="font-weight: 400; color: #4B5563">· € 85,00/etto</span></span><span style="font-size: 12px; font-weight: 700; color: #B45309">PESO MANCANTE</span></div>
+        <div style="display: flex; gap: 8px">
+          <label style="flex: 1; display: flex; align-items: center; height: 46px; border-radius: 10px; border: 2px solid #F59E0B; background: #FFFFFF; padding: 0 12px; gap: 6px">
+            <input placeholder="Grammi" inputmode="numeric" aria-label="Grammi bistecca" style="flex: 1; border: 0; font-size: 17px; font-weight: 700; width: 100%; background: transparent; color: #111827">
+            <span style="font-size: 13px; color: #4B5563">g</span>
+          </label>
+          <button style="height: 46px; padding: 0 16px; border: 0; border-radius: 10px; background: #2E7D32; color: #FFFFFF; font-size: 13px; font-weight: 700">INSERISCI</button>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #E5E7EB; padding: 14px; display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 12px; color: #4B5563">Totale</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">€ 38,00</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+        <span style="font-size: 12px; color: #4B5563">Alla romana</span>
+        <span style="font-size: 16px; font-weight: 700">€ 9,50 a testa</span>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background: #FFFFFF; border-top: 1px solid #E5E7EB; padding: 10px 16px 14px; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px">
+    <button style="height: 48px; border: 0; border-radius: 12px; background: #455A64; color: #FFFFFF; font-size: 13px; font-weight: 700">INDIETRO</button>
+    <button style="height: 48px; border: 0; border-radius: 12px; background: #1565C0; color: #FFFFFF; font-size: 13px; font-weight: 700">AGGIUNGI</button>
+    <button style="height: 48px; border: 0; border-radius: 12px; background: #2E7D32; color: #FFFFFF; font-size: 14px; font-weight: 700">CHIUDI CONTO</button>
+  </footer>
+</div>
+
+</body>
+</html>

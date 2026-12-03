@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassa – Chiudi servizio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1565C0}a:hover{color:#0D47A1}
+</style>
+
+</head>
+<body style="margin:0;background:#E5E7EB">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ECEFF1; font-family: Inter, system-ui, sans-serif; color: #111827; position: relative; overflow: hidden">
+
+  <div aria-hidden="true" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 16px; font-weight: 700; color: #1A237E">GESTIONE CASSA</span>
+      <span style="height: 36px; padding: 0 14px; border-radius: 999px; background: #1A237E; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center">CHIUDI SERVIZIO</span>
+    </div>
+    <div style="height: 44px; border-radius: 22px; background: #CFD8DC"></div>
+    <div style="height: 56px; border-radius: 12px; background: #FFFFFF"></div>
+    <div style="height: 120px; border-radius: 12px; background: #FFFFFF"></div>
+    <div style="height: 120px; border-radius: 12px; background: #FFFFFF"></div>
+  </div>
+
+  <div style="position: absolute; inset: 0; background: rgba(17,24,39,0.55)"></div>
+
+  <section role="dialog" aria-label="Chiudi servizio" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 12px 18px 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="width: 40px; height: 4px; border-radius: 2px; background: #D1D5DB; align-self: center"></div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Chiudi servizio</span>
+      <span style="font-size: 13px; color: #4B5563">Lunedì 9 novembre · Cena (tavoli aperti dalle 17:00)</span>
+    </div>
+
+    <div style="font-size: 12px; color: #374151; background: #F3F4F6; border-radius: 10px; padding: 10px">Ogni tavolo va a <b>Pranzo</b> se è stato aperto prima delle 17:00, a <b>Cena</b> se aperto dalle 17:00. Conta l'ora di apertura, non quella di chiusura.</div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <div style="background: #EEF2FF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 12px; color: #3730A3">Presenze</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #1E3A8A">58</span>
+        <span style="font-size: 12px; color: #374151">51 adulti · 7 bambini</span>
+      </div>
+      <div style="background: #F0FDF4; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 12px; color: #166534">Incasso</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #14532D">€ 1.890</span>
+        <span style="font-size: 12px; color: #374151">22 tavoli · € 32,59 a pers.</span>
+      </div>
+    </div>
+
+    <div role="alert" style="display: flex; gap: 10px; align-items: flex-start; background: #FEF2F2; border: 2px solid #DC2626; border-radius: 12px; padding: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+      <span style="font-size: 13px; color: #7F1D1D"><b>Impossibile chiudere il servizio.</b> Tavoli 4 e 12 ancora aperti: chiudi prima i loro conti.</span>
+    </div>
+
+    <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #374151; min-height: 44px">
+      <input type="checkbox" checked="checked" style="width: 20px; height: 20px; accent-color: #1E3A8A">
+      Salva anche il file di riepilogo (.txt) come oggi
+    </label>
+
+    <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px">
+      <button style="height: 48px; border: 0; border-radius: 12px; background: #455A64; color: #FFFFFF; font-size: 13px; font-weight: 700">ANNULLA</button>
+      <button disabled="disabled" style="height: 48px; border: 0; border-radius: 12px; background: #B0BEC5; color: #37474F; font-size: 13px; font-weight: 700">CHIUDI SERVIZIO</button>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>

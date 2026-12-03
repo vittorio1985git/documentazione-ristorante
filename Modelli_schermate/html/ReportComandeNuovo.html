@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report comande – restyling</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1565C0}a:hover{color:#0D47A1}
+</style>
+
+</head>
+<body style="margin:0;background:#E5E7EB">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F4F6; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; position: relative">
+
+  <button aria-label="Apri strumenti: condividi giornata" style="position: absolute; right: 0; top: 330px; width: 32px; height: 60px; border: 2px solid #B0BEC5; border-right: 0; border-radius: 12px 0 0 12px; background: #263238; color: #FFC107; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 2">◀</button>
+
+  <header style="background: #1F2937; color: #FFFFFF; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="HomeNuova.html" aria-label="Indietro" style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div style="display: flex; flex-direction: column; flex: 1">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Cronologia comande</span>
+        <span style="font-size: 12px; color: #D1D5DB">Ultimi 8 giorni</span>
+      </div>
+    </div>
+    <div style="display: flex; gap: 6px; overflow: hidden">
+      <button style="flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 999px; border: 0; background: #FFFFFF; color: #111827; font-size: 12px; font-weight: 600">Oggi</button>
+      <button style="flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600">Dom 8</button>
+      <button style="flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600">Sab 7</button>
+      <button style="flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600">Ven 6</button>
+      <button style="flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600">Gio 5</button>
+    </div>
+  </header>
+
+  <main style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow: hidden">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #4B5563">Tavoli</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">23</span></div>
+      <div style="background: #FFF7ED; border-radius: 12px; padding: 10px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #9A3412">Modificati</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #7C2D12">4</span></div>
+      <div style="background: #FEF2F2; border-radius: 12px; padding: 10px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #991B1B">Eliminati</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #7F1D1D">2</span></div>
+    </div>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <div style="display: flex; align-items: center; gap: 10px"><span style="width: 38px; height: 38px; border-radius: 10px; background: #1F2937; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center">12</span><div style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">4 adulti · 2 bambini</span><span style="font-size: 12px; color: #4B5563">Cena · € 142,00</span></div></div>
+        <span style="font-size: 11px; font-weight: 700; color: #166534; background: #DCFCE7; border-radius: 6px; padding: 4px 8px">PAGATO</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0; padding-left: 6px">
+        <div style="display: grid; grid-template-columns: 46px 16px 1fr; gap: 8px; align-items: start; min-height: 40px"><span style="font-size: 12px; color: #4B5563; padding-top: 1px">19:48</span><span style="width: 10px; height: 10px; border-radius: 50%; background: #16A34A; margin-top: 4px"></span><span style="font-size: 13px">Tavolo aperto</span></div>
+        <div style="display: grid; grid-template-columns: 46px 16px 1fr; gap: 8px; align-items: start; min-height: 40px"><span style="font-size: 12px; color: #4B5563; padding-top: 1px">19:55</span><span style="width: 10px; height: 10px; border-radius: 50%; background: #1565C0; margin-top: 4px"></span><span style="font-size: 13px">Ordine iniziale inviato · 7 piatti</span></div>
+        <div style="display: grid; grid-template-columns: 46px 16px 1fr; gap: 8px; align-items: start; min-height: 40px"><span style="font-size: 12px; color: #4B5563; padding-top: 1px">20:20</span><span style="width: 10px; height: 10px; border-radius: 50%; background: #DC2626; margin-top: 4px"></span><span style="font-size: 13px"><b style="color: #B91C1C">Eliminato</b> 1 × Amatriciana</span></div>
+        <div style="display: grid; grid-template-columns: 46px 16px 1fr; gap: 8px; align-items: start; min-height: 40px"><span style="font-size: 12px; color: #4B5563; padding-top: 1px">20:31</span><span style="width: 10px; height: 10px; border-radius: 50%; background: #1565C0; margin-top: 4px"></span><span style="font-size: 13px">Aggiornamento 1 inviato · 2 piatti</span></div>
+        <div style="display: grid; grid-template-columns: 46px 16px 1fr; gap: 8px; align-items: start"><span style="font-size: 12px; color: #4B5563; padding-top: 1px">21:55</span><span style="width: 10px; height: 10px; border-radius: 50%; background: #111827; margin-top: 4px"></span><span style="font-size: 13px">Conto chiuso</span></div>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; align-items: center; gap: 10px"><span style="width: 38px; height: 38px; border-radius: 10px; background: #1F2937; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center">7</span><div style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">2 adulti</span><span style="font-size: 12px; color: #4B5563">Cena · 3 eventi</span></div></div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </section>
+  </main>
+
+  <footer style="background: #FFFFFF; border-top: 1px solid #E5E7EB; padding: 10px 16px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+    <button style="height: 46px; border: 0; border-radius: 12px; background: #455A64; color: #FFFFFF; font-size: 13px; font-weight: 700">INDIETRO</button>
+    <button style="height: 46px; border: 2px solid #C62828; border-radius: 12px; background: #FFFFFF; color: #C62828; font-size: 13px; font-weight: 700">PULISCI</button>
+  </footer>
+</div>
+
+</body>
+</html>

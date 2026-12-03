@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prenotazioni – restyling</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1565C0}a:hover{color:#0D47A1}
+</style>
+
+</head>
+<body style="margin:0;background:#E5E7EB">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F4F6; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; position: relative">
+
+  <header style="background: #1F2937; color: #FFFFFF; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="HomeNuova.html" aria-label="Indietro" style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; flex: 1">Prenotazioni</span>
+      <button aria-label="Impostazioni sala" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+      </button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+      <button style="height: 58px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #D1D5DB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px">Lun<b style="font-size: 16px; color: #FFFFFF">9</b></button>
+      <button style="height: 58px; border: 0; border-radius: 12px; background: #FFFFFF; color: #4B5563; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px">Mar<b style="font-size: 16px; color: #111827">10</b></button>
+      <button style="height: 58px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #6B7280; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px">Mer<b style="font-size: 12px; color: #9CA3AF">chiuso</b></button>
+      <button style="height: 58px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #D1D5DB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px">Gio<b style="font-size: 16px; color: #FFFFFF">12</b></button>
+      <button style="height: 58px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #D1D5DB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px">Ven<b style="font-size: 16px; color: #FFFFFF">13</b></button>
+      <button style="height: 58px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #D1D5DB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px">Sab<b style="font-size: 16px; color: #FFFFFF">14</b></button>
+      <button style="height: 58px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #D1D5DB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px">Dom<b style="font-size: 16px; color: #FFFFFF">15</b></button>
+    </div>
+  </header>
+
+  <main style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #E5E7EB; padding: 4px; border-radius: 12px">
+      <button style="height: 40px; border: 0; border-radius: 9px; background: transparent; font-size: 13px; font-weight: 600; color: #374151">Pranzo · 6</button>
+      <button style="height: 40px; border: 0; border-radius: 9px; background: #1A237E; font-size: 13px; font-weight: 700; color: #FFFFFF">Cena · 12</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="background: #F0FDF4; border-radius: 12px; padding: 10px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #166534; font-weight: 600">Liberi</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #14532D">5</span></div>
+      <div style="background: #FFFBEB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #92400E; font-weight: 600">Doppio turno</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #78350F">2</span></div>
+      <div style="background: #FEF2F2; border-radius: 12px; padding: 10px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #991B1B; font-weight: 600">Prenotati</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #7F1D1D">8</span></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <button style="height: 84px; border-radius: 14px; border: 2px solid #FCA5A5; background: #FFFFFF; padding: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font-family: inherit"><span style="font-size: 12px; color: #6B7280">T1 · 4 posti</span><span style="font-size: 14px; font-weight: 700; color: #111827">Rossi</span><span style="font-size: 12px; color: #991B1B; font-weight: 600">20:00 · 4 pers.</span></button>
+      <button style="height: 84px; border-radius: 14px; border: 2px solid #FCD34D; background: #FFFFFF; padding: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font-family: inherit"><span style="font-size: 12px; color: #6B7280">T2 · 2 posti</span><span style="font-size: 14px; font-weight: 700; color: #111827">Bianchi</span><span style="font-size: 12px; color: #92400E; font-weight: 600">19:30 · poi 21:45</span></button>
+      <button style="height: 84px; border-radius: 14px; border: 2px dashed #86EFAC; background: #F0FDF4; padding: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font-family: inherit"><span style="font-size: 12px; color: #6B7280">T3 · 6 posti</span><span style="font-size: 14px; font-weight: 700; color: #166534">Libero</span></button>
+      <button style="height: 84px; border-radius: 14px; border: 2px solid #FCA5A5; background: #FFFFFF; padding: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font-family: inherit"><span style="font-size: 12px; color: #6B7280">T4 · 4 posti</span><span style="font-size: 14px; font-weight: 700; color: #111827">Esposito</span><span style="font-size: 12px; color: #991B1B; font-weight: 600">20:30 · 3 pers.</span></button>
+      <button style="height: 84px; border-radius: 14px; border: 2px dashed #86EFAC; background: #F0FDF4; padding: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font-family: inherit"><span style="font-size: 12px; color: #6B7280">T5 · 4 posti</span><span style="font-size: 14px; font-weight: 700; color: #166534">Libero</span></button>
+      <button style="height: 84px; border-radius: 14px; border: 2px solid #FCA5A5; background: #FFFFFF; padding: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font-family: inherit"><span style="font-size: 12px; color: #6B7280">T6 · 8 posti</span><span style="font-size: 14px; font-weight: 700; color: #111827">Compleanno</span><span style="font-size: 12px; color: #991B1B; font-weight: 600">20:00 · 8 pers.</span></button>
+    </div>
+  </main>
+
+  <button style="position: absolute; right: 16px; bottom: 20px; height: 56px; padding: 0 20px; border: 0; border-radius: 18px; background: #1565C0; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(21,101,192,0.35)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>PRENOTA
+  </button>
+</div>
+
+</body>
+</html>

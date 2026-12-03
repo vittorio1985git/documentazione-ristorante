@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor cucina – restyling</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1565C0}a:hover{color:#0D47A1}
+</style>
+
+</head>
+<body style="margin:0;background:#E5E7EB">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #111827; font-family: Inter, system-ui, sans-serif; color: #F9FAFB; display: flex; flex-direction: column">
+
+  <header style="padding: 12px 16px 12px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="HomeNuova.html" aria-label="Indietro" style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; flex: 1">Cucina</span>
+      <span style="font-size: 13px; font-weight: 600; color: #D1D5DB">8 piatti · 3 tavoli</span>
+    </div>
+    <nav style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: rgba(255,255,255,0.08); padding: 4px; border-radius: 12px">
+      <button style="height: 36px; border: 0; border-radius: 9px; background: #FFFFFF; color: #111827; font-size: 13px; font-weight: 600">Per tavolo</button>
+      <button style="height: 36px; border: 0; border-radius: 9px; background: transparent; color: #E5E7EB; font-size: 13px; font-weight: 600">Piatti comuni</button>
+      <button style="height: 36px; border: 0; border-radius: 9px; background: transparent; color: #E5E7EB; font-size: 13px; font-weight: 600">Storico</button>
+    </nav>
+  </header>
+
+  <main style="padding: 4px 16px 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; overflow: hidden">
+
+    <section style="background: #1F2937; border-radius: 16px; overflow: hidden; border: 2px solid #EF4444">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(239,68,68,0.16)">
+        <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">T 12</span><span style="font-size: 13px; color: #FECACA">Ordine iniziale</span></div>
+        <span style="font-size: 14px; font-weight: 700; color: #FCA5A5">23 min</span>
+      </div>
+      <label style="display: flex; align-items: center; gap: 12px; padding: 0 14px; min-height: 52px; border-top: 1px solid #374151">
+        <input type="checkbox" checked="checked" style="width: 22px; height: 22px; accent-color: #22C55E">
+        <span style="flex: 1; font-size: 16px; font-weight: 600">2 × Tagliere misto</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 12px; padding: 8px 14px; min-height: 52px; box-sizing: border-box; border-top: 1px solid #374151">
+        <input type="checkbox" style="width: 22px; height: 22px; accent-color: #22C55E">
+        <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">3 × Carbonara</span><span style="font-size: 13px; color: #FCD34D">1 senza guanciale</span></div>
+      </label>
+    </section>
+
+    <section style="background: #1F2937; border-radius: 16px; overflow: hidden; border: 2px solid #F59E0B">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(245,158,11,0.14)">
+        <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">T 20</span><span style="font-size: 13px; color: #FDE68A">Aggiornamento 1</span></div>
+        <span style="font-size: 14px; font-weight: 700; color: #FCD34D">14 min</span>
+      </div>
+      <label style="display: flex; align-items: center; gap: 12px; padding: 8px 14px; min-height: 52px; box-sizing: border-box; border-top: 1px solid #374151">
+        <input type="checkbox" style="width: 22px; height: 22px; accent-color: #22C55E">
+        <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">1 × Patatine fritte</span><span style="font-size: 13px; color: #FCD34D">+ cheddar</span></div>
+      </label>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid #374151; background: rgba(239,68,68,0.12)">
+        <span style="font-size: 12px; font-weight: 700; color: #FFFFFF; background: #DC2626; border-radius: 6px; padding: 3px 8px">ELIMINATO</span>
+        <span style="font-size: 15px; color: #9CA3AF; text-decoration: line-through">1 × Amatriciana</span>
+      </div>
+    </section>
+
+    <section style="background: #1F2937; border-radius: 16px; overflow: hidden; border: 2px solid #22C55E">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(34,197,94,0.12)">
+        <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">T 4</span><span style="font-size: 13px; color: #BBF7D0">Ordine iniziale</span></div>
+        <span style="font-size: 14px; font-weight: 700; color: #86EFAC">4 min</span>
+      </div>
+      <label style="display: flex; align-items: center; gap: 12px; padding: 0 14px; min-height: 52px; border-top: 1px solid #374151">
+        <input type="checkbox" style="width: 22px; height: 22px; accent-color: #22C55E">
+        <span style="flex: 1; font-size: 16px; font-weight: 600">2 × Bruschetta</span>
+      </label>
+    </section>
+
+    <div style="display: flex; gap: 14px; font-size: 12px; color: #D1D5DB">
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #22C55E"></span>meno di 10 min</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #F59E0B"></span>10–20</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #EF4444"></span>oltre 20</span>
+    </div>
+  </main>
+
+  <footer style="padding: 10px 16px 14px; border-top: 1px solid #374151">
+    <button style="width: 100%; height: 52px; border: 0; border-radius: 12px; background: #22C55E; color: #052E16; font-size: 15px; font-weight: 700">SEGNA FATTI (1)</button>
+  </footer>
+</div>
+
+</body>
+</html>

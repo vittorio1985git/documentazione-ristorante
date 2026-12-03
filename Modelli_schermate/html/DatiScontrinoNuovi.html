@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dati scontrino – restyling</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1565C0}a:hover{color:#0D47A1}
+</style>
+
+</head>
+<body style="margin:0;background:#E5E7EB">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F4F6; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column">
+
+  <header style="background: #1F2937; color: #FFFFFF; padding: 12px 16px 14px; display: flex; align-items: center; gap: 10px">
+    <a href="ImpostazioniNuove.html" aria-label="Indietro" style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; flex: 1">Dati scontrino</span>
+  </header>
+
+  <main style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; overflow: hidden">
+    <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 4px; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #111827; text-align: center; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.06)">
+      <span style="font-weight: 700; font-size: 14px">[NOME RISTORANTE]</span>
+      <span>[RAGIONE SOCIALE]</span>
+      <span>[VIA E CITTÀ]</span>
+      <span>Tel. [TELEFONO] · P.IVA [PARTITA IVA]</span>
+      <span style="color: #9CA3AF">- - - - - - - - - - - - - - - - - -</span>
+      <span style="color: #6B7280">… righe del conto …</span>
+      <span style="color: #9CA3AF">- - - - - - - - - - - - - - - - - -</span>
+      <span>Grazie e arrivederci!</span>
+    </div>
+    <span style="font-size: 12px; color: #4B5563; text-align: center; margin-top: -4px">Anteprima: si aggiorna mentre scrivi. Le righe vuote non si stampano.</span>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #374151">Nome del ristorante<input placeholder="Es. Trattoria da Mario" style="height: 44px; border-radius: 10px; border: 1px solid #9CA3AF; padding: 0 12px; font-size: 15px; color: #111827; background: #FFFFFF"></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #374151">Ragione sociale<input style="height: 44px; border-radius: 10px; border: 1px solid #9CA3AF; padding: 0 12px; font-size: 15px; color: #111827; background: #FFFFFF"></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #374151">Indirizzo<input style="height: 44px; border-radius: 10px; border: 1px solid #9CA3AF; padding: 0 12px; font-size: 15px; color: #111827; background: #FFFFFF"></label>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #374151">Telefono<input inputmode="tel" style="height: 44px; border-radius: 10px; border: 1px solid #9CA3AF; padding: 0 12px; font-size: 15px; color: #111827; background: #FFFFFF; width: 100%; box-sizing: border-box"></label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #374151">Partita IVA<input inputmode="numeric" style="height: 44px; border-radius: 10px; border: 1px solid #9CA3AF; padding: 0 12px; font-size: 15px; color: #111827; background: #FFFFFF; width: 100%; box-sizing: border-box"></label>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #374151">Messaggio in fondo<input value="Grazie e arrivederci!" style="height: 44px; border-radius: 10px; border: 1px solid #9CA3AF; padding: 0 12px; font-size: 15px; color: #111827; background: #FFFFFF"></label>
+    </section>
+  </main>
+
+  <footer style="background: #FFFFFF; border-top: 1px solid #E5E7EB; padding: 10px 16px 14px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px">
+    <button style="height: 46px; border: 0; border-radius: 12px; background: #455A64; color: #FFFFFF; font-size: 13px; font-weight: 700">INDIETRO</button>
+    <button style="height: 46px; border: 0; border-radius: 12px; background: #2E7D32; color: #FFFFFF; font-size: 13px; font-weight: 700">SALVA</button>
+  </footer>
+</div>
+
+</body>
+</html>
