@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuale Gestione Ristorante</title>
+<meta name="description" content="Manuale utente, operativo e tecnico di RistoranteApp e Console Root, aggiornato al 02/12/2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #F5F6F8;
+    --surface: #FFFFFF;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --line: #E5E7EB;
+    --primary: #1E3A8A;
+    --primary-soft: #EEF2FF;
+    --root: #5B21B6;
+    --root-soft: #F5F3FF;
+    --green: #2E7D32;
+    --green-soft: #ECFDF5;
+    --blue: #1565C0;
+    --blue-soft: #EFF6FF;
+    --orange: #C2410C;
+    --orange-soft: #FFF7ED;
+    --red: #C62828;
+    --red-soft: #FEF2F2;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --teal: #0F766E;
+    --teal-soft: #F0FDFA;
+    --purple: #6A1B9A;
+    --code-bg: #F3F4F6;
+    --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+a { color: var(--blue); }
+code, kbd {
+    font-family: 'Roboto Mono', Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--code-bg);
+    border-radius: 5px;
+    padding: 1px 5px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+kbd { border: 1px solid #D1D5DB; background: #FFF; font-weight: 600; }
+pre {
+    font-family: 'Roboto Mono', Consolas, monospace;
+    font-size: 13px;
+    background: #F9FAFB;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Testata ---------- */
+.hero {
+    background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 55%, #0F766E 100%);
+    color: #FFF;
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 24px;
+}
+.hero h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 34px); line-height: 1.2; }
+.hero p { margin: 6px 0 0; color: #DBEAFE; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hero .meta span {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.32);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ---------- Indice ---------- */
+.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 28px;
+}
+.toc h2 { margin: 0 0 12px; font-size: 20px; }
+.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+.toc li { margin-bottom: 6px; break-inside: avoid; }
+.toc li ul { padding-left: 16px; margin: 2px 0 6px; font-size: 14px; list-style: circle; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+/* ---------- Capitoli ---------- */
+.chapter {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--primary);
+    padding: 24px 22px;
+    margin-bottom: 28px;
+}
+.chapter.root { border-top-color: var(--root); }
+.chapter.ota { border-top-color: var(--teal); }
+.chapter.sala { border-top-color: var(--green); }
+.chapter.cucina { border-top-color: var(--orange); }
+.chapter.cassa { border-top-color: var(--blue); }
+.chapter.titolare { border-top-color: var(--purple); }
+.chapter.tech { border-top-color: #374151; }
+.chapter.help { border-top-color: var(--red); }
+.chapter h2 {
+    margin: 0 0 14px;
+    font-size: clamp(21px, 3vw, 26px);
+    color: var(--primary);
+    line-height: 1.25;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+}
+.chapter.root h2 { color: var(--root); }
+.chapter.ota h2 { color: var(--teal); }
+.chapter h3 {
+    font-size: 19px;
+    margin: 28px 0 10px;
+    padding-left: 10px;
+    border-left: 4px solid #93C5FD;
+    line-height: 1.3;
+}
+.chapter h4 { font-size: 16px; margin: 18px 0 6px; }
+.back { font-size: 13px; text-align: right; margin-top: 18px; }
+.back a { text-decoration: none; color: var(--muted); }
+ol.steps { padding-left: 0; list-style: none; counter-reset: passo; }
+ol.steps > li {
+    counter-increment: passo;
+    position: relative;
+    padding: 2px 0 10px 40px;
+}
+ol.steps > li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 0; top: 0;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #FFF;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+}
+.chapter.ota ol.steps > li::before { background: var(--teal); }
+.chapter.root ol.steps > li::before { background: var(--root); }
+
+/* ---------- Riquadri ---------- */
+.note {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 14px 0;
+    border-left: 5px solid;
+    font-size: 15px;
+}
+.note.info { background: var(--blue-soft); border-color: var(--blue); }
+.note.ok { background: var(--green-soft); border-color: var(--green); }
+.note.warn { background: var(--amber-soft); border-color: #F59E0B; }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.new { background: var(--root-soft); border-color: var(--root); }
+.note > b:first-child { display: block; margin-bottom: 2px; }
+.tag-new {
+    display: inline-block;
+    background: var(--root);
+    color: #FFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+.mini-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #FAFAFB;
+    font-size: 15px;
+}
+.mini-card h4 { margin: 0 0 4px; font-size: 15.5px; }
+.mini-card p { margin: 0; color: #374151; }
+
+/* ---------- Tabelle ---------- */
+.table-wrap { width: 100%; overflow-x: auto; margin: 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th { background: #374151; color: #FFF; text-align: left; padding: 9px 10px; font-weight: 600; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+tr:nth-child(even) td { background: #FAFAFB; }
+
+/* ---------- Finti schermi ---------- */
+.showcase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    align-items: flex-start;
+    background: #F8FAFC;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    margin: 18px 0;
+}
+.showcase .spiega { flex: 1 1 300px; min-width: 0; }
+.showcase .spiega > :first-child { margin-top: 0; }
+.phone {
+    width: 330px;
+    max-width: 100%;
+    flex: 0 1 330px;
+    background: #F3F4F6;
+    border: 9px solid #1F2937;
+    border-radius: 30px;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.35;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+    margin: 0 auto;
+}
+.phone.wide { width: 420px; flex-basis: 420px; border-radius: 18px; }
+.ph-status { background: #111827; color: #FFF; display: flex; justify-content: space-between; padding: 4px 14px; font-size: 10px; font-weight: 600; }
+.ph-head { background: #FFF; padding: 9px 12px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+.ph-head .t { font-weight: 700; font-size: 14px; flex: 1; }
+.ph-head .s { font-size: 10px; color: var(--muted); display: block; font-weight: 400; }
+.ph-body { padding: 10px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22C55E; margin-right: 4px; vertical-align: middle; }
+.dot.y { background: #F59E0B; } .dot.r { background: #EF4444; } .dot.g { background: #9CA3AF; }
+.box { background: #FFF; border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; margin-bottom: 8px; }
+.box .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+.chip { border: 1px solid #D1D5DB; background: #FFF; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 600; }
+.chip.on { background: var(--blue); border-color: var(--blue); color: #FFF; }
+.chip.g { background: var(--green); border-color: var(--green); color: #FFF; }
+.chip.o { background: var(--orange-soft); border-color: #FDBA74; color: #9A3412; }
+.chip.r { background: var(--red-soft); border-color: #FCA5A5; color: #991B1B; }
+.chip.grey { background: #F3F4F6; color: #374151; }
+.btn { display: block; text-align: center; border-radius: 10px; padding: 8px 6px; font-weight: 700; font-size: 11.5px; color: #FFF; background: var(--blue); margin-bottom: 6px; }
+.btn.g { background: var(--green); } .btn.r { background: var(--red); } .btn.o { background: var(--orange); }
+.btn.p { background: var(--root); } .btn.t { background: var(--teal); } .btn.k { background: #455A64; }
+.btn.line { background: #FFF; color: var(--blue); border: 1.5px solid var(--blue); }
+.btn.line.r { color: var(--red); border-color: #FCA5A5; background: var(--red-soft); }
+.btnrow { display: flex; gap: 6px; }
+.btnrow .btn { flex: 1; }
+.seg { display: flex; background: #E5E7EB; border-radius: 10px; padding: 3px; margin-bottom: 8px; gap: 3px; }
+.seg span { flex: 1; text-align: center; padding: 5px 2px; border-radius: 8px; font-weight: 600; font-size: 10.5px; color: #374151; }
+.seg span.on { background: #FFF; color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.setrow { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #F1F5F9; }
+.setrow:last-child { border-bottom: 0; }
+.setrow .tx { flex: 1; min-width: 0; }
+.setrow .tx b { display: block; font-size: 11.5px; }
+.setrow .tx small { color: var(--muted); font-size: 10px; }
+.sw { width: 30px; height: 17px; border-radius: 999px; background: #D1D5DB; position: relative; flex-shrink: 0; }
+.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #FFF; }
+.sw.on { background: var(--green); }
+.sw.on::after { left: 15px; }
+.acc { display: flex; align-items: center; gap: 8px; background: #FFF; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; font-weight: 700; font-size: 11.5px; }
+.acc .ic { width: 24px; height: 24px; border-radius: 8px; background: var(--root-soft); display: flex; align-items: center; justify-content: center; }
+.acc .n { margin-left: auto; color: var(--muted); font-weight: 600; font-size: 10px; }
+.dish { display: flex; align-items: center; gap: 6px; background: #FFF; border-bottom: 1px solid var(--line); padding: 6px 4px; }
+.dish .nm { flex: 1; min-width: 0; }
+.dish .nm small { display: block; color: var(--muted); font-size: 10px; }
+.dish .pr { font-weight: 700; }
+.prio { border: 1.5px solid #374151; border-radius: 7px; padding: 1px 5px; font-weight: 700; font-size: 10px; white-space: nowrap; background: #FFF; }
+.strike { text-decoration: line-through; color: #9CA3AF; }
+.badge { display: inline-block; border-radius: 999px; padding: 1px 7px; font-size: 9.5px; font-weight: 700; background: #E5E7EB; color: #374151; }
+.badge.g { background: #DCFCE7; color: #166534; } .badge.r { background: #FEE2E2; color: #991B1B; }
+.badge.o { background: #FFEDD5; color: #9A3412; } .badge.b { background: #DBEAFE; color: #1E40AF; }
+.badge.y { background: #FEF3C7; color: #92400E; }
+.ticket {
+    font-family: 'Roboto Mono', Consolas, monospace;
+    background: #FFF;
+    border: 1px dashed #9CA3AF;
+    padding: 10px;
+    font-size: 10.5px;
+    line-height: 1.3;
+    white-space: pre;
+    overflow-x: auto;
+    max-width: 100%;
+}
+.prodcard { background: #FFF; border: 1px solid var(--line); border-left: 5px solid #EF4444; border-radius: 10px; padding: 8px; margin-bottom: 7px; }
+.prodcard.a { border-left-color: #F59E0B; } .prodcard.v { border-left-color: #22C55E; }
+.prodcard .h { display: flex; justify-content: space-between; font-weight: 700; font-size: 12.5px; }
+.mag-row { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; margin-bottom: 5px; background: #FFF; }
+.mag-row.o { background: #FFF7ED; border-color: #F59E0B; }
+.mag-row.r { background: #FEF2F2; border-color: #DC2626; }
+.mag-row .nm { flex: 1; font-weight: 600; }
+.field { background: #FFF; border: 1px solid #D1D5DB; border-radius: 8px; padding: 5px 8px; font-size: 11px; color: #6B7280; margin-bottom: 6px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 7px; }
+.tile { border-radius: 12px; padding: 10px 6px; text-align: center; color: #FFF; font-weight: 700; font-size: 11.5px; }
+.tile .e { font-size: 20px; display: block; }
+.tile small { display: block; font-weight: 400; font-size: 9.5px; opacity: .92; }
+.tile.g { background: #2E7D32; } .tile.b { background: #1565C0; } .tile.o { background: #C2410C; }
+.tile.p { background: #6A1B9A; } .tile.t { background: #0F766E; } .tile.k { background: #455A64; }
+.banner { border-radius: 10px; padding: 7px 9px; font-size: 11px; margin-bottom: 7px; font-weight: 600; }
+.banner.y { background: #FEF3C7; color: #92400E; }
+.banner.o { background: #FFEDD5; color: #9A3412; }
+.banner.g { background: #DCFCE7; color: #166534; }
+.banner.b { background: #DBEAFE; color: #1E40AF; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+.flow .st { background: var(--teal-soft); border: 1px solid #99F6E4; border-radius: 10px; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+.flow .ar { color: var(--teal); font-weight: 700; }
+.small { font-size: 13.5px; color: var(--muted); }
+.footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+@media (max-width: 720px) {
+    .toc ol { columns: 1; }
+    .chapter { padding: 18px 14px; }
+    .showcase { padding: 12px; }
+    body { font-size: 15.5px; }
+    .phone { flex-basis: 100%; }
+}
+@media print {
+    body { background: #FFF; font-size: 11.5pt; }
+    .wrap { max-width: none; padding: 0; }
+    .hero { background: #FFF; color: #000; border: 2px solid #1E3A8A; }
+    .hero p, .hero .meta span { color: #000; border-color: #999; background: #FFF; }
+    .chapter { border: 1px solid #CCC; page-break-before: always; }
+    .toc { page-break-after: always; }
+    .back { display: none; }
+    .showcase, .phone, table, .note, pre, .ticket { page-break-inside: avoid; }
+    .phone { box-shadow: none; }
+    a { color: #000; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero" id="inizio">
+    <h1>🍽️ Manuale completo — Gestione Ristorante e Console Root</h1>
+    <p>Manuale unico <b>utente, operativo e tecnico</b> per il proprietario del software: Console Root, app del ristorante per ogni ruolo, rilascio degli aggiornamenti e funzionamento interno.</p>
+    <div class="meta">
+        <span>📅 Aggiornato al 02/12/2026</span>
+        <span>📱 App ristorante v1.1.0 (<code style="background:transparent;color:inherit">VERSIONE_SOFTWARE</code>)</span>
+        <span>👑 Console Root v1.1.0 (<code style="background:transparent;color:inherit">VERSIONE_ROOT</code>)</span>
+        <span>☕ Android Java · 🔥 Firebase · 🐙 GitHub Actions</span>
+    </div>
+</header>
+
+<nav class="toc" id="indice">
+    <h2>📑 Indice</h2>
+    <ol>
+        <li><a href="#cap1">🧭 Panoramica del sistema e glossario</a></li>
+        <li><a href="#cap2">👑 Console Root</a>
+            <ul>
+                <li><a href="#cap2-login">Accesso e Home</a></li>
+                <li><a href="#cap2-clienti">Ristoranti clienti e dashboard</a></li>
+                <li><a href="#cap2-moduli">Moduli (8 sezioni)</a></li>
+                <li><a href="#cap2-pwd">Password, telefoni, stampanti</a></li>
+                <li><a href="#cap2-menu">Menu remoto e import</a></li>
+                <li><a href="#cap2-licenza">Licenza, APK e backup</a></li>
+                <li><a href="#cap2-sistema">Sistema e log</a></li>
+                <li><a href="#cap2-cloud">Cloud APK e nuovo cliente</a></li>
+            </ul>
+        </li>
+        <li><a href="#cap3">🚀 Aggiornare le app dei clienti dal Root</a></li>
+        <li><a href="#cap4">🔐 App ristorante: accesso, sessioni, turni e telefoni</a></li>
+        <li><a href="#cap5">🏠 Home del Titolare</a></li>
+        <li><a href="#cap6">📱 Comanda (camerieri)</a></li>
+        <li><a href="#cap7">👨‍🍳 Schermi Cucina, Griglia e Pizza</a></li>
+        <li><a href="#cap8">💶 Cassa</a></li>
+        <li><a href="#cap9">📅 Prenotazioni</a></li>
+        <li><a href="#cap10">🪑 Pianta della sala</a></li>
+        <li><a href="#cap11">📦 Magazzino</a></li>
+        <li><a href="#cap12">🌟 Consigliati</a></li>
+        <li><a href="#cap13">⚙️ Configurazione: menu, sconti e import da file</a></li>
+        <li><a href="#cap14">🔧 Impostazioni, pulizie e aggiornamenti</a></li>
+        <li><a href="#cap15">📊 Report e Report comande</a></li>
+        <li><a href="#cap16">🖨️ Stampanti</a></li>
+        <li><a href="#cap17">🛠️ Parte tecnica</a></li>
+        <li><a href="#cap18">🆘 Problemi frequenti e soluzioni</a></li>
+    </ol>
+    <p class="small" style="margin:14px 0 0">Legenda: <span class="tag-new">NOVITÀ</span> = funzione arrivata a fine novembre / inizio dicembre 2026. I dati riservati (password, token, email, UID, indirizzi IP) non sono mai scritti: al loro posto trovi un segnaposto tra parentesi quadre, es. <code>[password del ruolo]</code>.</p>
+</nav>
+
+<!-- ======================================================================= -->
+<section class="chapter tech" id="cap1">
+    <h2>🧭 1. Panoramica del sistema</h2>
+    <p>Il sistema è formato da <b>due app Android</b> scritte in Java, da <b>un database Firebase per ogni ristorante</b> e da <b>quattro repository GitHub</b> che servono a compilare e distribuire le app.</p>
+
+    <div class="grid-cards">
+        <div class="mini-card"><h4>📱 App del ristorante (RistoranteApp)</h4><p>Va sui telefoni e tablet del locale: Comanda, Cassa, schermi Cucina/Griglia/Pizza, Prenotazioni, Magazzino, Report… Ogni cliente riceve un APK <b>su misura</b> (nome, logo e database propri).</p></div>
+        <div class="mini-card"><h4>👑 Console Root (RistoranteRootApp)</h4><p>Va solo sul tuo telefono. Gestisce tutti i clienti: anagrafica, moduli, password, telefoni, stampanti, menu, licenza, backup, log e compilazione degli APK.</p></div>
+        <div class="mini-card"><h4>🔥 Firebase Realtime Database</h4><p>Ogni ristorante ha il <b>suo</b> progetto Firebase (piano gratuito Spark). La Root ha un suo database "master" con l'elenco dei clienti. I telefoni lavorano in tempo reale e con cache locale.</p></div>
+        <div class="mini-card"><h4>🐙 GitHub</h4><p>Contiene il codice, le cartelle di configurazione dei clienti e gli APK pubblicati. GitHub Actions compila e firma gli APK quando glielo chiede la Root.</p></div>
+    </div>
+
+    <h3>1.1 I quattro repository GitHub</h3>
+    <div class="table-wrap"><table>
+        <tr><th>Repository</th><th>Visibilità</th><th>Contenuto</th></tr>
+        <tr><td><code>RistoranteApp_V2</code></td><td>privato</td><td>Codice dell'app ristorante e workflow <code>.github/workflows/build_apk_clienti.yml</code>.</td></tr>
+        <tr><td><code>RistoranteRootApp_V2</code></td><td>privato</td><td>Codice della Root e workflow <code>build_apk_root.yml</code>.</td></tr>
+        <tr><td><code>ristorante-config-rilascio</code></td><td>privato</td><td>Una cartella per cliente (es. <code>testVittorio000/</code>) con <code>config_cliente.properties</code>, <code>google-services.json</code>, <code>logo_app.png</code>.</td></tr>
+        <tr><td><code>ristorante-apk-rilascio</code></td><td><b>pubblico</b></td><td>APK pronti e file di versione: <code>APK_&lt;id&gt;.apk</code>, <code>versione_&lt;id&gt;.json</code>, <code>RistoranteRootApp.apk</code>, <code>versione_root.json</code>. I telefoni scaricano da qui (ramo <code>main</code>, via <code>raw.githubusercontent.com</code>).</td></tr>
+    </table></div>
+
+    <h3>1.2 I ruoli</h3>
+    <div class="table-wrap"><table>
+        <tr><th>Ruolo</th><th>Nome nel database</th><th>Cosa vede</th></tr>
+        <tr><td>👑 Proprietario del software</td><td>account della Root</td><td>Tutta la Console Root e, tramite un account tecnico, i database di tutti i clienti.</td></tr>
+        <tr><td>🧑‍💼 <b>Titolare</b></td><td><code>admin</code></td><td>Home completa: Comanda, Cassa, schermi, Configurazione, Gestione, Report, Pulizia.</td></tr>
+        <tr><td>🧑‍🍳 <b>Comanda</b> (camerieri)</td><td><code>comanda</code></td><td>Solo la presa delle comande.</td></tr>
+        <tr><td>🔥 <b>Preparazione</b> (cucina)</td><td><code>cucina</code></td><td>Solo gli schermi di reparto abilitati (Cucina, Griglia, Pizza). Un'unica password per tutti i reparti.</td></tr>
+    </table></div>
+    <p class="small">Nella schermata di accesso il terzo pulsante può comparire come "Cucina": il codice lo rinomina "Preparazione".</p>
+
+    <h3>1.3 Come viaggiano i dati</h3>
+    <div class="flow">
+        <span class="st">📱 Comanda: INVIA</span><span class="ar">→</span>
+        <span class="st">🔥 tavoli_attivi/tavolo_N</span><span class="ar">→</span>
+        <span class="st">👨‍🍳 Schermi e 🖨️ stampanti</span><span class="ar">→</span>
+        <span class="st">💶 Cassa: CHIUDI CONTO</span><span class="ar">→</span>
+        <span class="st">🗂️ storico + report</span>
+    </div>
+    <p>La Root non passa dai telefoni: scrive <b>direttamente</b> nel database del cliente (moduli, password, menu, licenza). Le modifiche arrivano subito su tutti i telefoni del locale.</p>
+
+    <h3>1.4 Glossario breve</h3>
+    <div class="table-wrap"><table>
+        <tr><th>Parola</th><th>Significato</th></tr>
+        <tr><td><b>ID cliente</b></td><td>Codice univoco del ristorante (es. <code>testVittorio000</code>, il ristorante di prova). Dà il nome alla cartella su GitHub, all'APK e al file di versione.</td></tr>
+        <tr><td><b>google-services.json</b></td><td>File scaricato da Firebase che dice all'app a quale database collegarsi.</td></tr>
+        <tr><td><b>Invio</b></td><td>Ogni pressione di INVIA su un tavolo: "Ordine iniziale", poi "Aggiornamento 1", "Aggiornamento 2"…</td></tr>
+        <tr><td><b>Rettifica</b></td><td>Un piatto già inviato che viene eliminato o modificato.</td></tr>
+        <tr><td><b>Priorità P1…P6</b></td><td>Ordine di uscita delle portate (P1 antipasti … P6 bevande).</td></tr>
+        <tr><td><b>Reparto</b></td><td>Cucina, Griglia o Pizza: dove si prepara un piatto. Le voci senza reparto (bevande, coperti) sono "di sala".</td></tr>
+        <tr><td><b>Smistamento</b></td><td>Regola che decide quale reparto riceve ogni riga.</td></tr>
+        <tr><td><b>Modulo</b></td><td>Funzione accesa o spenta dalla Root per un cliente (es. Magazzino, Prenotazioni).</td></tr>
+        <tr><td><b>OTA</b></td><td>"Over the air": aggiornamento dell'app scaricato da Internet, senza Play Store.</td></tr>
+        <tr><td><b>Cassaforte IP</b></td><td>Copia degli indirizzi delle stampanti salvata nella Root, per ripristinarli.</td></tr>
+        <tr><td><b>Coda di ristampa</b></td><td>Elenco delle stampe non uscite, da ristampare quando la stampante torna a posto.</td></tr>
+        <tr><td><b>Revisione</b></td><td>Contatore delle scritture di un tavolo: serve a unire le modifiche fatte da due telefoni insieme.</td></tr>
+    </table></div>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter root" id="cap2">
+    <h2>👑 2. Console Root</h2>
+    <p>La Console Root è la tua centrale di comando. È un'app sola, con pagine che si aprono una dentro l'altra: <b>Login → Home → (Ristoranti clienti · Cloud APK · Sistema e log)</b>. In alto ci sono sempre il titolo della pagina, il pallino Online e il percorso (breadcrumb).</p>
+
+    <h3 id="cap2-login">2.1 Accesso alla Root</h3>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>09:41</span><span>📶 🔋</span></div>
+            <div class="ph-body" style="text-align:center;padding:18px 14px">
+                <div style="font-size:34px">👑</div>
+                <div style="font-weight:700;font-size:17px">Console Root</div>
+                <div style="color:#6B7280;font-size:11px;margin-bottom:12px">Clienti, licenze e rilascio APK</div>
+                <div style="text-align:left;font-size:10px;font-weight:700;color:#6B7280">Email amministratore</div>
+                <div class="field" style="text-align:left">[email della Root]</div>
+                <div style="text-align:left;font-size:10px;font-weight:700;color:#6B7280">Password</div>
+                <div class="field" style="text-align:left">••••••••</div>
+                <div class="setrow"><div class="tx" style="text-align:left"><b>Rimani connesso</b></div><div class="sw"></div></div>
+                <div class="btn p" style="margin-top:8px">ENTRA</div>
+                <div style="font-size:10.5px;color:#1565C0">Password dimenticata? Ricevi l'email di reset</div>
+            </div>
+        </div>
+        <div class="spiega">
+            <ol class="steps">
+                <li>Scrivi l'<b>email</b> e la <b>password</b> del tuo account Firebase della Root.</li>
+                <li>Se vuoi, accendi <b>Rimani connesso</b>: alla riapertura entri senza scrivere nulla (vale solo per l'accesso con email; la password non viene mai salvata). È spento di default.</li>
+                <li>Premi <b>ENTRA</b>. I dati della Root si caricano solo dopo l'accesso.</li>
+                <li>Password dimenticata: tocca il link e ricevi l'email di reset.</li>
+            </ol>
+            <div class="note warn"><b>Banner arancione "Accesso sicuro non ancora attivo"</b>Compare se entri con il vecchio sistema provvisorio (username senza "@" controllato sul nodo <code>configurazione_accesso_root</code>). Funziona solo con regole aperte: crea l'utente in Firebase Authentication e poi cancella a mano i campi provvisori.</div>
+            <p><b>Esci</b> chiude la sessione della Root, chiude le sessioni tecniche sui clienti e spegne "Rimani connesso".</p>
+        </div>
+    </div>
+
+    <h3>2.2 La Home</h3>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>09:42</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">Console Root<span class="s"><span class="dot"></span>Online · Root</span></span><span class="chip">Esci</span></div>
+            <div class="ph-body">
+                <div class="box" style="background:#1565C0;color:#FFF;border:0">
+                    <b style="font-size:13px">🍽 Ristoranti clienti ›</b><br><span style="font-size:10.5px;opacity:.9">Moduli, licenze, telefoni e menu</span>
+                </div>
+                <div class="box"><b>🚀 Cloud APK e rilascio ›</b><br><span class="small" style="font-size:10.5px">Nuovo cliente, build APK, invio su WhatsApp</span></div>
+                <div class="box"><b>⚙ Sistema e log ›</b><br><span class="small" style="font-size:10.5px">APK della Root, log per ristorante, credenziali</span></div>
+                <div class="box"><div class="lbl">💾 Database della Console Root</div>
+                    <div style="height:7px;background:#E5E7EB;border-radius:9px"><div style="width:12%;height:7px;background:#22C55E;border-radius:9px"></div></div>
+                    <div style="font-size:10px;color:#6B7280;margin-top:3px">X KB su 1024 MB (Y%) · calcolato il … <span class="chip" style="padding:1px 6px">Calcola</span></div></div>
+            </div>
+        </div>
+        <div class="spiega">
+            <p>Tre card:</p>
+            <ul>
+                <li><b>Ristoranti clienti</b>: scegli un ristorante e gestiscilo (capitolo 2.3).</li>
+                <li><b>Cloud APK e rilascio</b>: crea nuovi clienti e compila gli APK (capitolo 2.10 e 3).</li>
+                <li><b>Sistema e log</b>: aggiornamento della Root, log dei ristoranti, cambio password (capitolo 2.9).</li>
+            </ul>
+            <p><b>Contatore memoria</b>: si calcola solo premendo <b>Calcola</b> (non scarica nulla al cambio pagina). Mostra una barra verde/gialla/rossa e "X KB su 1024 MB (Y%) · calcolato il …". Nelle pagine di un cliente mostra il database di quel ristorante.</p>
+        </div>
+    </div>
+
+    <h3 id="cap2-clienti">2.3 Ristoranti clienti: scelta e collegamento</h3>
+    <ol class="steps">
+        <li>Home → <b>Ristoranti clienti</b>.</li>
+        <li>Tocca <b>Scegli il ristorante</b>: si apre una finestra con due righe per cliente (nome e ID). Scegli il ristorante.</li>
+        <li>La Root si collega al Firebase del cliente usando i dati del suo <code>google-services.json</code> (salvati in <code>miei_clienti_ristoranti</code>) ed entra con l'<b>account tecnico</b> della Root. Se l'account non esiste nel progetto del cliente, lo crea da sola. Lo stato diventa ✅ <b>Connesso (accesso sicuro)</b>.</li>
+        <li>Premi <b>Entra nel ristorante ›</b> per aprire la dashboard del cliente.</li>
+    </ol>
+    <div class="note info"><b>🔑 Password iniziali dei ruoli</b>Al primo collegamento, se nel database mancano le password di Titolare, Comanda o Preparazione, la Root genera password casuali di 8 caratteri e le mostra <b>una sola volta</b> nella finestra "Password iniziali dei ruoli", con il pulsante <b>📤 CONDIVIDI</b>. Salvale subito nel tuo gestore di password.</div>
+    <div class="note warn"><b>Messaggi possibili</b>
+        • Provider Email/password spento nel progetto del cliente → banner che lo segnala: attivalo nella console Firebase.<br>
+        • <code>PERMISSION_DENIED</code> → messaggio chiaro: le regole del cliente non riconoscono l'account tecnico.<br>
+        • Ogni salvataggio verso il cliente (Moduli, Password, Stampanti, Menu) viene <b>bloccato</b> se i dati mostrati appartengono a un altro cliente (controllo di coerenza).</div>
+    <p><b>Rimuovi cliente</b> toglie il ristorante dall'elenco della Root. <b>+ Nuovo cliente</b> si trova solo in Cloud APK (capitolo 2.10).</p>
+
+    <h3>2.4 Dashboard del cliente (4 card)</h3>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>09:45</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">testVittorio000<span class="s"><span class="dot"></span>Online · Root · testVittorio000</span></span></div>
+            <div class="ph-body">
+                <div class="grid2">
+                    <div class="box" style="margin:0"><b>🛡 Licenza e APK</b><br><small style="color:#6B7280">JSON, logo, GitHub e sospensione</small></div>
+                    <div class="box" style="margin:0"><b>⚙ Impostazioni app</b><br><small style="color:#6B7280">Moduli, password, telefoni, stampanti</small></div>
+                    <div class="box" style="margin:0"><b>📖 Menu completo</b><br><small style="color:#6B7280">Piatti, prezzi e ingredienti</small></div>
+                    <div class="box" style="margin:0"><b>📄 Importa da file</b><br><small style="color:#6B7280">Modelli CSV / XLS e importazione</small></div>
+                </div>
+                <div class="box"><div class="lbl">Impostazioni app</div>
+                    <div class="setrow"><div class="tx"><b>🧩 Moduli</b><small>Reparti, cassa, scontrino e sezioni menu</small></div>›</div>
+                    <div class="setrow"><div class="tx"><b>🔑 Password ruoli</b><small>Titolare, Comanda e Preparazione</small></div>›</div>
+                    <div class="setrow"><div class="tx"><b>📱 Telefoni e turni</b><small>Dispositivi registrati e pausa turno</small></div>›</div>
+                    <div class="setrow"><div class="tx"><b>🖨 Stampanti</b><small>Cassaforte IP e ripristino</small></div>›</div>
+                </div>
+            </div>
+        </div>
+        <div class="spiega">
+            <ul>
+                <li><b>Licenza e APK</b>: identità del cliente, JSON e logo, licenza, ultimo APK, backup (2.8).</li>
+                <li><b>Impostazioni app</b>: Moduli, Password ruoli, Telefoni e turni, Stampanti (2.5–2.6).</li>
+                <li><b>Menu completo</b>: modifica del listino voce per voce (2.7).</li>
+                <li><b>Importa da file</b>: modelli e caricamento del menu da CSV/XLS (2.7).</li>
+            </ul>
+            <p>Quando cambi cliente, la Root stacca tutti gli ascolti del cliente precedente: non c'è rischio di vedere dati mescolati.</p>
+        </div>
+    </div>
+
+    <h3 id="cap2-moduli">2.5 Moduli: le 8 sezioni</h3>
+    <p>Percorso: cliente → <b>Impostazioni app</b> → <b>Moduli</b>. Le sezioni si aprono a fisarmonica (all'apertura sono tutte chiuse) e mostrano un contatore "N di M attivi". Ogni opzione è una riga con titolo, frase breve e interruttore.</p>
+    <div class="note info"><b>Come si salva</b>Cambia quello che serve in una o più sezioni e premi <b>SALVA MODULI</b> in basso: tutto viene scritto con un'unica scrittura nel database del cliente (<code>impostazioni_app</code> e, per le immagini, <code>impostazioni_immagini</code>). Se mentre modifichi arriva un cambiamento da remoto, la pagina non viene sovrascritta: compare un banner "ricarica".</div>
+
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>09:50</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Moduli<span class="s">Apri una sezione per modificarla, poi premi SALVA MODULI.</span></span></div>
+            <div class="ph-body">
+                <div class="box" style="padding:8px">
+                    <div class="acc" style="border:0;padding:0 0 6px;margin:0"><span class="ic">🍳</span>Reparti e smistamento<span class="n">⌄</span></div>
+                    <div class="grid2" style="margin-bottom:5px">
+                        <span class="chip" style="text-align:center">Solo cucina</span><span class="chip" style="text-align:center">Solo griglia</span>
+                        <span class="chip on" style="text-align:center">Cucina + griglia</span><span class="chip" style="text-align:center">Solo pizza</span>
+                    </div>
+                    <div class="setrow"><div class="tx"><b>+ Reparto Pizza</b><small>Terzo reparto con schermo e stampante propri.</small></div><div class="sw on"></div></div>
+                    <div class="setrow"><div class="tx"><b>Schermo cucina</b><small>Comande sul monitor della cucina.</small></div><div class="sw on"></div></div>
+                    <div class="setrow"><div class="tx"><b>Stampante cucina</b><small>Comande stampate in cucina.</small></div><div class="sw on"></div></div>
+                    <div class="lbl" style="margin-top:6px">Smistamento con la Pizza (una sola scelta)</div>
+                    <div class="seg"><span class="on">Pizza da sola</span><span>La pizzeria vede tutto</span><span>Tutti vedono tutto</span></div>
+                    <div class="lbl">📣 Chiamata piatti dalla sala</div>
+                    <div class="setrow"><div class="tx"><b>Chiamata sugli schermi</b></div><div class="sw on"></div></div>
+                    <div class="setrow"><div class="tx"><b>Chiamata in stampa</b></div><div class="sw"></div></div>
+                </div>
+                <div class="acc"><span class="ic">💶</span>Cassa<span class="n">1 di 3 attivi ›</span></div>
+                <div class="acc"><span class="ic">🛠</span>Funzioni, prenotazioni e carni<span class="n">›</span></div>
+                <div class="acc"><span class="ic">🧾</span>Scontrino, logo e QR<span class="n">›</span></div>
+                <div class="acc"><span class="ic">🗂</span>Sezioni del menu<span class="n">19/19 ›</span></div>
+                <div class="acc"><span class="ic">↕</span>Ordine delle sezioni<span class="n">›</span></div>
+                <div class="acc"><span class="ic">📋</span>Formato comande<span class="n">›</span></div>
+                <div class="acc"><span class="ic">📊</span>Report e grafici<span class="n">›</span></div>
+                <div class="btnrow"><span class="btn k">INDIETRO</span><span class="btn g">SALVA MODULI</span></div>
+            </div>
+        </div>
+        <div class="spiega">
+            <p>Le 8 sezioni, nell'ordine in cui compaiono:</p>
+            <ol>
+                <li>🍳 Reparti e smistamento</li>
+                <li>💶 Cassa</li>
+                <li>🛠 Funzioni, prenotazioni e carni</li>
+                <li>🧾 Scontrino, logo e QR</li>
+                <li>🗂 Sezioni del menu (con i Gruppi di sezioni)</li>
+                <li>↕ Ordine delle sezioni</li>
+                <li>📋 Formato comande</li>
+                <li>📊 Report e grafici</li>
+            </ol>
+            <p>Il dettaglio di ogni opzione è nelle tabelle qui sotto.</p>
+        </div>
+    </div>
+
+    <h4>① 🍳 Reparti e smistamento</h4>
+    <div class="table-wrap"><table>
+        <tr><th>Opzione</th><th>Cosa fa</th></tr>
+        <tr><td><b>Scelta principale</b> (griglia 2×2): Solo cucina · Solo griglia · Cucina + griglia · Solo pizza</td><td>Quali reparti di preparazione usa il ristorante (<code>modalitaReparto</code>). Con un solo reparto, quel reparto riceve <b>ogni</b> riga da preparare (piatto o aggiunta con almeno un reparto acceso), non solo quelle con il proprio interruttore. Le voci di sala restano escluse.</td></tr>
+        <tr><td><b>+ Reparto Pizza</b></td><td>Aggiunge la pizzeria a Solo cucina, Solo griglia o Cucina + griglia. Con Solo pizza è già attivo. Spento di default.</td></tr>
+        <tr><td>Schermo / Stampante / Raggruppa piatti uguali — per Cucina, Griglia e Pizza</td><td>Per ogni reparto: monitor sì/no, stampante sì/no, stampa "2 × carbonara" invece di due righe.</td></tr>
+        <tr><td><b>Sposta voci in pizzeria…</b></td><td>Finestra con l'elenco delle sezioni e il numero di voci (Pizze già spuntata, scelta multipla). Accende "Va al reparto pizza" sulle voci scelte. Bevande, coperti, sconti e ingredienti sono esclusi.</td></tr>
+        <tr><td><b>Smistamento ordini</b> (una sola scelta, con Cucina + griglia)</td><td>• <b>Tutto a entrambi i reparti</b>: ognuno riceve tutto, con l'etichetta del reparto.<br>• <b>Cucina e griglia unificate</b>: un solo schermo e una sola stampa, quelli della Cucina (la Griglia non riceve nulla).<br>• <b>Gli extra seguono il piatto</b>: l'ingrediente extra va al reparto del piatto.<br>• <b>Solo al reparto di competenza</b>: ogni piatto va solo al suo reparto.</td></tr>
+        <tr><td><b>Smistamento con la Pizza</b> (visibile con + Reparto Pizza e almeno un altro reparto)</td><td>• <b>Pizza da sola</b> (predefinito): la pizzeria riceve solo le pizze.<br>• <b>La pizzeria vede tutto</b>: pizze + comanda degli altri reparti, con l'etichetta.<br>• <b>Tutti vedono tutto</b>: anche cucina e griglia ricevono le pizze.<br>Le righe senza reparto non arrivano a nessuno; ogni reparto segna fatte le voci solo sul proprio schermo.</td></tr>
+        <tr><td><b>📣 Chiamata piatti dalla sala</b></td><td><b>Chiamata sugli schermi</b> (accesa di default, serve almeno uno schermo di reparto): i piatti chiamati lampeggiano. <b>Chiamata in stampa</b> (spenta di default, serve almeno una stampante di reparto): ogni reparto stampa i suoi piatti chiamati. Con entrambe spente il pulsante in Comanda non compare.</td></tr>
+    </table></div>
+
+    <h4>② 💶 Cassa</h4>
+    <div class="table-wrap"><table>
+        <tr><th>Opzione</th><th>Cosa fa</th></tr>
+        <tr><td><b>Stampante cassa</b></td><td>Preconti e scontrini non fiscali stampati.</td></tr>
+        <tr><td><b>Coperto bambini</b></td><td>Bambini in Comanda, Menu e Cassa (<code>opzioneBambini</code>).</td></tr>
+        <tr><td><b>Saletta baby sitter</b></td><td>Sala bambini in Comanda, Menu e Cassa (<code>opzioniSaletta</code>). La saletta è una parte dei bambini.</td></tr>
+    </table></div>
+
+    <h4>③ 🛠 Funzioni, prenotazioni e carni</h4>
+    <div class="table-wrap"><table>
+        <tr><th>Opzione</th><th>Cosa fa</th></tr>
+        <tr><td><b>Fasce orarie dei servizi</b></td><td>Pranzo (default 10:00–17:00) e fine Cena (default 04:00); la cena inizia da sola 1 minuto dopo la fine del pranzo. Conta l'ora di apertura del tavolo; fuori fascia non si aprono tavoli.</td></tr>
+        <tr><td><b>Ingredienti del piatto</b></td><td>Campo Ingredienti nel piatto e avviso sugli extra già presenti (<code>checkIngredienti</code>).</td></tr>
+        <tr><td><b>Rimozione ingredienti</b></td><td>Chiede conferma se si toglie un ingrediente che non è nel piatto. Il pulsante "− Ingrediente" c'è sempre.</td></tr>
+        <tr><td><b>Sconto per rimozione</b></td><td>Toglie dal prezzo l'ingrediente rimosso (usa la "detrazione" della voce).</td></tr>
+        <tr><td><b>Grammatura carni</b></td><td>Mostra i grammi delle carni a peso.</td></tr>
+        <tr><td><b>Peso carni da Comanda</b></td><td>Il cameriere inserisce il peso (pagina PESI in Comanda).</td></tr>
+        <tr><td><b>Consigliati</b></td><td>Piatti e ingredienti consigliati in Comanda.</td></tr>
+        <tr><td><b>Prenotazioni</b> + <b>Tipo di agenda</b></td><td>Card Prenotazioni nella Home del titolare. Tipo: <b>Semplice</b> (capienza della sala) oppure <b>A tavoli</b> (pianta con semaforo).</td></tr>
+        <tr><td><b>Carica CSV / XLS</b></td><td>Card di import del menu nell'app del titolare (<code>abilitaCaricaCsv</code>).</td></tr>
+        <tr><td><b>Magazzino</b> <span class="tag-new">NOVITÀ</span></td><td>Scorte con colori e avvisi in Comanda; il titolare può spegnerlo. <b>Acceso</b> di default.</td></tr>
+        <tr><td><b>Pianta della sala</b> <span class="tag-new">NOVITÀ</span></td><td>Il titolare prepara la sala: tavoli, sedie e passaggi. <b>Spenta</b> di default.</td></tr>
+        <tr><td><b>Predisposizione automatica</b> <span class="tag-new">NOVITÀ</span></td><td>Nella pianta, la sala preparata da sola per le prenotazioni del giorno. Accesa di default, vale solo con Pianta della sala <b>e</b> Prenotazioni accese.</td></tr>
+    </table></div>
+
+    <h4>④ 🧾 Scontrino, logo e QR</h4>
+    <ul>
+        <li><b>Logo del ristorante</b>: il logo stampato in testa allo scontrino, scelto da una galleria (+ Aggiungi logo, Rimuovi), con allineamento Sinistra/Centro/Destra.</li>
+        <li><b>QR code</b>: un QR con una frase sullo scontrino (frase sopra/sotto, posizione in alto o in basso).</li>
+        <li><b>Logo delle notifiche</b>: sostituisce l'icona standard delle notifiche. Se il cliente non ce l'ha, la Root propone il logo dell'app e accende l'interruttore ("Proposto il logo dell'app: tocca SALVA MODULI per usarlo").</li>
+    </ul>
+    <p class="small">Le immagini vanno nel nodo <code>impostazioni_immagini</code> (galleria di immagini Base64); gli interruttori restano in <code>impostazioni_app</code>.</p>
+
+    <h4>⑤ 🗂 Sezioni del menu e Gruppi di sezioni</h4>
+    <p>Le 23 sezioni (Antipasti, Stuzzichini, Angolo gastronomico, Crudi, Primi, Pizze, Secondi, Carni a peso, Panini, Contorni, Vegani, Baby, Senza glutine, Senza lattosio, Intolleranze, Bibite, Birre, Vini, Digestivi, Dolci, Menu fisso, Piatto personalizzato, Piatto giorno) sono tutte attive di default. <span class="tag-new">NOVITÀ 1.3.0</span> <b>Stuzzichini</b> (polpette, olive, patatine…) è nuova; <b>Digestivi</b> ha preso il posto di Liquori e comprende anche i caffè: i piatti che erano nei Liquori si ritrovano lì. Le sezioni spente qui <b>non compaiono</b> nell'app del ristorante. Il Titolare, a sua volta, può spegnere tra quelle permesse le sezioni che non usa.</p>
+    <p><b>Gruppi di sezioni</b> (si accendono in modo indipendente; spenti di default tranne 🛡️ Intolleranze, acceso di default):</p>
+    <div class="table-wrap"><table>
+        <tr><th>Gruppo</th><th>Sezioni</th></tr>
+        <tr><td>🥤 Bevande</td><td>Bibite, Birre, Vini, Digestivi</td></tr>
+        <tr><td>🥟 Antipasti</td><td>Antipasti, Stuzzichini, Angolo gastronomico, Crudi</td></tr>
+        <tr><td>🥩 Secondi</td><td>Secondi, Carni a peso</td></tr>
+        <tr><td>🛡️ Intolleranze</td><td>🌾 Senza glutine, 🥛 Senza lattosio, ⚠️ Intolleranze (piatti per clienti allergici o intolleranti; priorità di partenza P2)</td></tr>
+    </table></div>
+    <p>Un gruppo con almeno 2 sezioni attive diventa <b>una sola pillola</b> in Comanda (dentro, le sotto-schede delle sezioni) e in Cassa "Aggiungi dal listino". Cambia solo l'aspetto: tipo delle voci, reparti, stampe, report e CSV restano identici.</p>
+
+    <h4>⑥ ↕ Ordine delle sezioni</h4>
+    <p>Usa le frecce ⬆️ ⬇️ per ordinare le sezioni attive. <b>Ripristina ordine standard</b> torna all'ordine di fabbrica.</p>
+
+    <h4>⑦ 📋 Formato comande</h4>
+    <div class="table-wrap"><table>
+        <tr><th>Opzione</th><th>Cosa fa</th></tr>
+        <tr><td><b>Stile di stampa e schermo Cucina / Griglia</b>: Normale · Personalizzata · Tabellare</td><td>Personalizzata: "Ordina i piatti per" Priorità / Sezione / Inserimento. Tabellare: colonne priorità, piatto, sezione, reparto (58/80 mm), "Raggruppa la tabella per".</td></tr>
+        <tr><td><b>Piatto modificato dopo l'invio</b> <span class="tag-new">NOVITÀ</span></td><td>• <b>ModificaRettificaEraOra</b> (predefinita): blocco PIATTI MODIFICATI con le quantità, es. "ERA: 1x Carbonara" / "ORA: 1x Cotoletta"; cambi uguali raggruppati.<br>• <b>ModificaRettificaNuovoPiatto</b>: il piatto cambiato esce come nuovo, nel blocco "AL POSTO DEI PIATTI ELIMINATI".<br>Vale per stampa e schermi.</td></tr>
+        <tr><td><b>Cosa stampano i reparti con una rettifica</b> <span class="tag-new">NOVITÀ</span> (4 scelte)</td><td>1 · <b>Solo la rettifica</b> (predefinito): il reparto riceve il foglietto con i piatti eliminati e modificati, come sempre.<br>2 · <b>Rettifica + ordine aggiornato</b>: in più, l'ordine toccato ristampato già corretto.<br>3 · <b>Solo l'ordine aggiornato</b>: solo l'ordine corretto ("ORDINE … AGGIORNATO ALLE hh:mm / SOSTITUISCE COMANDA DELLE hh:mm").<br>4 · <b>Nessuna stampa (a voce)</b>: le rettifiche non si stampano; il cameriere avvisa a voce.<br>Decide <b>solo</b> cosa esce dalle stampanti dei reparti: dati, Cassa, schermi, Report e magazzino non cambiano. EraOra / NuovoPiatto vale per le scelte 1 e 2 (grigio con 3 e 4). I piatti nuovi dello stesso invio partono sempre.</td></tr>
+    </table></div>
+
+    <h4>⑧ 📊 Report e grafici</h4>
+    <ul>
+        <li><b>Report presenze e ricavi</b>: confronti per settimana e fine mese (<code>abilitaReportAvanzati</code>).</li>
+        <li><b>Grafici nei report</b>: grafici settimana/mese e cibi più venduti. Spento = restano solo i numeri.</li>
+    </ul>
+
+    <h3 id="cap2-pwd">2.6 Password ruoli, Telefoni e turni, Stampanti</h3>
+    <h4>🔑 Password ruoli</h4>
+    <p>Tre campi: <b>Titolare (Admin e Cassa)</b>, <b>Comanda (Camerieri)</b>, <b>Preparazione (Cucina/Griglia/Pizza)</b>. Scrivi la nuova password e salva: le modifiche valgono subito sui telefoni del locale. <b>Cambiare una password disconnette i telefoni di quel ruolo</b> (la Root cancella le loro sessioni).</p>
+    <h4>📱 Telefoni e turni</h4>
+    <ul>
+        <li><b>Turno collaboratori</b>: <b>Chiudi turno</b> / <b>Apri turno</b> blocca o riapre l'accesso di camerieri e cucina (il Titolare entra sempre).</li>
+        <li><b>Telefoni registrati</b>: per ogni dispositivo nome e cognome di chi lo usa, modello, codice, <b>App v…</b> e ultimo accesso, con il badge <span class="badge g">In servizio</span> <span class="badge y">Riposo</span> <span class="badge r">Bloccato</span>. Pulsanti: <b>Riposo oggi</b> / <b>Riattiva oggi</b> (blocco temporaneo), <b>Blocca</b> / <b>Sblocca</b> (blocco definitivo, es. ex dipendente), <b>Elimina</b>.</li>
+    </ul>
+    <h4>🖨 Stampanti e Cassaforte IP</h4>
+    <ol class="steps">
+        <li>In alto vedi gli <b>indirizzi configurati ora sull'app del cliente</b> (Cucina, Griglia, Pizza, Cassa).</li>
+        <li><b>Copia questi indirizzi nella Cassaforte</b> li porta nei campi della Cassaforte IP (Cloud Root), nel formato <code>[IP stampante]:9100</code>.</li>
+        <li><b>Salva nella Cassaforte</b> li registra nel tuo database Root (<code>backupIpCucina</code>, <code>backupIpGriglia</code>, <code>backupIpCassa</code>, <code>backupIpPizza</code>).</li>
+        <li>Se al ristorante qualcuno cancella o sbaglia un indirizzo, <b>RIPRISTINA IP</b> (in basso) li rimanda al locale, senza toccare stato (pausa/deviata) e salute delle stampanti.</li>
+    </ol>
+
+    <h3 id="cap2-menu">2.7 Menu completo e Importa da file</h3>
+    <h4>📖 Menu completo (modifica voce per voce)</h4>
+    <p>Scegli la <b>Sezione del menu</b> con i chip in alto, poi tocca una voce in "Voci presenti" per modificarla o <b>Nuova voce</b> per crearla. Campi: nome, N°, prezzo €, detrazione −€, nome breve in stampa, descrizione, ingredienti separati da virgola; interruttori <b>Invia in Cucina</b>, <b>Invia alla Griglia</b>, <b>Va al reparto pizza</b>, <b>Non disponibile oggi</b>, <b>Non usabile come aggiunta</b>. Premi <b>Salva voce</b>.</p>
+
+    <h4>📄 Importa da file <span class="tag-new">NOVITÀ 02/12</span></h4>
+    <p>Dal 02/12 esiste <b>un solo formato</b> di file, valido <b>sia dall'app</b> del ristorante (Configurazione → Importa menu da file CSV/XLS) <b>sia dalla Root</b> (Importa da file). È descritto nel capitolo <a href="#cap13-import">13.3</a>.</p>
+    <ol class="steps">
+        <li>Scegli <b>Excel (.xls)</b> o <b>CSV</b> e premi <b>Scarica il modello</b> (salvato nella cartella Download, con tutte le sezioni).</li>
+        <li>Compilalo sul PC e copialo sul telefono.</li>
+        <li><b>Carica il file compilato</b> → <b>Scegli file .xls o .csv</b>. I piatti nuovi si aggiungono, quelli esistenti (stessa sezione + stesso nome) si aggiornano; le celle vuote non cancellano i valori già presenti.</li>
+    </ol>
+    <p>Guida completa, modelli ed esempi: <a href="scaricaxls.html">📊 scaricaxls.html</a> (stessa cartella di questo manuale).</p>
+
+    <h3 id="cap2-licenza">2.8 Licenza e APK, backup</h3>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>10:02</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Licenza e APK<span class="s">testVittorio000</span></span></div>
+            <div class="ph-body">
+                <div class="box"><div class="lbl">Identità, JSON e logo</div>Titolare: [nome]  ·  ID: testVittorio000
+                    <div class="btnrow" style="margin-top:6px"><span class="btn line">Scarica JSON</span><span class="btn line">Condividi JSON</span></div>
+                    <span class="btn line">Modifica dati, JSON e logo</span></div>
+                <div class="box"><div class="lbl">Licenza</div><span class="badge g" style="font-size:12px;padding:4px 12px">● Licenza attiva</span>
+                    <div class="btn r" style="margin-top:6px">Sospendi</div></div>
+                <div class="box"><div class="lbl">Pacchetto APK</div><div class="btnrow"><span class="btn line">Scarica APK</span><span class="btn g">Invia su WhatsApp</span></div></div>
+                <div class="box"><div class="lbl">Backup del database</div><div class="btn t">Esporta backup completo</div></div>
+            </div>
+        </div>
+        <div class="spiega">
+            <ul>
+                <li><b>Identità, JSON e logo</b>: dati registrati e <code>google-services.json</code> del cliente. "Modifica dati, JSON e logo" apre la finestra con i due riquadri di caricamento; le modifiche vengono sincronizzate su GitHub (<code>ristorante-config-rilascio</code>).</li>
+                <li><b>Licenza</b>: <b>Sospendi</b> blocca l'app su <b>tutti</b> i dispositivi del locale (scrive <code>stato_licenza_app/bloccato_da_root = true</code> con un motivo): tutti i ruoli vengono espulsi con il messaggio "Sessione terminata". <b>Riattiva</b> la sblocca.</li>
+                <li><b>Pacchetto APK</b>: l'ultimo APK compilato per questo cliente; scaricalo o mandalo su WhatsApp.</li>
+                <li><b>Backup del database</b>: <b>Esporta backup completo</b> legge tutto il database del cliente una volta e lo salva come <code>backup_&lt;idCliente&gt;_&lt;aaaa-mm-gg_hhmm&gt;.json</code> nella cartella Download, con possibilità di condividerlo. Il piano Spark non fa backup automatici: fallo prima di ogni aggiornamento importante.</li>
+            </ul>
+            <div class="note danger"><b>Attenzione</b>Il file di backup contiene anche le password dei ruoli: conservalo in una cartella privata e non mandarlo a nessuno.</div>
+        </div>
+    </div>
+
+    <h3 id="cap2-sistema">2.9 Sistema e log</h3>
+    <ul>
+        <li><b>Versione Console Root</b>: stato "Aggiornata · v…" oppure nuova versione disponibile; pulsanti <b>Controlla / Installa</b> e <b>Compila su GitHub</b> (vedi capitolo <a href="#cap3-root">3.7</a>).</li>
+        <li><b>APK della Console Root</b>: <b>Salva APK</b> in Download o <b>Condividi</b> l'APK installato qui (utile per installare la Root su un altro telefono).</li>
+        <li><b>Log e diagnostica</b>: un log separato per ogni ristorante. Scegli la <b>Sorgente</b>, poi <b>Copia</b> o <b>Svuota</b>. Il log arriva dalla "Scatola Nera" dei telefoni: ultimi 10 minuti, circa 6,5 KB, più i crash salvati e inviati alla riapertura dell'app.</li>
+        <li><b>Password della console</b>: solo <b>Cambia password</b> (la password con cui entri nella Root). Il token GitHub è in Cloud APK.</li>
+        <li>L'Area Sistema mostra anche l'<b>UID</b> del tuo account con il tasto <b>COPIA</b>: serve per le regole Firebase della Root (<code>[UID]</code>).</li>
+    </ul>
+
+    <h3 id="cap2-cloud">2.10 Cloud APK e rilascio, nuovo cliente</h3>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>10:10</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Cloud APK e rilascio<span class="s"><span class="dot"></span>Online · Root</span></span></div>
+            <div class="ph-body">
+                <div class="box"><div class="lbl">Repository GitHub</div>🔐 Chiave di accesso e lettura dei clienti <span class="badge g">Token attivo</span>
+                    <div class="btnrow" style="margin-top:5px"><span class="btn line">Imposta token</span><span class="btn line">Leggi da GitHub</span></div></div>
+                <div class="box"><div class="lbl">Nuovo cliente</div><span class="btn p">➕ + Nuovo cliente</span><small style="color:#6B7280">Titolare, google-services.json e logo</small></div>
+                <div class="box"><div class="lbl">Rilascio</div>
+                    <div class="setrow"><div class="tx"><b>Aggiornamento obbligatorio</b><small>Se attivo, l'app resta bloccata finché non viene aggiornata</small></div><div class="sw"></div></div>
+                    <div class="field">Note di rilascio (facoltative)</div></div>
+                <div class="box"><div class="lbl">Clienti e APK</div>
+                    <div class="seg"><span class="on">Solo test</span><span>Tutti</span><span>Nessuno</span></div>
+                    <div class="setrow"><div class="tx"><b>☑ testVittorio000</b><small>Ristorante di prova</small></div>📤</div>
+                    <div class="setrow"><div class="tx"><b>☐ [ID cliente]</b><small>[nome ristorante]</small></div>📤</div>
+                </div>
+                <div class="btn g">🚀 AVVIA BUILD (1)</div>
+            </div>
+        </div>
+        <div class="spiega">
+            <h4 style="margin-top:0">Token GitHub</h4>
+            <p>La Root usa un <code>[token GitHub]</code> per leggere/scrivere le cartelle dei clienti e per avviare le compilazioni. Si imposta con <b>Imposta token</b>; è sempre mascherato. Senza token valido, ogni azione su GitHub chiede di inserirlo.</p>
+            <h4>Creare un cliente nuovo</h4>
+            <ol class="steps">
+                <li>Prepara in Firebase il progetto del cliente (database in <i>europe-west1</i> in modalità bloccata, accesso <b>Anonimo</b> ed <b>Email/password</b> attivi, regole del cliente pubblicate, app Android registrata) e scarica <code>google-services.json</code>. Prepara il logo (PNG o JPG quadrato).</li>
+                <li>Root → <b>Cloud APK e rilascio</b> → <b>+ Nuovo cliente</b>.</li>
+                <li>Scrivi <b>Nome</b> e <b>Cognome</b> del titolare: l'<b>ID cliente</b> si calcola da solo (non modificarlo). Scrivi il <b>Nome App sul Telefono</b>.</li>
+                <li><b>Carica file JSON</b> (controlla che il progetto indicato sia quello giusto) e <b>Carica immagine</b> (logo).</li>
+                <li><b>Salva e sincronizza</b>: la cartella del cliente viene creata su <code>ristorante-config-rilascio</code>.</li>
+                <li>Apri il cliente da <b>Ristoranti clienti</b>: annota le <b>password iniziali</b>, imposta i <b>Moduli</b> e carica il menu.</li>
+                <li>Compila l'APK (capitolo 3, passi 3–6) e installalo sui telefoni del locale.</li>
+            </ol>
+            <h4>Riga del cliente</h4>
+            <p>Spunta la casella per includerlo nella build. Il tasto 📤 invia subito l'APK su WhatsApp; tocca la riga (<b>Mostra azioni</b>) per <b>Scarica</b> e <b>WhatsApp</b>. In alto c'è la ricerca istantanea e il contatore dei selezionati.</p>
+        </div>
+    </div>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter ota" id="cap3">
+    <h2>🚀 3. Aggiornare le app dei clienti dal Root</h2>
+    <p>Questo è il percorso completo per portare una nuova versione dell'app sui telefoni dei ristoranti. In breve:</p>
+    <div class="flow">
+        <span class="st">1 · Alza la versione</span><span class="ar">→</span>
+        <span class="st">2 · Push sul ramo predefinito</span><span class="ar">→</span>
+        <span class="st">3 · Root: AVVIA BUILD</span><span class="ar">→</span>
+        <span class="st">4 · GitHub compila e firma</span><span class="ar">→</span>
+        <span class="st">5 · Pubblica su ristorante-apk-rilascio</span><span class="ar">→</span>
+        <span class="st">6 · I telefoni propongono l'aggiornamento</span>
+    </div>
+
+    <h3>3.1 Prima di iniziare (si fa una volta sola)</h3>
+    <ul>
+        <li><b>Una sola chiave di firma per sempre</b> (<code>ristorante-release.jks</code>, alias <code>ristorante</code>), uguale per app ristorante e Root. Android installa un aggiornamento solo se è firmato con la stessa chiave dell'app già installata: <b>se la chiave cambia, gli aggiornamenti non si installano più</b>. Tienine sempre una copia di backup.</li>
+        <li>Nel repository <code>RistoranteApp_V2</code> su GitHub (Settings → Secrets and variables → Actions) devono esserci i segreti: <code>GH_PAT</code>, <code>RELEASE_KEYSTORE_BASE64</code>, <code>RELEASE_KEYSTORE_PASSWORD</code>, <code>RELEASE_KEY_ALIAS</code>, <code>RELEASE_KEY_PASSWORD</code>. Gli stessi servono per la Root nel repository <code>RistoranteRootApp_V2</code>.</li>
+        <li>Nella Root, <b>Cloud APK e rilascio</b> → badge <b>Token attivo</b> (il <code>[token GitHub]</code> deve poter avviare i workflow e scrivere sui repository).</li>
+        <li>Ogni cliente ha la sua cartella in <code>ristorante-config-rilascio</code> con <code>config_cliente.properties</code> e <code>google-services.json</code> (il logo è facoltativo: senza, si usa l'icona predefinita e il workflow lo segnala).</li>
+    </ul>
+
+    <h3>3.2 Passo 1 — Alzare il numero di versione</h3>
+    <ol class="steps">
+        <li>Apri <code>RistoranteApp_V2/app/src/main/java/com/example/ristoranteapp/VersioneAppConfig.java</code>.</li>
+        <li>Cambia <code>VERSIONE_SOFTWARE</code>, ad esempio da <code>"1.1.0"</code> a <code>"1.1.1"</code>. Se vuoi, aggiorna anche <code>NOTE_RILASCIO_DEFAULT</code> (si usa quando nella Root non scrivi note).</li>
+        <li>Il numero interno si calcola da solo: <code>versionCode = MAJ×10000 + MIN×100 + PAT</code> (1.1.1 → <b>10101</b>). Gradle e il workflow leggono entrambi questa costante.</li>
+    </ol>
+    <pre>public static final String VERSIONE_SOFTWARE = "1.1.1";   // era "1.1.0"</pre>
+    <div class="note danger"><b>Perché è obbligatorio</b>I telefoni si aggiornano <b>solo se il numero sale</b>. Con lo stesso numero il workflow pubblica lo stesso, ma avvisa che i telefoni non vedranno nulla; con un numero più basso il workflow <b>si blocca</b>.</div>
+
+    <h3>3.3 Passo 2 — Mettere il codice sul ramo predefinito</h3>
+    <ol class="steps">
+        <li>Fai commit delle modifiche (codice + nuova versione).</li>
+        <li>Fai <b>push</b> e porta il lavoro sul <b>ramo predefinito</b> del repository <code>RistoranteApp_V2</code> (oggi è <code>master</code>), ad esempio con una pull request dal ramo di sviluppo e <b>Merge</b>.</li>
+    </ol>
+    <div class="note warn"><b>Importante</b>La compilazione avviata dalla Root (<code>repository_dispatch</code>) usa <b>sempre il ramo predefinito</b>. Codice rimasto su un altro ramo, o non ancora inviato con push, <b>non</b> finisce nell'APK.</div>
+
+    <h3>3.4 Passo 3 — Avviare la compilazione dalla Root</h3>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>11:00</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Cloud APK e rilascio</span></div>
+            <div class="ph-body">
+                <div class="box"><div class="lbl">Rilascio</div>
+                    <div class="setrow"><div class="tx"><b>Aggiornamento obbligatorio</b><small>Se attivo, l'app resta bloccata finché non viene aggiornata</small></div><div class="sw"></div></div>
+                    <div class="field" style="color:#111827">Correzioni Cassa e Magazzino</div></div>
+                <div class="box"><div class="lbl">Clienti e APK</div>
+                    <div class="seg"><span>Solo test</span><span>Tutti</span><span class="on">Nessuno</span></div>
+                    <div class="setrow"><div class="tx"><b>☑ testVittorio000</b></div>📤</div>
+                    <div class="setrow"><div class="tx"><b>☑ [ID cliente]</b></div>📤</div>
+                </div>
+                <div class="btn g">🚀 AVVIA BUILD (2)</div>
+                <div class="box" style="border:2px solid #2E7D32;margin-top:8px">
+                    <b>Avvia compilazione Cloud APK</b><br>
+                    <span style="color:#4B5563">Vuoi compilare su GitHub Actions l'APK per:<br>• testVittorio000<br>• [ID cliente]<br>Obbligatorio: NO (Default)</span>
+                    <div class="btnrow" style="margin-top:6px"><span class="btn k">ANNULLA</span><span class="btn g">AVVIA COMPILAZIONE</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="spiega">
+            <ol class="steps">
+                <li>Root → Home → <b>Cloud APK e rilascio</b>.</li>
+                <li>Card <b>Rilascio</b>: lascia <b>Aggiornamento obbligatorio</b> spento (salvo casi particolari, vedi 3.6) e, se vuoi, scrivi le <b>Note di rilascio</b>: compariranno nella finestra di aggiornamento sui telefoni.</li>
+                <li>Card <b>Clienti e APK</b>: premi <b>Nessuno</b> e spunta solo i clienti da aggiornare. Consiglio: prima solo <b>testVittorio000</b> (pulsante <b>Solo test</b>), poi gli altri.</li>
+                <li>Premi <b>🚀 AVVIA BUILD (n)</b> → controlla l'elenco e "Obbligatorio" → <b>AVVIA COMPILAZIONE</b>.</li>
+                <li>Compare <b>"Compilazione Avviata su GitHub!"</b> → <b>PERFETTO</b>. La Root ha inviato a GitHub l'evento <code>compila_apk_clienti</code> con <code>lista_clienti</code>, <code>obbligatorio</code> e <code>note_versione</code>.</li>
+            </ol>
+            <div class="note info"><b>Errore "GitHub Actions (HTTP …)"</b>Il token non è valido o non ha i permessi: reimpostalo con <b>Imposta token</b>.</div>
+            <p class="small">In alternativa si può avviare il workflow a mano da GitHub → Actions → "Compila e Pubblica APK Clienti" → <b>Run workflow</b> (campi <code>lista_clienti</code>, <code>obbligatorio</code>, <code>note_versione</code>).</p>
+        </div>
+    </div>
+
+    <h3>3.5 Passo 4 — Cosa fa GitHub (workflow <code>build_apk_clienti.yml</code>)</h3>
+    <p>Apri <code>github.com/[account GitHub]/RistoranteApp_V2/actions</code> e aspetta il pallino <b>verde</b> (di solito pochi minuti per cliente). Per ogni cliente della lista il workflow:</p>
+    <ol class="steps">
+        <li><b>Ripulisce</b> icone e configurazione, così nessun cliente "eredita" il logo del precedente.</li>
+        <li><b>Copia</b> la cartella del cliente da <code>ristorante-config-rilascio</code> (errore se manca la cartella, <code>config_cliente.properties</code> o <code>google-services.json</code>).</li>
+        <li><b>Controlla la versione</b> confrontandola con <code>versione_&lt;id&gt;.json</code> già pubblicato:
+            <ul>
+                <li>più vecchia → <b>errore, cliente bloccato</b> ("Alza VERSIONE_SOFTWARE");</li>
+                <li>uguale → <b>avviso</b>: si pubblica, ma i telefoni già installati non vedranno l'aggiornamento.</li>
+            </ul></li>
+        <li><b>Compila</b> con <code>./gradlew assembleRelease</code>, firmando con la chiave ufficiale.</li>
+        <li><b>Verifica la firma</b> con <code>apksigner</code>, stampa l'impronta SHA-256 e la confronta con quella ufficiale: se è diversa il cliente <b>fallisce</b> (un APK con un'altra chiave non si installerebbe sopra quello esistente).</li>
+        <li><b>Scrive</b> <code>APK_&lt;id&gt;.apk</code> e <code>versione_&lt;id&gt;.json</code> (campi <code>idCliente</code>, <code>nomeCognomeCliente</code>, <code>nomeRistorante</code>, <code>versionCode</code>, <code>versionName</code>, <code>obbligatorio</code>, <code>urlApk</code>, <code>note</code>, <code>noteVersione</code>, <code>dataRilascio</code>).</li>
+    </ol>
+    <p>Alla fine fa commit e push <b>solo</b> su <code>ristorante-apk-rilascio</code>. Se un cliente fallisce, gli altri vengono pubblicati lo stesso e l'esito finale è <b>rosso</b>: leggi il riepilogo "Compilati / Falliti" nel log.</p>
+
+    <h3>3.6 Passo 5 — Cosa succede sui telefoni</h3>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>11:20</span><span>📶 🔋</span></div>
+            <div class="ph-body">
+                <div class="box" style="border-radius:20px;padding:14px">
+                    <b style="font-size:14px">Nuovo aggiornamento (v1.1.1)</b>
+                    <p style="color:#4B5563;margin:6px 0">Correzioni Cassa e Magazzino</p>
+                    <div class="btnrow"><span class="btn k">PIÙ TARDI</span><span class="btn">AGGIORNA ORA</span></div>
+                </div>
+                <div class="box" style="border-radius:20px;padding:14px">
+                    <b style="font-size:14px">🔒 Aggiornamento obbligatorio (v1.1.1)</b>
+                    <p style="color:#4B5563;margin:6px 0">⚠️ Questo aggiornamento è OBBLIGATORIO per continuare a usare l'applicazione.</p>
+                    <div class="btn">AGGIORNA ORA</div>
+                </div>
+                <div class="box"><b>Download aggiornamento</b><div style="height:7px;background:#E5E7EB;border-radius:9px;margin-top:5px"><div style="width:64%;height:7px;background:#1565C0;border-radius:9px"></div></div></div>
+            </div>
+        </div>
+        <div class="spiega">
+            <ul>
+                <li>L'app legge <code>&lt;URL_CLOUD_APK&gt;/versione_&lt;idCliente&gt;.json</code> (se manca, ripiega su <code>versione.json</code>).</li>
+                <li><b>Controllo automatico</b> all'apertura e al ritorno sull'app, <b>al massimo ogni 10 minuti</b>.</li>
+                <li><b>Controllo manuale</b>: Titolare → Configurazione → Impostazioni → <b>AGGIORNAMENTI SOFTWARE</b> → <b>Controlla</b> (sempre, senza limite di tempo).</li>
+                <li><b>Facoltativo</b>: la finestra compare una volta per versione e si può rimandare con <b>PIÙ TARDI</b>.</li>
+                <li><b>Obbligatorio</b>: la finestra non si chiude finché non si aggiorna. Usalo solo quando serve davvero, poi rimetti l'interruttore spento per le build successive.</li>
+                <li><b>AGGIORNA ORA</b>: se serve, l'app chiede il permesso "Installa app sconosciute"; poi scarica con la barra di avanzamento, controlla che l'APK sia della stessa app e più recente, e apre l'installatore di Android.</li>
+            </ul>
+            <div class="note warn"><b>Un tocco di conferma serve sempre</b>Android non permette aggiornamenti silenziosi fuori dal Play Store: qualcuno deve toccare <b>Aggiorna/Installa</b> sul telefono. I dati (menu, tavoli, storico) restano: sono nel database, non nel telefono.</div>
+        </div>
+    </div>
+
+    <h3>3.7 Passo 6 — Verificare</h3>
+    <ol class="steps">
+        <li>Sul telefono, in basso nella schermata di accesso: <b>Versione 1.1.1</b>.</li>
+        <li>Root → cliente → Impostazioni app → <b>Telefoni e turni</b>: ogni telefono mostra <b>App v1.1.1</b> dopo il suo accesso.</li>
+        <li>Nel browser: <code>https://raw.githubusercontent.com/[account GitHub]/ristorante-apk-rilascio/main/versione_&lt;id&gt;.json</code> deve riportare il nuovo <code>versionName</code>.</li>
+    </ol>
+
+    <h3 id="cap3-root">3.8 Aggiornare la Console Root</h3>
+    <ol class="steps">
+        <li>Alza <code>VERSIONE_ROOT</code> in <code>RistoranteRootApp_V2/app/src/main/java/com/example/ristoranterootapp/VersioneRootConfig.java</code> (stessa formula del versionCode) e porta il codice sul ramo predefinito di <code>RistoranteRootApp_V2</code>.</li>
+        <li>Root → <b>Sistema e log</b> → card <b>Versione Console Root</b> → <b>Compila su GitHub</b>.</li>
+        <li>Nella finestra "Compila nuova versione RootApp" scrivi le note (facoltative) → <b>AVVIA BUILD ROOT</b>. Parte il workflow <code>build_apk_root.yml</code> (evento <code>compila_apk_root</code>): firma, stesso controllo di versione (più vecchia = errore, uguale = avviso) e di impronta, pubblicazione di <code>RistoranteRootApp.apk</code> e <code>versione_root.json</code> su <code>ristorante-apk-rilascio</code>.</li>
+        <li>Dopo il pallino verde premi <b>Controlla / Installa</b> (la Root controlla anche da sola, al massimo ogni 10 minuti) e conferma l'installazione.</li>
+    </ol>
+
+    <h3>3.9 Errori tipici e come verificarli</h3>
+    <div class="table-wrap"><table>
+        <tr><th>Sintomo</th><th>Causa probabile</th><th>Cosa fare</th></tr>
+        <tr><td>Pallino rosso: "versione … più vecchia di quella già pubblicata"</td><td><code>VERSIONE_SOFTWARE</code> non alzata o più bassa</td><td>Alza la versione, push sul ramo predefinito, ripeti la build.</td></tr>
+        <tr><td>Pallino verde ma i telefoni non propongono nulla</td><td>Versione uguale a quella pubblicata (avviso giallo nel log) oppure controllo automatico non ancora scattato</td><td>Leggi gli avvisi del workflow; sul telefono usa <b>Controlla</b> nelle Impostazioni.</td></tr>
+        <tr><td>Nell'APK mancano le ultime modifiche</td><td>Codice non sul ramo predefinito o push non fatto</td><td>Controlla su GitHub l'ultimo commit del ramo predefinito.</td></tr>
+        <tr><td>"Cartella '…' non trovata" / mancano file</td><td>Cartella cliente assente o incompleta in <code>ristorante-config-rilascio</code></td><td>Root → cliente → Licenza e APK → <b>Modifica dati, JSON e logo</b> → salva e sincronizza.</td></tr>
+        <tr><td>"Segreto RELEASE_KEYSTORE_BASE64 mancante" / firma diversa</td><td>Segreti GitHub assenti o chiave sbagliata</td><td>Ricontrolla i 5 segreti; usa sempre la chiave ufficiale.</td></tr>
+        <tr><td>"failed to read PNG signature"</td><td>Logo copiato a mano senza conversione</td><td>Il build converte da solo PNG o JPEG in icone: ricarica il logo dalla Root.</td></tr>
+        <tr><td>Sul telefono: "App non installata" / "pacchetto in conflitto"</td><td>App installata firmata con un'altra chiave (es. vecchia build debug)</td><td>Solo quella volta: disinstalla e installa l'APK nuovo. Dalla volta dopo gli aggiornamenti vanno da soli.</td></tr>
+        <tr><td>"Errore GitHub Actions (HTTP 401/403/404)" nella Root</td><td>Token scaduto o senza permessi</td><td>Cloud APK → <b>Imposta token</b>.</td></tr>
+        <tr><td>Download si ferma o "Aggiornamento non riuscito"</td><td>Rete assente, permesso "Installa app sconosciute" negato</td><td>Concedi il permesso (Impostazioni Android → app → Installa app sconosciute), riprova con buona rete.</td></tr>
+    </table></div>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter titolare" id="cap4">
+    <h2>🔐 4. App ristorante: accesso, sessioni, turni e telefoni</h2>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>18:30</span><span>📶 🔋</span></div>
+            <div class="ph-body" style="padding:16px 12px">
+                <div style="text-align:center;font-size:30px">🍽️</div>
+                <div style="text-align:center;font-weight:700;font-size:15px">Gestione Ristorante</div>
+                <div style="text-align:center;color:#6B7280;font-size:11px;margin-bottom:10px">Chi sta usando questo telefono?</div>
+                <div class="seg"><span class="on">Titolare</span><span>Comanda</span><span>Preparazione</span></div>
+                <div class="field">[password del ruolo]</div>
+                <div class="setrow"><div class="tx"><b>Ricorda l'accesso su questo telefono</b></div><div class="sw on"></div></div>
+                <div class="btn" style="margin-top:6px">ENTRA</div>
+                <div style="text-align:center;color:#9CA3AF;font-size:10px">Versione 1.1.0</div>
+            </div>
+        </div>
+        <div class="spiega">
+            <ol class="steps">
+                <li>Scegli il ruolo: <b>Titolare</b>, <b>Comanda</b> o <b>Preparazione</b>.</li>
+                <li>Scrivi la password del ruolo (la danno il proprietario del software o il Titolare).</li>
+                <li>Se vuoi, accendi <b>Ricorda l'accesso su questo telefono</b>: viene ricordato solo il ruolo, la password non resta mai sul telefono.</li>
+                <li>Premi <b>ENTRA</b>. Al primo accesso di un collaboratore l'app chiede <b>Nome e Cognome</b> e registra il telefono.</li>
+            </ol>
+            <p>La password la controlla <b>il server</b>: all'accesso si crea una "sessione" in <code>sessioni/&lt;uid&gt;</code>. Password errata = "Password errata". Se nel database mancano le password, l'app chiede di rivolgersi alla Console Root.</p>
+        </div>
+    </div>
+
+    <h3>4.1 Quando l'app ti fa uscire</h3>
+    <div class="table-wrap"><table>
+        <tr><th>Messaggio</th><th>Perché</th></tr>
+        <tr><td><b>Sessione terminata</b></td><td>Logout, sessione cancellata (es. password del ruolo cambiata), licenza sospesa dalla Root, telefono bloccato o messo a riposo, turno chiuso, telefono rimosso.</td></tr>
+        <tr><td><b>Accesso non più valido</b></td><td>Il server rifiuta le letture (permesso negato) oppure il controllo periodico, ogni 60 secondi e al ritorno sull'app, trova la sessione non più valida.</td></tr>
+        <tr><td>Nessun tavolo apribile</td><td>Si è fuori dalle fasce orarie (es. 04:01–09:59 con le fasce predefinite).</td></tr>
+    </table></div>
+
+    <h3>4.2 Turno e telefoni del personale</h3>
+    <p>Titolare → Configurazione → Impostazioni → <b>Password, telefoni e turno</b>:</p>
+    <ul>
+        <li><b>Cambio password</b>: modifica le password di Titolare, Comanda e Cucina. Chi è collegato con la vecchia password viene fatto uscire.</li>
+        <li><b>Telefoni e turno (Fine giornata / Riposo)</b>: <b>🔒 CHIUDI IL TURNO PER TUTTI</b> / <b>🔓 APRI IL TURNO PER TUTTI</b>; con l'interruttore accanto a ogni nome si mette a riposo un singolo telefono per oggi.</li>
+        <li><b>Telefoni bloccati per sempre (Ex-dipendenti)</b>: blocca definitivamente o rinomina i dispositivi.</li>
+    </ul>
+    <div class="note info"><b>Telefono = identità</b>Ogni telefono è registrato in <code>dispositivi_registrati</code> con modello, codice, nome di chi lo usa, ultimo accesso e versione dell'app. Il Titolare non viene mai bloccato dalla chiusura del turno.</div>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter titolare" id="cap5">
+    <h2>🏠 5. Home del Titolare</h2>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>20:05</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">Gestione Ristorante<span class="s"><span class="dot"></span>Online · Admin</span></span><span class="chip">Esci</span></div>
+            <div class="ph-body">
+                <div class="box" style="background:#EFF6FF;border-color:#BFDBFE"><div class="lbl" style="color:#1E40AF">Servizio in corso</div>
+                    <b style="font-size:14px">38 presenze · € 812,50</b><br><span style="color:#1565C0;font-weight:600">9 tavoli aperti ›</span></div>
+                <div class="box"><div class="lbl">Ristorante</div><span style="font-size:10px">Memoria DB ●●●○○○○○○○○○○○○○</span></div>
+                <div class="grid2">
+                    <div class="tile g"><span class="e">⚙️</span>Configurazione<small>Menu, stampanti e opzioni</small></div>
+                    <div class="tile b"><span class="e">🍴</span>Gestione<small>Comanda, Cassa e Sala</small></div>
+                    <div class="tile t"><span class="e">🧹</span>Pulizia<small>Storici ordini e prenotazioni</small></div>
+                    <div class="tile t"><span class="e">📊</span>Report<small>Cibi, presenze e ricavi</small></div>
+                </div>
+                <div class="lbl">Gestione → Comanda, Cassa e Sala</div>
+                <div class="grid2">
+                    <div class="tile g">Comanda<small>Ordini ai tavoli</small></div>
+                    <div class="tile b">Cassa<small>Conti e chiusure</small></div>
+                    <div class="tile o">Cucina<small>Monitor comande</small></div>
+                    <div class="tile o">Griglia<small>Monitor cotture</small></div>
+                    <div class="tile o">Pizza<small>Monitor pizzeria</small></div>
+                    <div class="tile p">Consigliati<small>Piatti da proporre</small></div>
+                    <div class="tile p">Prenotazioni<small>Agenda sala e tavoli</small></div>
+                </div>
+            </div>
+        </div>
+        <div class="spiega">
+            <ul>
+                <li><b>Servizio in corso</b>: presenze e importo dei <b>soli tavoli aperti</b> (con 0 tavoli: "0 presenze · € 0"). Presenze = adulti + bambini; la saletta è una parte dei bambini e non si somma.</li>
+                <li><b>Memoria DB</b>: barra a 16 pallini dello spazio usato nel database.</li>
+                <li><b>Configurazione</b> → CONFIGURAZIONE LOCALE: Menu e prezzi, Stampanti, Impostazioni, Importa menu da file CSV/XLS, Magazzino, Pianta della sala (le ultime tre solo se attive).</li>
+                <li><b>Gestione</b>: Comanda, Cassa, schermi Cucina/Griglia/Pizza (solo quelli previsti), Consigliati, Prenotazioni (se attivi).</li>
+                <li><b>Pulizia</b>: archivi dello storico conti e delle prenotazioni (capitolo 14).</li>
+                <li><b>Report</b>: STATISTICHE E ANALISI (capitolo 15).</li>
+            </ul>
+            <p>I colori delle card: Comanda verde, Cassa blu, reparti arancione, Consigliati e Prenotazioni viola, Pulizia e Report verde acqua.</p>
+        </div>
+    </div>
+    <h3>5.1 Fasce orarie</h3>
+    <p>Configurazione → Impostazioni → <b>Fasce orarie</b> (es. "10:00–17:00 · 17:01–04:00"). Nella finestra imposti ☀️ PRANZO (inizio e fine) e 🌙 CENA (fine); la cena inizia 1 minuto dopo la fine del pranzo. Il servizio di un tavolo dipende dall'<b>ora di apertura</b>; i tavoli aperti dopo mezzanotte entro la fine della cena appartengono alla cena del giorno prima. Nelle ore scoperte non si aprono tavoli.</p>
+    <h3>5.2 Sezioni del menu del cliente</h3>
+    <p>Nelle Impostazioni la riga <b>🗂️ Sezioni menu e ordinamento</b> permette al Titolare di spegnere, tra le sezioni permesse dalla Root, quelle che non usa e di cambiarne l'ordine (⬆️ ⬇️, <b>🔄 Ripristina ordine predefinito</b>). Le righe <b>📦 Magazzino</b> e <b>🪑 Pianta della sala</b> permettono di spegnere queste funzioni anche se la Root le ha accese.</p>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter sala" id="cap6">
+    <h2>📱 6. Comanda (camerieri)</h2>
+    <h3>6.1 Aprire un tavolo</h3>
+    <ol class="steps">
+        <li>Apri <b>Comanda</b>: in alto ci sono i chip dei tavoli aperti. "Tocca + per aprire un tavolo o scegli un tavolo aperto".</li>
+        <li>Premi <b>+</b>, scrivi il numero del tavolo e le persone: <b>Adulti</b>, e se attivi <b>Bambini</b> e "di cui in <b>Saletta</b>" (la saletta non può superare i bambini).</li>
+        <li>Il tavolo si apre. Se un altro telefono lo apre nello stesso istante, non si creano due ordini per lo stesso numero.</li>
+    </ol>
+
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>20:14</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Comanda · Tavolo 7<span class="s"><span class="dot"></span>Cucina <span class="dot"></span>Griglia <span class="dot y"></span>Pizza</span></span><span class="chip">PESI (1)</span></div>
+            <div class="ph-body">
+                <div class="chips"><span class="chip">T3</span><span class="chip on">T7</span><span class="chip">T12</span><span class="chip g">+</span></div>
+                <div class="chips"><span class="chip">🥟 Antipasti</span><span class="chip">Primi</span><span class="chip">Pizze</span><span class="chip">🥩 Secondi</span><span class="chip">Contorni</span><span class="chip">🥤 Bevande</span><span class="chip">Dolci</span><span class="chip o">⭐ Consigliati</span></div>
+                <div class="box" style="padding:0;overflow:hidden">
+                    <div style="background:#2E7D32;color:#FFF;padding:6px 8px;font-weight:700">Ordine iniziale · 20:02 ▾</div>
+                    <div class="dish"><span class="nm">2 × Tagliere misto</span><span class="prio">− P1 +</span></div>
+                    <div class="dish"><span class="nm">Carbonara<small>− guanciale</small></span><span class="prio">− P2 +</span></div>
+                    <div class="dish"><span class="nm">Costata <small>250 g</small></span><span class="prio">− P3 +</span></div>
+                </div>
+                <div class="box" style="padding:0;overflow:hidden">
+                    <div style="background:#FEF3C7;color:#92400E;padding:6px 8px;font-weight:700">Da inviare · 2</div>
+                    <div class="dish"><span class="nm">Tiramisù</span><span class="prio">− P5 +</span><span class="pr">✕</span></div>
+                    <div class="dish"><span class="nm">Acqua naturale <span class="badge o">⚠️ 3</span></span><span class="prio">− P6 +</span><span class="pr">✕</span></div>
+                </div>
+                <div class="btn line" style="margin-bottom:6px">📣 Chiama portata o piatti</div>
+                <div class="btnrow"><span class="btn k">INDIETRO</span><span class="btn line r">🗑️ Annulla</span><span class="btn g">INVIA</span></div>
+            </div>
+        </div>
+        <div class="spiega">
+            <h4 style="margin-top:0">Prendere l'ordine</h4>
+            <ol class="steps">
+                <li>Tocca una <b>sezione</b> (pillola). Con i Gruppi di sezioni attivi, una pillola come 🥤 Bevande apre le sotto-schede (Bibite, Birre, Vini, Digestivi) con il numero di piatti già scelti.</li>
+                <li>Cerca o tocca il piatto, usa <b>+</b>/<b>−</b> per la quantità e le <b>Opzioni piatto</b>: <b>+ Ingrediente</b>, <b>− Ingrediente</b>, <b>Nota</b>. Bibite, Birre, Vini e Digestivi hanno solo la Nota. Le scelte appaiono in "DA AGGIUNGERE ALLA COMANDA".</li>
+                <li><b>CONFERMA</b>: i piatti tornano sul tavolo nella zona "Da inviare". C'è anche <b>+ Nota ordine</b> (nota generale dell'ordine).</li>
+                <li>Controlla le <b>priorità</b> con il mini-selettore <code>[ − P2 + ]</code> di ogni riga.</li>
+                <li>Premi <b>INVIA</b>.</li>
+            </ol>
+            <p><b>🗑️ Annulla</b> elimina il tavolo solo se non è mai stato inviato nulla. Ogni piatto è una riga a sé: "3 × cotoletta" è solo un raggruppamento visivo.</p>
+        </div>
+    </div>
+
+    <h3>6.2 Priorità predefinite</h3>
+    <div class="table-wrap"><table>
+        <tr><th>Priorità</th><th>Sezioni</th></tr>
+        <tr><td><b>P1</b></td><td>Antipasti, Stuzzichini, Angolo gastronomico, Crudi</td></tr>
+        <tr><td><b>P2</b></td><td>Primi, Pizze, Panini, Vegani, Baby, Menu fisso, Piatto giorno (e sezioni non riconosciute)</td></tr>
+        <tr><td><b>P3</b></td><td>Secondi, Carni a peso, Piatto personalizzato</td></tr>
+        <tr><td><b>P4</b></td><td>Contorni</td></tr>
+        <tr><td><b>P5</b></td><td>Dolci</td></tr>
+        <tr><td><b>P6</b></td><td>Bibite, Birre, Vini, Digestivi</td></tr>
+    </table></div>
+
+    <h3>6.3 Cosa succede premendo INVIA</h3>
+    <ol class="steps">
+        <li>L'ordine si <b>salva subito</b> nel database: le righe ricevono numero di invio e ora, e gli schermi dei reparti lo vedono all'istante.</li>
+        <li>Poi si stampa reparto per reparto. La schermata "🖨️ VERIFICA E STAMPA IN CORSO…" compare solo se qualcosa va davvero in stampa.</li>
+        <li>Se una stampa non riesce compare <b>una sola finestra</b> (non si chiude toccando fuori) con le stampanti fallite, il motivo e i passi per risolvere, e tre scelte:
+            <ul>
+                <li><b>🔄 RIPROVA</b>: solo i reparti falliti, dopo aver sistemato il problema;</li>
+                <li><b>🖨️ STAMPA SU ALTRA STAMPANTE</b>: esce con l'intestazione "CUCINA → stampato su GRIGLIA";</li>
+                <li><b>✍️ PROSEGUI SENZA STAMPARE</b>: conferma esplicita, pulsante "Mostra comanda da trascrivere"; viene registrato chi e quando, e la stampa finisce nella <b>coda di ristampa</b>.</li>
+            </ul></li>
+        <li>Se una stampante è <b>in pausa</b> non si prova nemmeno a stampare: banner giallo e lavoro in coda.</li>
+    </ol>
+    <div class="note ok"><b>L'ordine non si perde</b>Anche senza rete l'invio resta salvato sul telefono e viene ripetuto appena possibile, anche dopo un riavvio dell'app (al login successivo).</div>
+
+    <h3>6.4 Modificare o eliminare un piatto già inviato (rettifiche)</h3>
+    <ol class="steps">
+        <li>Tocca il piatto nell'accordion dell'invio (Ordine iniziale / Aggiornamento N): <b>Modifica piatto già inviato</b> oppure <b>Elimina piatto già inviato</b>.</li>
+        <li>Per la modifica puoi cambiare anche sezione e piatto (✏️ Sostituisci / Modifica) → <b>SALVA MODIFICA</b>. Il piatto eliminato resta visibile <b>barrato</b>.</li>
+        <li>Compare "📌 Modifica registrata! … premere 'INVIA' in basso": le rettifiche si accodano e <b>partono solo con INVIA</b>.</li>
+        <li>Se la Root ha scelto "Nessuna stampa (a voce)", compare la finestra "Chiedi al reparto…" con <b>REPARTO AVVISATO: ELIMINA / MODIFICA</b>.</li>
+    </ol>
+    <div class="note warn"><b>Avviso "Rettifiche non inviate"</b> <span class="tag-new">NOVITÀ</span>Se esci dal tavolo, cambi tavolo dai chip o apri un tavolo nuovo con rettifiche ancora da inviare, l'app chiede: <b>INVIA ORA</b> · <b>ESCI / CAMBIA TAVOLO / NUOVO TAVOLO SENZA INVIARE</b> · <b>RESTA SUL TAVOLO</b>.</div>
+    <p>Cosa ricevono i reparti dipende dalle opzioni della Root "Piatto modificato dopo l'invio" e "Cosa stampano i reparti con una rettifica" (capitolo 2.5 ⑦). Esempio con ModificaRettificaEraOra su 80 mm:</p>
+<div class="ticket">================================================
+>>>> PIATTI MODIFICATI &lt;&lt;&lt;&lt;
+------------------------------------------------
+RIF.ORD|PIATTO MOD. (ERA-&gt;ORA)          |PR|SEZ
+ORD.IN.|ERA: 2 x Carbonara              |P2|PRI
+       |ORA: 2 x Cotoletta              |P3|SEC
+================================================</div>
+    <p class="small">Il testo esatto dei foglietti dipende da larghezza carta e stile; quello sopra è un esempio indicativo.</p>
+
+    <h3>6.5 📣 Chiama portata o piatti</h3>
+    <p>Il pulsante compare se nella Root è accesa almeno una tra "Chiamata sugli schermi" e "Chiamata in stampa".</p>
+    <ol class="steps">
+        <li>Premi <b>📣 Chiama portata o piatti</b>.</li>
+        <li>Scegli una portata intera (es. "P2 · Primi (1 piatto)" con sotto i piatti) oppure <b>☑️ Scegli i singoli piatti…</b> (solo i piatti non ancora fatti, divisi per invio).</li>
+        <li>La chiamata ha un numero progressivo per tavolo (1°, 2°…). Sugli schermi i piatti chiamati lampeggiano con la striscia "📣 N° CHIAMATA · ora · nome"; in stampa ogni reparto riceve i suoi piatti chiamati con "CHIAMATA N. X" in grande.</li>
+    </ol>
+    <p>Un piatto non è più chiamabile se almeno uno dei reparti che lo ricevono l'ha segnato fatto.</p>
+
+    <h3>6.6 🥤 Linguetta "Non in cucina" <span class="tag-new">NOVITÀ</span></h3>
+    <p>Con un tavolo aperto, la linguetta laterale <b>🥤 NON IN CUCINA</b> mostra le sezioni con voci che non vanno a nessun reparto (bevande, voci di sala) e, per ogni sezione, l'elenco per invio con l'ora; le voci da inviare e quelle eliminate/modificate sono barrate. È solo da leggere: serve al cameriere per sapere cosa portare lui.</p>
+
+    <h3>6.7 Pesi delle carni</h3>
+    <p>Con "Peso carni da Comanda" attivo, il pulsante <b>PESI (n)</b> apre la pagina "⚖️ INSERIMENTO PESO CARNI SPECIALI": per ogni carne a peso scegli 150 g · 200 g · 250 g · 300 g o scrivi i grammi, poi <b>✅ CHIUDI E TORNA ALLA COMANDA</b>. Prezzo = prezzo all'etto × grammi ÷ 100. Il peso si può correggere anche in Cassa.</p>
+
+    <h3>6.8 Magazzino in Comanda</h3>
+    <p>Se il Magazzino è attivo, le voci controllate sono <span class="badge">grigie</span>, <span class="badge o">arancioni</span> sotto l'avviso, <span class="badge r">rosse</span> quando sono finite (si possono scegliere lo stesso, dopo un avviso). La quantità scende all'INVIA e risale se il piatto viene eliminato o cambiato.</p>
+
+    <h3>6.9 ⭐ Consigliati</h3>
+    <p>Se il Titolare ha scelto dei consigliati, il pulsante <b>⭐ Consigliati</b> lampeggia e apre l'elenco nello stesso ordine deciso dal Titolare.</p>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter cucina" id="cap7">
+    <h2>👨‍🍳 7. Schermi Cucina, Griglia e Pizza</h2>
+    <p>Lo stesso schermo serve per i tre reparti (titolo e colore cambiano). Si apre dal ruolo <b>Preparazione</b> o dalla Home del Titolare. Tre schede: <b>Per tavolo</b> · <b>Produzione</b> · <b>Storico</b>. In alto: "N piatti · N tavoli", pallino della stampante e legenda dell'attesa (verde meno di 10 min, giallo 10–20, rosso oltre 20).</p>
+
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>20:31</span><span>📶 🔋</span></div>
+            <div class="ph-head" style="background:#C2410C;color:#FFF"><span class="t">‹ Cucina<span class="s" style="color:#FFEDD5">14 piatti · 5 tavoli</span></span></div>
+            <div class="ph-body">
+                <div class="seg"><span>Per tavolo</span><span class="on">Produzione</span><span>Storico</span></div>
+                <div class="seg"><span class="on">Da fare ora</span><span>Tutte</span></div>
+                <div class="prodcard">
+                    <div class="h"><span>6 × CARBONARA</span><span>P2 · 23′</span></div>
+                    <div>4 normali</div><div style="background:#FEF3C7;display:inline-block;padding:0 4px;border-radius:4px">2 senza guanciale</div>
+                    <div class="chips" style="margin-top:5px"><span class="chip r">T12 23′ ×3</span><span class="chip o">T3 14′ ×2</span><span class="chip grey">T7 4′ ×1</span></div>
+                    <div style="background:#FEE2E2;color:#991B1B;border-radius:6px;padding:3px 6px;margin-bottom:5px">❌ 1 eliminata (T3) <span class="chip" style="padding:0 6px">VISTO</span></div>
+                    <div class="btn g">✔ FATTE 6</div>
+                </div>
+                <div class="prodcard a">
+                    <div class="h"><span>3 × TAGLIERE MISTO</span><span>P1 · 12′</span></div>
+                    <div class="chips"><span class="chip o">T20 12′ ×2</span><span class="chip grey">T4 4′ ×1</span></div>
+                    <div class="btn g">✔ FATTE 3</div>
+                </div>
+            </div>
+        </div>
+        <div class="phone">
+            <div class="ph-status"><span>20:31</span><span>📶 🔋</span></div>
+            <div class="ph-head" style="background:#C2410C;color:#FFF"><span class="t">‹ Cucina</span></div>
+            <div class="ph-body">
+                <div class="seg"><span class="on">Per tavolo</span><span>Produzione</span><span>Storico</span></div>
+                <div class="box" style="border-left:5px solid #EF4444">
+                    <b>☐ Tavolo 12 · Ordine iniziale · 20:08</b> <span class="badge r">23 min</span>
+                    <div style="background:#F97316;color:#FFF;border-radius:6px;padding:3px 6px;margin:4px 0">📣 1° CHIAMATA · 20:29 · [cameriere]</div>
+                    <div>☐ 3 × Carbonara <span class="badge o">📣 1° chiamata</span></div>
+                    <div>☐ 1 × Costata 300 g</div>
+                    <div style="color:#991B1B">☐ <span class="strike">MODIFICATO: Amatriciana</span></div>
+                    <div>☐ 1 × Gricia</div>
+                </div>
+                <div class="box" style="border-left:5px solid #F59E0B">
+                    <b>☐ Tavolo 3 · Aggiornamento 1 · 20:17</b> <span class="badge y">14 min</span>
+                    <div>☐ 2 × Carbonara <small>🔗 TOT: 6 porz. (T12, T3, T7)</small></div>
+                </div>
+                <div class="btn g">SEGNA FATTI (2)</div>
+            </div>
+        </div>
+    </div>
+
+    <h3>7.1 Per tavolo</h3>
+    <ul>
+        <li>Ogni invio (Ordine iniziale, Aggiornamento N) è una card a sé, <b>in ordine di arrivo</b> (la più vecchia in alto), con il semaforo dei minuti d'attesa.</li>
+        <li>Spunta un piatto (o la casella del tavolo per tutti) e premi <b>SEGNA FATTI (n)</b>.</li>
+        <li>I piatti uguali presenti su altri tavoli mostrano "🔗 TOT: X porz. (T1, T3)".</li>
+        <li>Le chiamate dalla sala compaiono con la striscia arancione lampeggiante e il badge sui soli piatti chiamati.</li>
+        <li><b>Rettifiche</b>: la riga MODIFICATO mostra il piatto per intero, sta sopra il piatto nuovo e sparisce quando il reparto segna fatto il nuovo; la riga ELIMINATO ha la sua casella e si toglie con SEGNA FATTI (nello Storico: "❌ … eliminato, visto"). Se il piatto nuovo va a un altro reparto, la riga si comporta come un ELIMINATO.</li>
+    </ul>
+    <h3>7.2 Produzione ("Banco produzione")</h3>
+    <ul>
+        <li>Una card per piatto (stesso nome e sezione), con il numero di porzioni già <b>diviso per variazione</b> e i grammi delle carni.</li>
+        <li>Chip dei tavoli con minuti e colore d'attesa; card ordinate per urgenza.</li>
+        <li>Filtro <b>Da fare ora</b> (per ogni tavolo la portata più bassa ancora da fare, più le portate chiamate dalla sala) oppure <b>Tutte</b>.</li>
+        <li><b>✔ FATTE N</b> segna N porzioni in un colpo solo, partendo dal tavolo che aspetta da più tempo.</li>
+        <li><span class="tag-new">NOVITÀ</span> Le porzioni <b>eliminate o modificate</b> compaiono in rosso sulla card del piatto con <b>VISTO</b> (stessa spunta di "Per tavolo"); la modificata sparisce da sola quando il piatto nuovo è fatto qui.</li>
+    </ul>
+    <h3>7.3 Storico</h3>
+    <p>Elenco dei piatti già segnati fatti; <b>↩️ Ripristina</b> li rimette da fare (sbaglio di spunta). Alla chiusura del conto i dati "fatti" del tavolo vengono cancellati.</p>
+    <div class="note info"><b>Chi riceve cosa</b>Ogni schermo mostra solo le righe del proprio reparto secondo lo smistamento della Root (capitolo 2.5 ①). Le voci senza reparto non compaiono mai. Ogni reparto segna fatte le voci solo sul proprio schermo.</div>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter cassa" id="cap8">
+    <h2>💶 8. Cassa</h2>
+    <p>La Cassa ha tre schede in alto: <b>Conto</b> · <b>Listino</b> · <b>Storico</b>. Si sceglie il tavolo toccando "Tocca qui per scegliere il tavolo da gestire" (pulsante <b>Aperti (n)</b>). La scheda Conto ha due viste: <b>Ordine dettagliato</b> (si modifica il conto) e <b>Scontrino</b> (si incassa).</p>
+
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>22:10</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Cassa · Tavolo 7<span class="s"><span class="dot"></span>Stampante cassa</span></span><span class="chip">Aperti (9)</span></div>
+            <div class="ph-body">
+                <div class="seg"><span class="on">Conto</span><span>Listino</span><span>Storico</span></div>
+                <div class="seg"><span class="on">Ordine dettagliato</span><span>Scontrino</span></div>
+                <div class="box">
+                    <div class="lbl">▴ Voci del conto</div>
+                    <div class="dish"><span class="nm">Coperto adulti × 4</span><span class="prio">−1</span><span class="prio">+1</span></div>
+                    <div class="dish"><span class="nm">Coperto bambini × 1 <small>1 aggiunto in cassa</small></span><span class="prio">−1</span><span class="prio">+1</span></div>
+                    <div class="dish"><span class="nm">Saletta bambini × 0</span><span class="prio">−1</span><span class="prio">+1</span></div>
+                    <div class="dish"><span class="nm">Carbonara <small>− guanciale (−€ 1,00)</small></span><span class="pr">€ 11,00</span></div>
+                    <div class="dish"><span class="nm">Costata <small>⚖️ 300 g</small></span><span class="pr">€ 18,00</span></div>
+                    <div class="dish"><span class="nm strike">Acqua naturale</span><span class="badge r">NON PAGA</span></div>
+                </div>
+                <div class="btnrow"><span class="btn line">↩ ANNULLA</span><span class="btn g">SALVA</span></div>
+            </div>
+        </div>
+        <div class="phone">
+            <div class="ph-status"><span>22:12</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Cassa · Tavolo 7</span></div>
+            <div class="ph-body">
+                <div class="seg"><span class="on">Conto</span><span>Listino</span><span>Storico</span></div>
+                <div class="seg"><span>Ordine dettagliato</span><span class="on">Scontrino</span></div>
+                <div class="box" style="text-align:center"><div class="lbl">Totale</div><b style="font-size:22px">€ 96,00</b><br><span class="badge b">sconto applicato: era € 98,50</span></div>
+                <div class="box"><div class="lbl">Alla romana</div>
+                    <div class="setrow"><div class="tx"><b>€ 24,00 a testa</b></div></div>
+                    <div class="setrow"><div class="tx"><b>Solo adulti</b><small>visibile solo con bambini da pagare</small></div><div class="sw on"></div></div></div>
+                <div class="lbl">▾ Riepilogo raggruppato</div>
+                <div class="btnrow"><span class="btn">STAMPA</span><span class="btn p">TOT. REALE</span></div>
+                <div class="btnrow"><span class="btn line">CONSUMI PER PAGANTI</span><span class="btn line">DIVIDI PER PAGANTI</span></div>
+                <div class="btn r">CHIUDI CONTO</div>
+            </div>
+        </div>
+    </div>
+
+    <h3>8.1 Ordine dettagliato: correggere il conto</h3>
+    <ul>
+        <li><b>Coperti, bambini e saletta</b> <span class="tag-new">NOVITÀ 01/12</span>: ogni riga ha <b>+1</b> e <b>−1</b>. Il +1 riattiva prima un coperto segnato non pagato, altrimenti aggiunge una persona "aggiunta in cassa". Il −1 toglie <b>prima</b> le persone aggiunte in cassa (il numero torna giù), poi segna i non pagati. Le righe bambini e saletta si vedono <b>anche a zero</b> se l'opzione è attiva e c'è un prezzo.</li>
+        <li><b>NON PAGA</b> su un piatto: resta nei report ma vale € 0 nello scontrino.</li>
+        <li><b>Detrazione</b> e <b>peso delle carni</b>: i grammi si aggiornano dal vivo; si salvano con <b>SALVA</b> o passando allo Scontrino.</li>
+        <li><b>Aggiungere voci</b>: dalla scheda <b>Listino</b> cerca piatto o ingrediente e premi <b>AGGIUNGI</b> (con i Gruppi di sezioni le sezioni del gruppo stanno vicine). Se la voce è seguita dal Magazzino, l'app chiede se scalarla (SÌ/NO).</li>
+        <li><b>↩ ANNULLA</b> <span class="tag-new">NOVITÀ 01/12</span>: annulla l'ultima modifica fatta in Cassa, fino a <b>20</b> passi per tavolo, <b>solo finché resti in Cassa</b> (si azzera uscendo, chiudendo il conto o se il tavolo viene riaperto). Annullabili: coperti/bambini/saletta, NON PAGA, detrazione, piatti aggiunti dalla Cassa (con restituzione al magazzino se scalati), totale effettivo/sconto. Il peso no (si riscrive). Se nel frattempo un altro telefono ha cambiato lo stesso dato compare "Modifica non annullabile".</li>
+    </ul>
+    <p>Le sostituzioni a catena (A → B → C) mostrano solo il piatto di partenza e quello finale con "Sostituisce: &lt;partenza&gt;".</p>
+
+    <h3>8.2 Scontrino: incassare</h3>
+    <ol class="steps">
+        <li>Controlla il <b>Totale</b> e il <b>Riepilogo raggruppato</b>.</li>
+        <li><b>TOT. REALE</b> (Sconto / Totale effettivo): scrivi quanto far pagare davvero → <b>APPLICA SCONTO</b>; lascia vuoto e premi <b>RIMUOVI SCONTO</b> per toglierlo. Il riepilogo si aggiorna subito.</li>
+        <li><b>Alla romana</b>: mostra la quota "a testa". La spunta <b>Solo adulti</b> compare solo con bambini da pagare ed è accesa a ogni cambio tavolo.</li>
+        <li><b>STAMPA</b> il preconto/scontrino non fiscale (con logo e QR se impostati nella Root). Se la stampante cassa è in pausa o in errore, l'app propone subito <b>CONDIVIDI</b> in PDF.</li>
+        <li><b>CHIUDI CONTO</b>: il tavolo va nello storico e nei report, e si liberano schermi, chiamate e coda di ristampa del tavolo. Le righe mai inviate vengono scartate.</li>
+    </ol>
+
+    <h3>8.3 Dividere il conto</h3>
+    <ul>
+        <li><b>CONSUMI PER PAGANTI</b> e <b>DIVIDI PER PAGANTI</b>: il numero dei paganti <b>si scrive a mano</b> (i coperti sono solo il suggerimento grigio) e i paganti si creano con <b>GENERA</b>. Poi si assegnano le voci a ciascuno.</li>
+        <li>Finestra "Stampa o condividi i paganti": <b>STAMPA</b> e <b>📤 CONDIVIDI</b> per ogni pagante, più <b>STAMPA TUTTI</b>; senza stampante cassa resta CONDIVIDI.</li>
+        <li><span class="tag-new">NOVITÀ</span> Nello scontrino del pagante ogni <b>aggiunta</b> sta su una riga propria con il suo prezzo (prima era tagliata tra parentesi).</li>
+        <li>La divisione serve solo a calcolare, stampare e condividere: non cambia i dati del tavolo.</li>
+    </ul>
+
+    <h4>Consumi per paganti <span class="tag-new">NOVITÀ 1.2.1</span></h4>
+    <ol>
+        <li>Scrivi il numero delle <b>Persone che pagano</b> e tocca <b>GENERA</b>: prima non compare altro.</li>
+        <li>In alto ci sono i paganti, ognuno con il suo colore. Scegli un pagante (toccandolo o con le frecce ‹ ›: quello scelto si mette al centro) e tocca le voci da dargli.</li>
+        <li>Scheda <b>Da assegnare</b>: le voci ancora libere. Scheda <b>Tutte</b>: tutte le voci, con il colore di chi le ha. In queste due schede i prezzi sono <b>di listino, senza sconto</b>.</li>
+        <li>Per dividere una voce tra più persone (es. il vino) tocca <b>÷</b> accanto alla voce, scegli i paganti (quelli scelti sono pieni del loro colore con ✓) e tocca <b>DIVIDI</b>: ognuno paga la sua parte (es. 8 € ÷ 3 = 2,67 + 2,67 + 2,66).</li>
+        <li>Scheda <b>Riepilogo</b>: qui c'è lo <b>sconto del tavolo</b> e si sceglie come dividerlo: <b>⚖️ In proporzione</b> a quanto ha consumato ciascuno, <b>👥 Parti uguali</b>, <b>🎁 Solo ad alcuni</b> (almeno uno), oppure <b>🗑️ Togli lo sconto dal tavolo</b> (si annulla con ↩ ANNULLA). Ogni pagante ha la sua scheda con Totale, Sconto e Da pagare, e i pulsanti <b>Stampa</b>, <b>PDF</b> e <b>✅ PAGATO</b>.</li>
+        <li>Dopo Stampa o PDF l'app chiede se il pagante <b>ha pagato</b>. Chi ha pagato diventa verde con l'orario e le sue voci non si toccano più (<b>Riapri</b> per correggere).</li>
+        <li>Quando tutti hanno pagato compare <b>CHIUDI CONTO</b>. Se esci prima, l'app ti avvisa di chi manca.</li>
+    </ol>
+    <p><b>Riga SCONTO sugli scontrini</b>: il titolare la accende in <b>Impostazioni</b> → "Scrivi la riga «SCONTO» sugli scontrini quando c'è uno sconto" (predefinita spenta). Compare sotto TOTALE EURO, sia sullo scontrino del pagante sia su quello del conto intero, solo se c'è davvero uno sconto.</p>
+
+    <h3>8.4 PDF condivisi <span class="tag-new">NOVITÀ 01/12</span></h3>
+    <ul>
+        <li>Condividi conto, Condividi storico, i CONDIVIDI della stampa cassa e quelli per pagante creano un <b>PDF</b> (larghezza 58 o 80 mm, con logo e QR, più pagine numerate se lungo) e aprono la scelta dell'app (WhatsApp, email…). Se il PDF non si può creare, si ripiega sul testo.</li>
+        <li>Ogni pagina è un'<b>immagine</b> ad alta risoluzione: il testo non si modifica con gli editor PDF (la garanzia vera resta lo scontrino fiscale).</li>
+        <li>Carattere a larghezza fissa incluso nell'app: <b>colonne sempre dritte</b>, qualunque tema caratteri abbia il telefono.</li>
+        <li>Nome del file con data e ora: <code>Titolo_aaaa-mm-gg_hh-mm-ss.pdf</code>.</li>
+        <li>Opzione del cliente <b>"COPIA NON FISCALE"</b>: Impostazioni → Dati ristorante e scontrino → "Scrivi «COPIA NON FISCALE» con data e ora in fondo ai PDF condivisi" (spenta di default).</li>
+        <li><b>Nomi lunghi</b> vanno a capo tra le parole (rientro di 2 spazi) con il prezzo sull'ultima riga, invece di essere tagliati. Vale per tutti gli scontrini della Cassa.</li>
+    </ul>
+<div class="ticket">        [LOGO DEL RISTORANTE]
+        [NOME RISTORANTE]
+--------------------------------
+Tavolo 7            02/12 22:14
+--------------------------------
+4 x Coperto adulti        10,00
+Carbonara                 12,00
+  - guanciale             -1,00
+Tagliata di manzo con
+  rucola e grana          18,00
+--------------------------------
+TOTALE                €   39,00
+--------------------------------
+   COPIA NON FISCALE
+   02/12/2026 22:14</div>
+    <p class="small">Esempio indicativo su 58 mm (32 colonne).</p>
+
+    <h3>8.5 Storico e chiusura del servizio</h3>
+    <ul>
+        <li><b>Storico</b>: i conti chiusi del giorno, ristampabili o condivisibili (CONDIVIDI STORICO dalla linguetta strumenti, che contiene anche la calcolatrice e CONDIVIDI CONTO).</li>
+        <li><b>CHIUDI SERVIZIO</b>: si può fare solo senza tavoli aperti ("Impossibile chiudere il servizio… chiudi prima i loro conti"); a scelta salva anche il file di riepilogo (.txt) nella cartella Download.</li>
+    </ul>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter titolare" id="cap9">
+    <h2>📅 9. Prenotazioni</h2>
+    <p>Compaiono se la Root accende <b>Prenotazioni</b>; il tipo di agenda lo sceglie la Root.</p>
+    <div class="grid-cards">
+        <div class="mini-card"><h4>📋 Semplice (capienza)</h4><p>Si imposta la capienza della sala e i giorni di apertura della settimana. Per ogni giorno e turno (Pranzo/Cena) si registrano le prenotazioni con nome, persone e ora; l'app tiene il conto dei posti. Il numero del tavolo è <b>facoltativo</b> ("Tavolo libero (senza numero)", badge "—").</p></div>
+        <div class="mini-card"><h4>🚦 A tavoli</h4><p>Si imposta la <b>pianta standard</b>: quanti tavoli ha di base il locale, posti di default e giorni di apertura (Solo Pranzo, Solo Cena, Pranzo+Cena, Chiuso; doppio turno a cena). Per ogni data si vedono i tavoli Liberi / Parziali / Occupati (semaforo), con viste Griglia giorno e Lista/Filtro ("almeno N posti"), e si prenota con <b>+ PRENOTA</b>.</p></div>
+    </div>
+    <ol class="steps">
+        <li>Apri <b>Prenotazioni</b> dalla Home (Gestione).</li>
+        <li>Prima volta: tocca ⚙️ e salva la configurazione standard (capienza o tavoli e giorni).</li>
+        <li>Scegli la data dal calendario ("Tocca per scegliere dal calendario ▾") e il turno.</li>
+        <li>Aggiungi, modifica o cancella le prenotazioni. Un giorno impostato come CHIUSO lo dice in chiaro; l'apertura del singolo giorno si cambia da ⚙️.</li>
+    </ol>
+    <p>Le prenotazioni passate si cancellano da <b>Pulizia → Prenotazioni</b>. Con la Pianta della sala attiva, la linguetta "✨ Auto" legge le prenotazioni del giorno (solo lettura).</p>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter titolare" id="cap10">
+    <h2>🪑 10. Pianta della sala <span class="tag-new">NOVITÀ</span></h2>
+    <p>Funzione del solo Titolare per preparare la sala: tavoli, sedie e passaggi. <b>Non è collegata</b> a Comanda, tavoli aperti o prenotazioni (l'Automatica legge solo le prenotazioni). Si accende dalla Root (Moduli → Funzioni → Pianta della sala, spenta di default); il Titolare può spegnerla dalle Impostazioni. Si apre da Configurazione → <b>Pianta della sala</b>.</p>
+    <div class="table-wrap"><table>
+        <tr><th>Linguetta</th><th>A cosa serve</th></tr>
+        <tr><td><b>Sala</b></td><td>Disegni la sala: rettangolo principale più zone attaccate (angoli, nicchie) e arredi fissi (bancone, divanetto, colonna, porta, altro). <b>SALVA SALA</b>.</td></tr>
+        <tr><td><b>Tavoli</b></td><td>I tipi di tavolo che possiedi: forma (quadrato, rettangolare, rotondo), misure, posti e quantità; anche i <b>divanetti</b> (lunghezza, profondità, posti, quanti).</td></tr>
+        <tr><td><b>Disponi</b></td><td>Pianta a tutta pagina. <b>+ AGGIUNGI</b> (solo i tipi della linguetta Tavoli, con "N liberi su M") mette l'oggetto in un punto libero vicino a dove guardi, altrimenti fuori pianta a destra. Un dito sposta, due dita zoom o rotazione del tavolo scelto, tieni premuta una sedia per spostarla, doppio tocco vicino a un tavolo = sedia in più. Tocco su un oggetto = finestra <b>Modifica</b> con SALVA/ANNULLA. Tavoli vicini si uniscono in fila, a L o a tavolata; <b>RICOMINCIA</b> toglie tavoli e divanetti (la sala resta). ↶/↷ annulla e ripete; <b>📏 Misura</b> misura tra due punti.</td></tr>
+        <tr><td><b>Salvate</b></td><td>Fino a 10 disposizioni con miniatura: duplica, rinomina, elimina, immagine PNG da condividere su WhatsApp. <b>NUOVA</b>: sala vuota o copia di quella visibile.</td></tr>
+        <tr><td><b>✨ Auto</b></td><td>Predisposizione automatica (se accesa dalla Root e con Prenotazioni attive): scegli giorno e Pranzo/Cena, legge le prenotazioni e sistema tutti i gruppi unendo i tavoli posseduti (fila, L, imperiale). Il numero del tavolo solo se lo indica la prenotazione; nome e ora nella nota. Se manca spazio stringe passaggi e sedie, usa tavoli in più o li mette "FUORI SALA · nome". Risultato: <b>VEDI LA SALA</b> · <b>🔄 RITENTA</b> (altra sistemazione ugualmente buona) · <b>↩️ ANNULLA</b> (torna a com'era).</td></tr>
+    </table></div>
+    <ul>
+        <li><b>Sedie</b>: automatiche una ogni 60 cm; una sedia tolta lascia un posto vuoto senza spostare le altre; si possono chiudere dei lati e dare una nota (nome) al tavolo.</li>
+        <li><b>Passaggi e misure</b>: senza oggetto scelto si vedono i passaggi colorati (verde/giallo/rosso); con un oggetto scelto le quote blu verso pareti e oggetti, con "N cm libero" dietro la sedia e "M dal tavolo". Le frecce ← → ↑ ↓ spostano l'oggetto alla distanza scritta.</li>
+        <li>Le scritte non si sovrappongono mai: se una scritta è spostata, una linea guida sottile la collega al suo posto.</li>
+    </ul>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter titolare" id="cap11">
+    <h2>📦 11. Magazzino</h2>
+    <p>Attivo se la Root ha acceso il modulo (acceso di default) e il Titolare non l'ha spento (Impostazioni → 📦 Magazzino). Si apre da Configurazione → <b>Magazzino</b> ("Scorte di piatti, bevande e ingredienti").</p>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>16:00</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Magazzino</span><span class="chip g">SALVA</span></div>
+            <div class="ph-body">
+                <div class="box">
+                    <div style="font-size:10.5px;color:#4B5563;margin-bottom:6px">Spunta le voci da controllare e scrivi quante ne hai. La quantità scende da sola quando una comanda viene INVIATA, e risale se il piatto viene eliminato o cambiato.</div>
+                    <div class="setrow"><div class="tx"><b>Avviso proposto per le voci che spunti</b><small>("avvisa quando ne restano")</small></div><span class="field" style="margin:0;width:42px;text-align:center;color:#111827">5</span></div>
+                    <div class="field">🔍 Cerca una voce...</div>
+                    <div class="btn line r">🗑️ AZZERA TUTTO IL MAGAZZINO</div>
+                </div>
+                <div class="box" style="background:#EFF6FF;border-color:#BFDBFE"><b>Bibite</b> <small style="color:#6B7280">3 controllate su 8 · ⚠️ 1 in esaurimento · ⛔ 1 finite</small></div>
+                <div class="mag-row"><span>☑</span><span class="nm">Coca-Cola</span><span class="badge">📦 controllato</span><small>Q 24 · ⚠ 5</small></div>
+                <div class="mag-row o"><span>☑</span><span class="nm">Acqua naturale</span><span class="badge y">⚠️ in esaurimento</span><small>Q 3</small></div>
+                <div class="mag-row r"><span>☑</span><span class="nm">Birra rossa</span><span class="badge r">⛔ finito</span><small>Q 0</small></div>
+                <div class="mag-row"><span>☐</span><span class="nm">Aranciata</span></div>
+                <div class="box" style="background:#EFF6FF;border-color:#BFDBFE"><b>🧂 Ingredienti (aggiunte con + Ingrediente)</b></div>
+            </div>
+        </div>
+        <div class="spiega">
+            <ol class="steps">
+                <li>Apri una sezione (le sezioni hanno un'intestazione distinta dagli articoli, con il riepilogo "N controllate su M").</li>
+                <li>Spunta le voci da seguire e scrivi <b>Quantità</b> e <b>Avvisa sotto</b> (0 = nessun avviso arancione). La soglia proposta per le voci nuove è l'"Avviso proposto".</li>
+                <li>Premi <b>SALVA</b>. Uscendo con modifiche non salvate l'app chiede conferma.</li>
+            </ol>
+            <h4>Come scende e risale</h4>
+            <ul>
+                <li>All'<b>INVIA</b> in Comanda si scalano la voce ordinata e gli ingredienti aggiunti con "+" (gli ingredienti contenuti nel piatto no).</li>
+                <li>Piatto eliminato o modificato dopo l'invio: il vecchio viene restituito, il nuovo scalato.</li>
+                <li>In Cassa, "Aggiungi dal listino" chiede se scalare; ↩ ANNULLA restituisce.</li>
+                <li>Le quantità cambiano solo con incrementi del server: due telefoni insieme non si sovrascrivono.</li>
+            </ul>
+        </div>
+    </div>
+    <h3>11.1 🗑️ Azzera tutto il magazzino <span class="tag-new">NOVITÀ 02/12</span></h3>
+    <ol class="steps">
+        <li>Nel riquadro in alto premi <b>🗑️ AZZERA TUTTO IL MAGAZZINO</b>.</li>
+        <li>Prima finestra "Azzerare tutto il magazzino?": spiega che si cancellano <b>tutte le voci controllate, le quantità e gli avvisi</b>, che l'avviso proposto torna a <b>5</b> e che si perdono anche le modifiche non salvate della pagina. Premi <b>CONTINUA</b> (oppure ANNULLA).</li>
+        <li>Seconda finestra "⚠️ Conferma definitiva": "L'azzeramento NON si può annullare". Premi <b>SÌ, AZZERA TUTTO</b> (oppure NO).</li>
+        <li>Compare "✅ Magazzino azzerato: puoi ripartire." Ora puoi rispuntare le voci e scrivere le quantità.</li>
+    </ol>
+    <div class="note ok"><b>Cosa NON cambia</b>Menu, comande, tavoli aperti e report restano identici. Si cancella solo il contenuto del nodo <code>magazzino</code>.</div>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter titolare" id="cap12">
+    <h2>🌟 12. Consigliati</h2>
+    <p>Attivi se la Root accende "Consigliati". Si aprono dalla Home → Gestione → <b>Consigliati</b> ("Cosa proporre per primo ai clienti").</p>
+    <ol class="steps">
+        <li><b>+ AGGIUNGI DAL MENU</b> → scegli la sezione → spunta i piatti da consigliare → <b>Torna all'elenco</b>.</li>
+        <li>Al massimo <b>10</b> voci (contatore "N / 10"). In alto i più urgenti da smaltire: cambia l'ordine con le frecce ▴ ▾.</li>
+        <li><b>SALVA</b>. <b>SVUOTA</b> toglie tutti i consigliati.</li>
+    </ol>
+    <p>Il riquadro "COSÌ LO VEDE IL CAMERIERE" mostra l'anteprima: in Comanda il tasto ⭐ Consigliati lampeggia e apre l'elenco nello stesso ordine.</p>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter titolare" id="cap13">
+    <h2>⚙️ 13. Configurazione: menu, sconti e import da file</h2>
+    <h3>13.1 Menu e prezzi</h3>
+    <p>Configurazione → <b>Menu e prezzi</b> ("Piatti, ingredienti, coperti e sconti"). In alto i chip delle sezioni attive più <b>Ingredienti</b>, <b>Coperto</b>, <b>Saletta</b> e <b>Sconti</b>.</p>
+    <ul>
+        <li><b>+ NUOVO PIATTO</b> (o "Nuova bevanda", "Nuovo ingrediente"…): N°, nome, nome breve per stampa e cucina, descrizione, ingredienti, prezzo, sconto se tolto (− €); interruttori <b>Disponibile oggi</b>, <b>Usabile come aggiunta extra</b>, <b>Va in cucina</b>, <b>Va alla griglia</b>, <b>Va al reparto pizza</b> (solo i reparti previsti dalla Root). <b>SALVA PIATTO</b>.</li>
+        <li>Tocca una voce per modificarla; 🗑️ per eliminarla; <b>SVUOTA SEZIONE</b> svuota la sezione mostrata.</li>
+        <li><b>Coperto</b> e <b>Saletta</b> non sono piatti: righe fisse Coperto adulti, Coperto bambini, Saletta bambini (le ultime due solo con l'opzione attiva), con l'avviso "non impostato" se manca il prezzo; il tasto dice "SALVA COPERTO" / "SALVA SALETTA".</li>
+        <li><b>Carni a peso</b>: il prezzo è <b>all'etto</b>.</li>
+        <li>Valori predefiniti per le voci nuove: bevande, coperti e saletta non vanno ai reparti; con la pizzeria prevista le pizze vanno solo in pizzeria.</li>
+    </ul>
+    <h3>13.2 Sconti</h3>
+    <p>Chip <b>Sconti</b>: scegli su cosa applicare lo sconto (una voce oppure tutto l'ordine), la <b>% Sconto</b> e, se vuoi, il periodo "Dal" (vuoto = da oggi) "Al" (vuoto = senza fine) → <b>➕ SALVA SCONTO PROGRAMMATO</b>. ✖ elimina uno sconto.</p>
+
+    <h3 id="cap13-import">13.3 Importa menu da file CSV / XLS <span class="tag-new">NOVITÀ 02/12</span></h3>
+    <p>Configurazione → <b>Importa menu da file CSV / XLS</b> (visibile se la Root accende "Carica CSV / XLS"). Lo stesso formato vale nella Root → cliente → <b>Importa da file</b> (e i file preparati per l'uno vanno bene per l'altra).</p>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>15:20</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Importa menu da file</span></div>
+            <div class="ph-body">
+                <div class="box"><div class="lbl">1 · Scarica il modello</div>
+                    <div class="seg"><span class="on">Excel (.xls)</span><span>CSV</span></div>
+                    <span class="btn line">Scarica il modello</span><small style="color:#6B7280">Salvato nella cartella Download del telefono.</small></div>
+                <div class="box"><div class="lbl">2 · Scegli il file compilato</div>
+                    <div class="field" style="text-align:center;border-style:dashed">📤 Tocca per scegliere .xls o .csv</div>
+                    <small style="color:#6B7280">Seleziona il file .xls o .csv compilato e premi IMPORTA in basso.</small></div>
+                <div class="box"><div class="lbl">3 · Come importare?</div>
+                    <div class="seg"><span class="on">Aggiungi e aggiorna</span><span>Sostituisci tutto il menu</span></div>
+                    <small style="color:#6B7280">I piatti nuovi si aggiungono, quelli esistenti si aggiornano. Gli sconti di giornata restano.</small></div>
+                <div class="btn g">IMPORTA</div>
+            </div>
+        </div>
+        <div class="spiega">
+            <h4 style="margin-top:0">Il formato unico (15 colonne)</h4>
+            <div class="table-wrap"><table>
+                <tr><th>#</th><th>Colonna</th></tr>
+                <tr><td>1</td><td><code>SEZIONE</code></td></tr>
+                <tr><td>2</td><td><code>NUMERO_MENU</code></td></tr>
+                <tr><td>3</td><td><code>NOME</code></td></tr>
+                <tr><td>4</td><td><code>ABBREVIAZIONE_STAMPA</code></td></tr>
+                <tr><td>5</td><td><code>DESCRIZIONE</code></td></tr>
+                <tr><td>6</td><td><code>INGREDIENTI_BASE</code></td></tr>
+                <tr><td>7</td><td><code>PREZZO</code></td></tr>
+                <tr><td>8</td><td><code>DETRAZIONE_MENO</code></td></tr>
+                <tr><td>9</td><td><code>USABILE_AGGIUNTA</code></td></tr>
+                <tr><td>10</td><td><code>INVIA_CUCINA</code></td></tr>
+                <tr><td>11</td><td><code>INVIA_GRIGLIA</code></td></tr>
+                <tr><td>12</td><td><code>DISPONIBILE</code></td></tr>
+                <tr><td>13</td><td><code>CONSIGLIATO</code></td></tr>
+                <tr><td>14</td><td><code>PRIORITA_CONSIGLIATO</code></td></tr>
+                <tr><td>15</td><td><code>INVIA_PIZZA</code></td></tr>
+            </table></div>
+        </div>
+    </div>
+    <h4>Regole del file</h4>
+    <ul>
+        <li><b>Colonne cercate per nome</b> nell'intestazione: l'ordine è libero, le colonne in più vengono ignorate, quelle mancanti valgono come celle vuote. Maiuscole, accenti e spazi nel nome della colonna non contano (es. "Priorità consigliato" = <code>PRIORITA_CONSIGLIATO</code>). Senza intestazione si usa l'ordine standard qui sopra.</li>
+        <li><b>File vecchi ancora validi</b> (es. 12 colonne con <code>INVIA_PIZZA</code> dodicesima, o senza <code>ABBREVIAZIONE_STAMPA</code>): hanno l'intestazione, quindi vengono letti correttamente.</li>
+        <li><b>Sezioni ammesse</b>: tutte le sezioni del menu (<code>ANTIPASTO</code>, <code>STUZZICHINI</code>, <code>ANGOLO_GASTRONOMICO</code>, <code>CRUDI</code>, <code>PRIMO</code>, <code>PIZZA</code>, <code>SECONDO</code>, <code>CARNI_SPECIALI</code>, <code>PANINI</code>, <code>CONTORNO</code>, <code>PIATTI_VEGANI</code>, <code>BABY</code>, <code>SENZA_GLUTINE</code>, <code>SENZA_LATTOSIO</code>, <code>INTOLLERANZE</code>, <code>BEVANDA</code>, <code>BIRRE</code>, <code>VINI</code>, <code>DIGESTIVI</code>, <code>DOLCE</code>, <code>MENU_FISSO</code>, <code>PIATTO_GIORNO</code>) <b>tranne Piatto personalizzato</b> (<code>ALTRA_COMANDA</code>, si crea solo in Comanda), più <code>INGREDIENTE</code>, <code>COPERTO</code>, <code>COPERTO_BAMBINI</code>, <code>SALA_BAMBINI</code> (queste ultime senza numero di menu).</li>
+        <li><b>Sezione sbagliata = riga scartata</b> e segnalata nel resoconto: nessuna sezione viene inventata.</li>
+        <li><b>Aggiornamento</b> per sezione + nome: niente doppioni; le celle vuote non cancellano i valori già presenti. Prezzi letti anche come <code>12,5</code>, <code>1.234,50</code>, <code>€ 12,00</code>.</li>
+        <li>Separatore CSV: <code>;</code>, tabulazione o <code>,</code>.</li>
+        <li><b>Excel .xlsx NON accettato</b> (nemmeno il .xls "normale"): l'app risponde "Il file è un Excel salvato come .xlsx o .xls normale e non si può leggere". In Excel: <b>File → Salva con nome</b> → <b>CSV UTF-8 (delimitato da virgole)</b> oppure <b>Foglio di calcolo XML 2003</b>.</li>
+        <li>Valori predefiniti delle voci nuove uguali a Configurazione → Menu; i reparti non previsti dalla Root restano spenti.</li>
+    </ul>
+    <div class="note info"><b>📊 Modelli, esempi e guida alla compilazione</b>Tutto il dettaglio (valori ammessi in ogni colonna, righe di esempio per ogni tipo di voce, modelli da scaricare) è nella pagina <a href="scaricaxls.html"><b>scaricaxls.html</b></a>, nella stessa cartella di questo manuale.</div>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter titolare" id="cap14">
+    <h2>🔧 14. Impostazioni, pulizie e aggiornamenti</h2>
+    <p>Configurazione → <b>Impostazioni</b> ("Dati scontrino, password, telefoni e aggiornamenti").</p>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>11:30</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Impostazioni</span></div>
+            <div class="ph-body">
+                <div class="box"><div class="lbl">Locale</div>
+                    <div class="setrow"><div class="tx"><b>🧾 Dati ristorante e scontrino</b></div>›</div>
+                    <div class="setrow"><div class="tx"><b>🔔 Suoneria e notifiche</b></div>Configura ›</div>
+                    <div class="setrow"><div class="tx"><b>🕒 Fasce orarie</b><small>10:00–17:00 · 17:01–04:00</small></div>›</div>
+                    <div class="setrow"><div class="tx"><b>🗂️ Sezioni menu e ordinamento</b></div>›</div>
+                    <div class="setrow"><div class="tx"><b>📦 Magazzino</b></div><div class="sw on"></div></div>
+                    <div class="setrow"><div class="tx"><b>🪑 Pianta della sala</b></div><div class="sw on"></div></div>
+                    <div class="setrow"><div class="tx"><b>📲 Installa l'app su un altro telefono</b></div>›</div></div>
+                <div class="box"><div class="lbl">Aggiornamenti software</div>Versione installata: v1.1.0<br><span style="color:#166534">✅ Nessun aggiornamento pendente</span> <span class="chip" style="float:right">Controlla</span><div style="clear:both"></div></div>
+                <div class="box"><div class="lbl">Sicurezza e personale</div><div class="setrow"><div class="tx"><b>🔑 Password, telefoni e turno</b></div>Gestisci ›</div></div>
+                <div class="box"><div class="lbl">Archivi e manutenzione</div>
+                    <div class="setrow"><div class="tx"><b>🧹 Pulizia menu (tutto o singola sezione)</b></div>›</div>
+                    <div class="setrow"><div class="tx"><b style="color:#C62828">⛔ Cancella tutto e riparti da zero</b></div>›</div></div>
+            </div>
+        </div>
+        <div class="spiega">
+            <h4 style="margin-top:0">🧾 Dati ristorante e scontrino</h4>
+            <p>Nome del ristorante, Ragione sociale, Indirizzo, Telefono, Partita IVA, Messaggio in fondo (es. "Grazie e arrivederci!"). L'anteprima si aggiorna mentre scrivi; le righe vuote non si stampano. <span class="tag-new">NOVITÀ</span> Interruttore <b>"Scrivi «COPIA NON FISCALE» con data e ora in fondo ai PDF condivisi"</b> (spento di default). <b>SALVA</b>.</p>
+            <h4>🔔 Suoneria e notifiche</h4>
+            <p>Suono degli avvisi sul telefono. Gli avvisi tra reparti (Cassa, Cucina, Comanda) durano 10 minuti.</p>
+            <h4>📲 Installa l'app su un altro telefono</h4>
+            <p>Condivide l'APK (es. su WhatsApp) per installarlo su un nuovo telefono del locale.</p>
+            <h4>Aggiornamenti software</h4>
+            <p>Mostra la versione installata; <b>Controlla</b> cerca subito un aggiornamento (capitolo 3.6).</p>
+        </div>
+    </div>
+    <h3>14.1 Pulizie</h3>
+    <ul>
+        <li><b>Pulizia menu</b>: cancella tutto il menu o una singola sezione.</li>
+        <li><b>Cancella tutto e riparti da zero</b> (reset totale, con conferme): cancella in un'unica scrittura (o tutto o niente) menu e consigliati, sconti, magazzino, storico conti, report, report comande, prenotazioni e loro configurazioni, notifiche. <b>Tiene</b> i tavoli aperti (e quindi chiamate, coda di ristampa e piatti segnati "fatti" dai reparti, che si puliscono alla chiusura di ogni conto), impostazioni, immagini, stampanti, utenti, sessioni, telefoni e licenza.</li>
+        <li><b>Home → Pulizia</b> (Pulizia archivi), due linguette:
+            <ul>
+                <li><b>Storico conti</b>: "Cancella solo l'elenco dei conti chiusi. I report non vengono toccati."</li>
+                <li><b>Prenotazioni</b>: cancella solo le prenotazioni passate.</li>
+            </ul>
+            Scegli i mesi presenti in archivio, oppure <b>Più vecchi di 6 mesi</b>, <b>Più vecchi di 1 anno</b>, <b>Scegli date</b> (Dal/Al), poi <b>ELIMINA SELEZIONATI</b>. In alto lo "Spazio usato".</li>
+    </ul>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter titolare" id="cap15">
+    <h2>📊 15. Report e Report comande</h2>
+    <p>Home → <b>Report</b> → STATISTICHE E ANALISI:</p>
+    <div class="grid-cards">
+        <div class="mini-card"><h4>🍽️ Report cibi più consumati</h4><p>Classifica dei piatti di cucina e delle variazioni (con grafico se attivo).</p></div>
+        <div class="mini-card"><h4>🍷 Report bevande più consumate</h4><p>Classifica di acqua, bibite, birre, vini e bar.</p></div>
+        <div class="mini-card"><h4>👥 Report presenze e ricavi</h4><p>Servizi pranzo/cena, confronti settimanali e del mese (modulo "Report presenze e ricavi" della Root).</p></div>
+        <div class="mini-card"><h4>📋 Report comande (ultimi 8 giorni)</h4><p>Linea del tempo di tavoli, invii, modifiche ed eliminati.</p></div>
+    </div>
+    <h3>15.1 Report</h3>
+    <ul>
+        <li>Scegli il periodo (<b>7 giorni</b>, <b>Mese</b>, <b>Sempre</b> o <b>Periodo</b> con Dal/Al) e premi <b>CALCOLA</b>. Si leggono solo i giorni richiesti.</li>
+        <li>Schede <b>Cibi</b>, <b>Bevande</b>, <b>Confronti</b> (giorno da confrontare, storico del mese), grafici delle presenze e dei ricavi (€) se "Grafici nei report" è acceso nella Root; spento = solo numeri.</li>
+        <li>Tutti i report si calcolano dalla copia <code>report_statistiche</code> dei conti chiusi: la pulizia dello storico conti <b>non</b> li tocca.</li>
+        <li><b>PULISCI MEMORIA</b> cancella i dati dei report dei giorni scelti (solo <code>report_statistiche</code>); la finestra spiega ogni scelta e l'azzeramento totale chiede una <b>doppia conferma</b>.</li>
+        <li>La linguetta laterale <b>◀ STRUMENTI REPORT</b> raccoglie le azioni (es. condivisione).</li>
+    </ul>
+    <h3>15.2 Report comande</h3>
+    <ul>
+        <li>Cronologia degli <b>ultimi 8 giorni</b>: chip dei giorni in alto, schede <b>Tavoli</b>, <b>Modificati</b>, <b>Eliminati</b>.</li>
+        <li>Per ogni tavolo: invii con ora, piatti eliminati e modificati, modifiche fatte in Cassa. Le catene di modifiche mostrano partenza e arrivo ("Sostituisce: …").</li>
+        <li>I dati oltre 8 giorni si puliscono da soli (al massimo una volta al giorno per telefono); <b>PULISCI</b> li cancella a mano.</li>
+    </ul>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter cucina" id="cap16">
+    <h2>🖨️ 16. Stampanti</h2>
+    <p>Configurazione → <b>Stampanti</b> ("Cucina, Griglia e Cassa (Wi-Fi / Bluetooth)"). Una card per reparto: 👨‍🍳 Cucina, 🔥 Griglia, 🍕 Pizza, 💶 Cassa (solo quelle previste dalla Root).</p>
+    <div class="showcase">
+        <div class="phone">
+            <div class="ph-status"><span>17:05</span><span>📶 🔋</span></div>
+            <div class="ph-head"><span class="t">‹ Stampanti</span><span class="chip g">SALVA TUTTE</span></div>
+            <div class="ph-body">
+                <div class="box">
+                    <b>👨‍🍳 Cucina</b> <span class="dot"></span><small>raggiungibile</small>
+                    <div class="seg" style="margin-top:6px"><span class="on">ATTIVA</span><span>PAUSA</span><span>DEVIATA</span></div>
+                    <div class="lbl">Tipo di stampante</div>
+                    <div class="seg"><span class="on">Termica (58/80mm)</span><span>Normale (A4/A5)</span></div>
+                    <div class="lbl">Indirizzo IP Wi-Fi / LAN e Porta</div>
+                    <div class="btnrow"><span class="field" style="flex:3;color:#111827">[IP stampante]</span><span class="field" style="flex:1;color:#111827">9100</span></div>
+                    <div class="btnrow"><span class="btn line">🔌 Prova connessione</span><span class="btn line">🔎 Cerca stampanti in rete</span></div>
+                    <div class="seg"><span>58 mm (32 col.)</span><span class="on">80 mm (48 col.)</span></div>
+                    <div class="setrow"><div class="tx"><b>Stampa € e lettere accentate (à è ì ò ù)</b></div>ℹ️ <div class="sw on"></div></div>
+                    <div class="btn">Stampa di prova</div>
+                </div>
+                <div class="box"><b>🔥 Griglia</b> <span class="dot y"></span> <span class="badge y">⏸️ In pausa</span> <span class="chip">RIATTIVA</span></div>
+                <div class="box"><b>🍕 Pizza</b> <span class="dot r"></span> <span class="badge b">↪ Deviata su CUCINA</span></div>
+                <div class="banner o">🖨️ RISTAMPA TUTTE (3) · comande in attesa</div>
+            </div>
+        </div>
+        <div class="spiega">
+            <h4 style="margin-top:0">Configurare una stampante di rete (caso principale)</h4>
+            <ol class="steps">
+                <li>Dai alla stampante un <b>IP fisso</b> (prenotazione DHCP nel router oppure IP statico nella stampante). Telefoni e stampante devono stare sulla <b>stessa rete</b> (no rete "Ospiti", no "isolamento client").</li>
+                <li>Card del reparto → tipo <b>Termica</b> → scrivi IP e porta (predefinita <b>9100</b>) oppure usa <b>Cerca stampanti in rete</b> (cerca nella rete del locale le stampanti con la porta aperta).</li>
+                <li><b>Prova connessione</b>: deve dire raggiungibile. L'app avvisa se l'IP non è nella rete Wi-Fi del telefono.</li>
+                <li>Scegli la carta (58 mm = 32 colonne, 80 mm = 48 colonne) e premi <b>Stampa di prova</b>: esce anche la riga "Prova: € à è é ì ò ù". La prova rileva se la stampante risponde ai comandi di stato.</li>
+                <li>Se € e accentate escono male, spegni "Stampa € e lettere accentate" (ℹ️ spiega quando).</li>
+                <li><b>SALVA TUTTE</b>. Ripeti la Prova connessione da <b>ogni</b> telefono che stamperà. Poi salva gli IP nella <b>Cassaforte</b> della Root.</li>
+            </ol>
+            <p>In alternativa: <b>Cerca Bluetooth</b> (termica Bluetooth abbinata su ogni telefono che stampa) oppure <b>Normale (A4/A5)</b> (stampa di sistema, con simulazione 58/80 mm).</p>
+        </div>
+    </div>
+    <h3>16.1 Stato: ATTIVA · PAUSA · DEVIATA</h3>
+    <div class="table-wrap"><table>
+        <tr><th>Stato</th><th>Cosa succede</th></tr>
+        <tr><td><b>ATTIVA</b></td><td>Stampa normalmente (stato predefinito).</td></tr>
+        <tr><td><b>PAUSA</b> (METTI IN PAUSA)</td><td>Non prova nemmeno a stampare e non dà errori: banner giallo, comande sugli schermi e nella coda di ristampa. Utile con carta finita. <b>RIATTIVA</b> la rimette attiva.</td></tr>
+        <tr><td><b>DEVIATA</b></td><td>Le stampe escono su un'altra stampante scelta, con l'intestazione "CUCINA → stampato su GRIGLIA". Un solo salto, mai a catena; verso una stampante spenta dalla Root la deviazione viene ignorata.</td></tr>
+    </table></div>
+    <p>Lo stato lo cambia <b>solo il Titolare</b> (pagina Stampanti o tasto rapido nell'intestazione); gli altri lo vedono.</p>
+    <h3>16.2 Coda di ristampa</h3>
+    <ul>
+        <li>Contiene le stampe non uscite (pausa, errore, "prosegui senza stampare"), con tavolo, reparto, ora e tentativi.</li>
+        <li><b>RISTAMPA</b> o <b>🖨️ RISTAMPA TUTTE (n)</b>, sempre con conferma; il foglio porta "RISTAMPA delle hh:mm". Quando la stampante torna a posto: "Carta OK: N stampe in attesa → Ristampa?".</li>
+        <li>La coda del tavolo si cancella alla chiusura del conto.</li>
+    </ul>
+    <h3>16.3 Salute delle stampanti</h3>
+    <p>Un solo telefono (Cassa o uno schermo di reparto, scelto in automatico) controlla le stampanti di rete ogni 45 secondi senza stampare. Pallini in Comanda, negli schermi e nella pagina Stampanti: 🟢 OK · 🟡 carta in esaurimento · 🔴 senza carta / coperchio aperto / non raggiungibile · ⚪ sconosciuto o dato vecchio.</p>
+    <div class="note info"><b>Stampa senza Internet</b>Le stampanti di rete si raggiungono attraverso il Wi-Fi del locale anche se manca Internet: la stampa non dipende da Firebase. Le stampanti spente dalla Root non stampano nemmeno a mano ("Stampante … disattivata dalla Console Root").</div>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter tech" id="cap17">
+    <h2>🛠️ 17. Parte tecnica</h2>
+
+    <h3>17.1 Architettura delle app</h3>
+    <ul>
+        <li>Android nativo in <b>Java</b> (niente Kotlin, Compose o Data-Binding). <code>compileSdk 36.1</code>, <code>minSdk 26</code>, <code>targetSdk 36</code>, Java 11, minify spento (i modelli Firebase devono restare intatti).</li>
+        <li><b>RistoranteApp_V2</b> (<code>com.example.ristoranteapp</code>): Activity per area (Main, Comanda, Cassa, Cucina — unica per Cucina/Griglia/Pizza con l'extra <code>REPARTO_SCHERMO</code> —, Configurazione, Consigliati, Prenotazioni, Report, ReportComande, PuliziaStorici, ImportaCsv, Stampanti, ImpostazioniApp, Magazzino, PiantaSala) divise in classi <code>*Helper</code>.</li>
+        <li><b>RistoranteRootApp_V2</b> (<code>com.example.ristoranterootapp</code>): una sola Activity con pagine mostrate/nascoste; helper per sicurezza, moduli, cloud/log, onboarding, menu, import, backup, aggiornamento.</li>
+        <li><code>applicationId</code> del cliente: <code>com.example.ristoranteapp.&lt;id cliente in minuscolo alfanumerico&gt;</code>; nome sotto l'icona da <code>NOME_APP_TELEFONO</code>; icone generate dal <code>logo_app.png</code> (PNG o JPEG) in 48–192 px.</li>
+        <li>Connessione al database sempre tramite <code>FirebaseDbHelper</code> (istanza unica, cache locale attiva, <code>keepSynced</code> sui nodi principali; DB anche su URL regionali, mai <code>FirebaseDatabase.getInstance()</code> nudo). Dove conta il dato aggiornato si usa <code>ref.get()</code>.</li>
+        <li>Ora: sempre l'ora del server (<code>.info/serverTimeOffset</code>), mai quella del telefono. Stato Online/Offline da <code>.info/connected</code>.</li>
+        <li>Chiavi delle date: <code>aaaa-mm-gg</code> per tutti i nodi per giorno (letture per periodo con <code>orderByKey().startAt/endAt</code>); si leggono anche le vecchie <code>gg-mm-aaaa</code>. A video: <code>gg/mm/aaaa</code>.</li>
+    </ul>
+
+    <h3>17.2 Nodi Firebase del ristorante</h3>
+    <div class="table-wrap"><table>
+        <tr><th>Nodo</th><th>Contenuto</th><th>Chi scrive</th></tr>
+        <tr><td><code>tavoli_attivi/tavolo_N</code></td><td>Il tavolo aperto (<code>OrdineTavolo</code>) con <code>revisione</code>; dal 01/12 anche <code>copertiAdultiAggiuntiCassa</code>, <code>copertiBambiniAggiuntiCassa</code>, <code>bambiniSalettaAggiuntiCassa</code>.</td><td>Solo tramite <code>TavoloSyncHelper</code> (transazione)</td></tr>
+        <tr><td><code>storico/aaaa-mm-gg/idOrdine</code></td><td>Conto chiuso (Storico in Cassa, Report comande). Non usato dal Report.</td><td>Cassa alla chiusura; Pulizia archivi</td></tr>
+        <tr><td><code>report_statistiche/aaaa-mm-gg/idOrdine</code></td><td>Copia identica del conto chiuso: <b>unica fonte del Report</b>. Indipendente da <code>storico</code>.</td><td>Cassa; "Pulisci memoria" del Report</td></tr>
+        <tr><td><code>report_comande/aaaa-mm-gg/idOrdine</code></td><td>Cronologia comande e rettifiche, ultimi 8 giorni.</td><td>Comanda, Cassa, Report comande</td></tr>
+        <tr><td><code>configurazione/idElemento</code></td><td>Voci di listino e ingredienti; id fissi <code>coperto_adulti</code>, <code>coperto_bambini</code>, <code>sala_bambini</code>.</td><td>Configurazione, Import, Root</td></tr>
+        <tr><td><code>impostazioni_app</code></td><td>Moduli, sezioni, ordine, flag di scontrino/logo/QR, fasce orarie, anagrafica, opzioni di rettifica, <code>pdfCopiaNonFiscale</code>… senza immagini.</td><td>Titolare, Root</td></tr>
+        <tr><td><code>impostazioni_immagini</code></td><td>Logo, QR, logo notifiche e gallerie (Base64).</td><td>Solo Root</td></tr>
+        <tr><td><code>sconti_config</code></td><td>Sconti per voce o su tutto l'ordine.</td><td>Configurazione</td></tr>
+        <tr><td><code>pianta_sala</code></td><td><code>sala</code>, <code>tipi</code>, <code>disposizioni/&lt;id&gt;</code> (max 10; gruppi con <code>buchi</code>, <code>latiChiusi</code>, <code>nota</code>).</td><td>Solo Titolare</td></tr>
+        <tr><td><code>magazzino</code></td><td><code>sogliaPredefinita</code> e <code>voci/&lt;idElemento&gt; = {monitorata, quantita, soglia}</code>. Quantità solo con <code>ServerValue.increment</code>.</td><td>Magazzino (Titolare), Comanda all'INVIA, Cassa</td></tr>
+        <tr><td><code>stampanti/{cucina,griglia,pizza,cassa}</code></td><td><code>tipo</code>, <code>nome</code>, <code>indirizzo</code> (ip:porta o MAC), <code>larghezzaMm</code>, <code>stato</code>, <code>deviaVerso</code>, <code>motivo</code>, <code>statoImpostatoDa</code>, <code>statoTimestamp</code>, <code>supportaStato</code>, <code>codepagePc858</code>, <code>salute{…}</code>.</td><td>Stampanti; ripristino IP dalla Root</td></tr>
+        <tr><td><code>cucina_marcia/tavolo_N</code></td><td>Chiamate dalla sala: <code>{numero, priorita (0 = piatti scelti), ora, da, idOrdine, righe}</code>.</td><td>Comanda (transazione); cancellato alla chiusura</td></tr>
+        <tr><td><code>stampe_in_attesa/&lt;pushId&gt;</code></td><td>Coda di ristampa (reparto, testo, tavolo, invio, tentativi, stato IN_CODA / STAMPATA / ANNULLATA…), indice su <code>idOrdine</code>.</td><td>Stampa, Cassa alla chiusura</td></tr>
+        <tr><td><code>utenti_app</code></td><td>Password dei ruoli <code>admin</code>, <code>comanda</code>, <code>cucina</code>.</td><td>Root, Titolare</td></tr>
+        <tr><td><code>sessioni/&lt;uid&gt;</code></td><td><code>{ruolo, pwd, deviceId, nomeCognome, ts, versioneApp}</code>.</td><td>App al login; Root/Titolare al cambio password</td></tr>
+        <tr><td><code>dispositivi_registrati/deviceId</code></td><td><code>{nomeDispositivo, codiceHardware, nomeCognome, ultimoAccesso, versioneApp, bloccato, bloccatoTemporaneamente}</code>.</td><td>App, Titolare, Root</td></tr>
+        <tr><td><code>blocco_temporaneo_collaboratori</code></td><td>Booleano: turno chiuso.</td><td>Titolare, Root</td></tr>
+        <tr><td><code>stato_licenza_app</code></td><td><code>{bloccato_da_root, motivo_blocco}</code>.</td><td>Solo Root</td></tr>
+        <tr><td><code>cucina_eseguiti</code>, <code>griglia_eseguiti</code>, <code>pizza_eseguiti</code></td><td>Un elemento per riga fatta: <code>tavolo_N__r_&lt;idRiga&gt; → {testo, gruppo, ts}</code>. Ripuliti alla chiusura del tavolo.</td><td>Schermi di reparto, Cassa</td></tr>
+        <tr><td><code>prenotazioni_config_standard</code> / <code>prenotazioni_config_semplice</code></td><td>Configurazione A tavoli / Semplice (con <code>settimana</code>).</td><td>Prenotazioni</td></tr>
+        <tr><td><code>prenotazioni_giornaliere/aaaa-mm-gg</code></td><td>A tavoli: <code>tavoli_pranzo</code> / <code>tavoli_cena</code>; Semplice: <code>&lt;turno&gt;/records/&lt;id&gt;</code> (<code>numeroTavolo = 0</code> = senza numero).</td><td>Prenotazioni</td></tr>
+        <tr><td><code>notifiche/&lt;pushId&gt;</code></td><td>Avvisi <code>{testo, perCassa, perCucina, perComanda, ts, mittente}</code>, cancellati dopo 10 minuti; indice su <code>ts</code>. Il vecchio <code>notifiche_live</code> non si legge più.</td><td>Tutti i ruoli</td></tr>
+        <tr><td><code>log_diagnostica_live</code></td><td>Scatola Nera: ultimi 10 minuti, ~6,5 KB.</td><td>App; letto e svuotato dalla Root</td></tr>
+    </table></div>
+    <p><b>Database della Root</b>: <code>miei_clienti_ristoranti/&lt;projectId&gt;</code> (alias, titolare, <code>databaseUrl</code>, <code>appId</code>, <code>apiKey</code>, JSON completo, <code>idUnivocoApk</code>, logo, <code>backupIp*</code>) e <code>configurazione_accesso_root</code> (token GitHub, password tecnica dei clienti; campi provvisori del vecchio accesso da cancellare dopo l'attivazione dell'accesso sicuro).</p>
+
+    <h3>17.3 Modello dei dati del tavolo</h3>
+    <ul>
+        <li><b>Una riga = un pezzo</b>: non c'è un campo quantità; ogni riga ha un <code>idRiga</code> (UUID; le righe vecchie ricevono un id deterministico). Eliminazioni, modifiche e "fatti" trovano la riga per id, <b>mai per posizione</b>.</li>
+        <li><b>Invii</b>: <code>numeroInvio = 0</code> bozza; 1 = Ordine iniziale; n &gt; 1 = Aggiornamento n−1; <code>versioneComanda</code> = ultimo invio confermato.</li>
+        <li><b>Rettifiche</b>: un piatto inviato non si rimuove mai: diventa <code>ELIMINATO_DOPO_INVIO</code>, oppure <code>SOSTITUITO_DOPO_INVIO</code> con la nuova riga <code>RETTIFICA_DOPO_INVIO</code> (che porta <code>idRigaSostituita</code>).</li>
+        <li><b>Esenzioni in Cassa</b>: <code>nonPagareCassa</code> sulla riga; coperti/bambini/saletta esentati riducono solo l'importo; <code>totaleEffettivoPagato ≥ 0</code> = TOT. REALE.</li>
+        <li><b>Chiusura del conto</b>: un'unica <code>updateChildren</code> dalla radice che scrive <code>storico</code>, <code>report_statistiche</code>, <code>report_comande</code> e cancella tavolo, eseguiti, chiamate e coda.</li>
+    </ul>
+
+    <h3>17.4 Concorrenza sui tavoli (più telefoni sullo stesso tavolo)</h3>
+    <ol class="steps">
+        <li>Ogni tavolo ha una <code>revisione</code> = numero di scritture riuscite.</li>
+        <li><code>TavoloSyncHelper.salvaTavolo</code> scrive con una <b>transazione</b>: stessa revisione → scrive; revisione diversa → <b>unisce</b> (<code>TavoloUnioneModificheHelper</code>: righe nuove dell'altro telefono, invii, pesi, eliminazioni e sostituzioni); tavolo sparito o con altro <code>idOrdine</code> → <b>non lo ricrea</b> e avvisa. Esiti: <code>OK</code>, <code>MERGE</code>, <code>TAVOLO_CHIUSO</code>, <code>TAVOLO_DIVERSO</code>.</li>
+        <li>I salvataggi dello stesso telefono sullo stesso tavolo vanno in coda, uno alla volta.</li>
+        <li>Ogni salvataggio resta anche sul telefono (<code>TavoliInSospeso</code>) finché il server non conferma: al login successivo <code>riprendiSalvataggiInSospeso</code> ripete quelli rimasti a metà.</li>
+        <li>Nell'unione, per coperti, NON PAGA e sconto della Cassa vincono i valori del server.</li>
+    </ol>
+    <div class="note danger"><b>Regola d'oro</b>Mai scrivere <code>tavoli_attivi/tavolo_N</code> con un <code>setValue</code> diretto: si perderebbero le modifiche degli altri telefoni.</div>
+
+    <h3>17.5 Smistamento ai reparti</h3>
+    <ul>
+        <li>Tutto passa da <code>ComandaHelper.deveAndareNelReparto(riga, Reparto)</code> e <code>deveMostrareVariazioneInReparto</code>: schermi, stampe, coda, Produzione e chiamate usano la stessa regola.</li>
+        <li>Righe con tutti i flag spenti (<code>inviaInCucina</code>, <code>inviaAllaGriglia</code>, <code>inviaAllaPizza</code>) sono di sala.</li>
+        <li>Con un solo reparto, quel reparto riceve ogni riga "da preparare"; con Cucina e griglia unificate la Griglia è considerata spenta.</li>
+        <li>Etichette REP: 58 mm <code>CUC</code>/<code>GRI</code>/<code>PIZ</code>/<code>C+G</code>/<code>C+P</code>/<code>G+P</code>/<code>CGP</code>; 80 mm <code>CUCINA</code>/<code>GRIGL.</code>/<code>PIZZA</code>/<code>CUC+GR</code>/<code>CUC+PZ</code>/<code>GRI+PZ</code>/<code>C+G+P</code>.</li>
+    </ul>
+
+    <h3>17.6 Stampa ESC/POS</h3>
+    <ul>
+        <li><b>Larghezze</b>: 32 caratteri su 58 mm, 48 caratteri su 80 mm.</li>
+        <li><b>Caratteri</b>: tabella <b>PC858</b> (<code>ESC t 19</code>, con € e accentate) oppure ASCII se spenta.</li>
+        <li><b>Testo grande</b>: marcatore <code>[[GRANDE:…]]</code> (<code>GS ! 0x11</code>), usato per "CHIAMATA N. X" e "TAVOLO N".</li>
+        <li><b>Taglio</b>: marcatore <code>MARKER_TAGLIO</code> tra foglietti (es. rettifica + ordine aggiornato): taglio sulla termica, pagina nuova sulla normale.</li>
+        <li><b>Immagini</b> (logo, QR) a bande di 128 righe, ridotte alla larghezza della carta.</li>
+        <li><b>Stato</b>: <code>DLE EOT</code> con risposta validata; senza risposta la stampa vale "non verificata".</li>
+        <li><b>Affidabilità</b>: una coda per stampante sul telefono; nuovi tentativi dopo 1 s e 3 s solo <b>prima</b> dell'invio dei dati (mai doppioni); ogni tentativo si chiude entro 20 s; Bluetooth con limite di 8 s e connessione alternativa; socket di rete legati al Wi-Fi/Ethernet del locale.</li>
+        <li><b>Ordine</b>: all'INVIA prima si salva (righe con <code>statoStampa = IN_CORSO</code>), poi si stampa; esito <code>STAMPATA</code> o <code>NON_STAMPATA</code>.</li>
+        <li>Tabelle: <code>&gt;&gt;&gt;&gt; PIATTI ELIMINATI &lt;&lt;&lt;&lt;</code> e <code>&gt;&gt;&gt;&gt; PIATTI MODIFICATI &lt;&lt;&lt;&lt;</code> precedute da doppia linea di trattini; con NuovoPiatto il blocco "AL POSTO DEI PIATTI ELIMINATI" (58 mm: "&gt;&gt; AL POSTO DEGLI ELIMINATI &lt;&lt;").</li>
+    </ul>
+
+    <h3>17.7 Sicurezza</h3>
+    <ul>
+        <li><b>Root</b>: Firebase Authentication email/password; regole del database Root (<code>firebase/database.rules.root.json</code>) che ammettono solo il tuo <code>[UID]</code>. Sui clienti la Root entra con un <b>account tecnico</b> (<code>[email account tecnico]</code>) con password tecnica generata e salvata nel database Root.</li>
+        <li><b>App ristorante</b>: accesso <b>anonimo</b> a Firebase all'avvio (timeout 8 s), poi la sessione <code>sessioni/&lt;uid&gt;</code> che il server accetta solo se la password coincide con quella del ruolo. Le regole del cliente (<code>RistoranteApp_V2/firebase/database.rules.cliente.json</code>, uguali per tutti i clienti) danno:
+            <ul>
+                <li>all'account tecnico della Root: tutto;</li>
+                <li>a un telefono con sessione valida (password giusta, telefono non bloccato, licenza attiva): il lavoro quotidiano; con turno chiuso o telefono a riposo solo il Titolare;</li>
+                <li>al solo Titolare: password, impostazioni, telefoni e turno, pianta della sala;</li>
+                <li>alla sola Root: licenza;</li>
+                <li>a chiunque altro: niente ("Permission denied").</li>
+            </ul></li>
+        <li><b>Modalità legacy</b>: se l'accesso anonimo fallisce (provider spento) l'app usa il vecchio confronto locale, che funziona solo con regole aperte.</li>
+        <li><b>Nessun segreto nel codice</b>: niente password di default (né nell'app né nella Root), token GitHub mascherato e salvato solo nella Root e nei segreti di GitHub, chiave di firma fuori da Git (<code>keystore.properties</code> ignorato o variabili <code>RELEASE_*</code>), <code>allowBackup=false</code>.</li>
+        <li>Verifica da browser: indirizzo del database + <code>/.json</code> deve rispondere <code>Permission denied</code>.</li>
+        <li>Per pubblicare le regole copia <b>sempre dal file</b> nel repository (contiene già i dati veri) e salva prima una copia delle regole attuali.</li>
+    </ul>
+
+    <h3>17.8 Build locale</h3>
+    <p>Sul PC di sviluppo: <code>./gradlew assembleDebug</code> (e <code>assembleRelease</code> con la chiave) usando il JDK di Android Studio. La versione viene sempre da <code>VersioneAppConfig</code> / <code>VersioneRootConfig</code>; la configurazione del cliente da <code>CONFIG_CLIENTE/</code> (<code>config_cliente.properties</code>: <code>NOME_APP_TELEFONO</code>, <code>ID_UNIVOCO_CLIENTE</code>, <code>URL_CLOUD_APK</code>, <code>NOME_COGNOME_CLIENTE</code>).</p>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<!-- ======================================================================= -->
+<section class="chapter help" id="cap18">
+    <h2>🆘 18. Problemi frequenti e soluzioni</h2>
+    <div class="table-wrap"><table>
+        <tr><th>Problema</th><th>Causa</th><th>Soluzione</th></tr>
+        <tr><td>"Password errata" con la password giusta</td><td>Password cambiata da poco, oppure regole/accesso anonimo non attivi</td><td>Chiedi la password attuale al Titolare (o leggila nella Root → Password ruoli). Controlla in Firebase che l'accesso <b>Anonimo</b> sia attivo.</td></tr>
+        <tr><td>"Sessione terminata" a tutti</td><td>Licenza sospesa, turno chiuso o password cambiata</td><td>Root → Licenza e APK (Riattiva); Telefoni e turni (Apri turno); comunica le nuove password.</td></tr>
+        <tr><td>Un solo telefono non entra</td><td>Telefono bloccato o a riposo</td><td>Root o Titolare → Telefoni: <b>Sblocca</b> / <b>Riattiva oggi</b>.</td></tr>
+        <tr><td>Non si apre nessun tavolo</td><td>Fuori fascia oraria</td><td>Controlla le Fasce orarie (Titolare o Root, sezione Funzioni).</td></tr>
+        <tr><td>Finestra di errore stampa</td><td>Carta finita, coperchio aperto, stampante spenta o su altra rete</td><td>Segui i passi della finestra, poi <b>RIPROVA</b>. In emergenza <b>STAMPA SU ALTRA STAMPANTE</b> o <b>PROSEGUI SENZA STAMPARE</b> (resta in coda).</td></tr>
+        <tr><td>Stampante "non raggiungibile" ma accesa</td><td>IP cambiato, telefono su dati mobili o rete Ospiti</td><td>Stampa l'autotest per leggere l'IP, usa <b>Cerca stampanti in rete</b>, controlla il Wi-Fi del telefono; ripristina dalla Cassaforte IP.</td></tr>
+        <tr><td>€ e accentate stampati male</td><td>Stampante senza tabella PC858</td><td>Spegni "Stampa € e lettere accentate".</td></tr>
+        <tr><td>Un piatto non arriva in cucina</td><td>Voce con tutti i reparti spenti (di sala) o smistamento diverso</td><td>Controlla gli interruttori Va in cucina / griglia / pizza della voce e lo smistamento nella Root. Le voci di sala si vedono nella linguetta "Non in cucina".</td></tr>
+        <tr><td>Uscendo dal tavolo compare "Rettifiche non inviate"</td><td>Modifiche registrate ma non inviate</td><td><b>INVIA ORA</b>, oppure esci senza inviare solo se il reparto è già avvisato.</td></tr>
+        <tr><td>Import menu: "Excel salvato come .xlsx…"</td><td>Formato .xlsx o .xls binario</td><td>Salva come <b>CSV UTF-8</b> o <b>Foglio di calcolo XML 2003</b>. Vedi <a href="scaricaxls.html">scaricaxls.html</a>.</td></tr>
+        <tr><td>Import menu: righe scartate</td><td>Sezione scritta male o non ammessa (es. Piatto personalizzato)</td><td>Correggi la colonna SEZIONE con un codice valido (capitolo 13.3).</td></tr>
+        <tr><td>Magazzino con quantità sbagliate dopo prove</td><td>Dati di prova</td><td>Magazzino → <b>🗑️ AZZERA TUTTO IL MAGAZZINO</b> (doppia conferma) e ricarica le quantità.</td></tr>
+        <tr><td>"Il magazzino non si può leggere: le regole Firebase vanno aggiornate"</td><td>Regole del cliente vecchie (senza nodo <code>magazzino</code>)</td><td>Ripubblica le regole del cliente copiandole dal file del repository.</td></tr>
+        <tr><td>↩ ANNULLA in Cassa: "Modifica non annullabile"</td><td>Un altro telefono ha cambiato lo stesso dato</td><td>Correggi a mano; ANNULLA vale solo finché resti in Cassa.</td></tr>
+        <tr><td>CHIUDI SERVIZIO rifiutato</td><td>Ci sono tavoli aperti</td><td>Chiudi prima i loro conti.</td></tr>
+        <tr><td>PDF condiviso "illeggibile" o colonne storte</td><td>Versione dell'app vecchia</td><td>Aggiorna l'app: dal 01/12 i PDF sono immagini con carattere a larghezza fissa.</td></tr>
+        <tr><td>Report vuoti dopo una pulizia</td><td>È stata usata "Pulisci memoria" del Report (non la pulizia dello storico)</td><td>I dati cancellati non tornano: fai sempre un backup dalla Root prima.</td></tr>
+        <tr><td>Root: "Accesso sicuro non ancora attivo"</td><td>Accesso con il vecchio sistema provvisorio</td><td>Crea l'utente in Firebase Authentication del progetto Root, entra con email e cancella i campi provvisori.</td></tr>
+        <tr><td>Root: cliente "Permesso negato"</td><td>Regole del cliente non aggiornate o provider Email/password spento</td><td>Attiva Email/password nel progetto del cliente e pubblica le regole dal file.</td></tr>
+        <tr><td>Root: salvataggio bloccato "dati di un altro cliente"</td><td>Cambio cliente mentre la pagina era aperta</td><td>Torna indietro, riapri il cliente giusto e ripeti.</td></tr>
+        <tr><td>Aggiornamento: telefoni fermi alla versione vecchia</td><td>Versione non alzata, build fallita o controllo non ancora fatto</td><td>Vedi la tabella 3.9.</td></tr>
+        <tr><td>Telefono rubato o ex dipendente</td><td>—</td><td>Blocca il telefono (Blocca) e cambia la password del suo ruolo.</td></tr>
+    </table></div>
+    <div class="note info"><b>Dove guardare quando qualcosa non va</b>1) Root → Sistema e log → log del ristorante (ultimi 10 minuti e crash). 2) GitHub → Actions per le build. 3) Console Firebase → Realtime Database (dati) e Authentication (utenti e provider).</div>
+    <p class="back"><a href="#indice">↑ Torna all'indice</a></p>
+</section>
+
+<p class="footer">Manuale aggiornato al 02/12/2026 · App ristorante v1.1.0 · Console Root v1.1.0 · Fonte di verità: il codice sorgente.</p>
+
+</div>
+</body>
+</html>

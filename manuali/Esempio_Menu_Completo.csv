@@ -1,0 +1,57 @@
+﻿SEZIONE;NUMERO_MENU;NOME;ABBREVIAZIONE_STAMPA;DESCRIZIONE;INGREDIENTI_BASE;PREZZO;DETRAZIONE_MENO;USABILE_AGGIUNTA;INVIA_CUCINA;INVIA_GRIGLIA;DISPONIBILE;CONSIGLIATO;PRIORITA_CONSIGLIATO;INVIA_PIZZA
+INGREDIENTE;;Patatine fritte;Patatine;;;2,50;1,50;SI;SI;NO;SI;NO;;NO
+INGREDIENTE;;Mozzarella di bufala;Bufala;;;3,00;2,00;SI;SI;NO;SI;NO;;SI
+INGREDIENTE;;Prosciutto crudo;Crudo;;;3,00;1,50;SI;SI;NO;SI;NO;;SI
+INGREDIENTE;;Funghi porcini;Porcini;;;3,50;;SI;SI;NO;SI;NO;;SI
+INGREDIENTE;;Uovo;Uovo;;;1,00;;SI;SI;SI;SI;NO;;NO
+INGREDIENTE;;Cipolla;Cipolla;;;0,50;0,50;SI;SI;SI;SI;NO;;SI
+INGREDIENTE;;Glutine;Glutine;Ingrediente solo da togliere;;0,00;;NO;SI;NO;SI;NO;;SI
+INGREDIENTE;;Lattosio;Lattosio;Ingrediente solo da togliere;;0,00;;NO;SI;NO;SI;NO;;SI
+ANTIPASTO;1;Antipasto della casa;Ant. casa;Salumi e formaggi del territorio;Prosciutto crudo, Mozzarella di bufala;14,00;;SI;SI;NO;SI;SI;1;NO
+ANTIPASTO;2;Bruschette miste;Bruschette;Pomodoro, funghi, crema di olive;Funghi porcini;7,00;;SI;SI;NO;SI;NO;;NO
+ANTIPASTO;3;Frittura di calamari;Frittura;;;12,00;;SI;SI;NO;SI;NO;;NO
+STUZZICHINI;4;Polpette al sugo;Polpette;Polpette di carne al pomodoro;;6,00;;SI;SI;NO;SI;NO;;NO
+STUZZICHINI;6;Olive ascolane;Olive asc.;Olive ripiene fritte;Glutine;5,00;;SI;SI;NO;SI;NO;;NO
+ANGOLO_GASTRONOMICO;5;Tagliere di formaggi stagionati;Tag. formaggi;Con miele e confetture;;13,00;;SI;SI;NO;SI;NO;;NO
+CRUDI;7;Tartare di manzo;Tartare;Battuta al coltello;Uovo;16,00;;SI;SI;NO;SI;SI;3;NO
+PRIMO;10;Spaghetti alla carbonara;Carbonara;Ricetta classica;Uovo;11,00;;SI;SI;NO;SI;SI;2;NO
+PRIMO;11;Tagliatelle ai porcini;Tagl. porcini;Pasta fresca;Funghi porcini;13,00;;SI;SI;NO;SI;NO;;NO
+PRIMO;12;Risotto alla milanese;Ris. milanese;Minimo 2 porzioni;;12,00;;SI;SI;NO;SI;NO;;NO
+PRIMO;13;Lasagne al forno;Lasagne;;Lattosio, Glutine;11,00;;SI;SI;NO;NO;NO;;NO
+PIZZA;20;Margherita;Margh.;;Mozzarella di bufala, Glutine, Lattosio;7,00;;SI;NO;NO;SI;NO;;SI
+PIZZA;21;Diavola;Diavola;Salame piccante;Glutine, Lattosio;8,50;;SI;NO;NO;SI;NO;;SI
+PIZZA;22;Capricciosa;Capricc.;;Prosciutto crudo, Funghi porcini, Glutine;9,50;;SI;NO;NO;SI;NO;;SI
+PIZZA;23;Calzone fritto;Calzone;;Glutine, Lattosio;8,00;;SI;NO;NO;SI;NO;;SI
+SECONDO;30;Cotoletta alla milanese;Cotoletta;Panatura dorata;Uovo, Glutine;14,00;;SI;SI;NO;SI;NO;;NO
+SECONDO;31;Grigliata mista;Grigliata;Salsiccia, costine, pancetta;;16,00;;SI;NO;SI;SI;NO;;NO
+SECONDO;32;Branzino al forno;Branzino;;;18,00;;SI;SI;NO;SI;NO;;NO
+CARNI_SPECIALI;40;Fiorentina;Fiorentina;Prezzo all'etto (100 g);;5,50;;SI;NO;SI;SI;SI;4;NO
+CARNI_SPECIALI;41;Tagliata di scottona;Tagliata;Prezzo all'etto (100 g);;4,80;;SI;NO;SI;SI;NO;;NO
+PANINI;45;Hamburger classico;Hamburger;Con patatine;Patatine fritte, Cipolla, Glutine;12,00;;SI;NO;SI;SI;NO;;NO
+CONTORNO;50;Patate al forno;Pat. forno;Con rosmarino;;4,50;;SI;SI;NO;SI;NO;;NO
+CONTORNO;51;Verdure grigliate;Verd. grigl.;;;5,00;;SI;NO;SI;SI;NO;;NO
+CONTORNO;52;Insalata mista;Insalata;;;4,00;;SI;SI;NO;SI;NO;;NO
+PIATTI_VEGANI;55;Burger di legumi;Burger veg.;Con verdure grigliate;Glutine;12,00;;SI;SI;NO;SI;NO;;NO
+BABY;58;Pasta al pomodoro (bambini);Pasta bimbi;Porzione ridotta;Glutine;6,00;;SI;SI;NO;SI;NO;;NO
+SENZA_GLUTINE;60;Penne senza glutine al pomodoro;Penne s.g.;Pasta senza glutine, cotta a parte;;10,00;;SI;SI;NO;SI;SI;6;NO
+SENZA_GLUTINE;61;Margherita senza glutine;Margh. s.g.;Impasto senza glutine;Mozzarella di bufala, Lattosio;9,00;;SI;NO;NO;SI;NO;;SI
+SENZA_LATTOSIO;63;Tagliata con verdure (senza lattosio);Tagliata s.l.;Senza burro né formaggi;;17,00;;SI;NO;SI;SI;NO;;NO
+INTOLLERANZE;65;Piatto su misura per intolleranze;Su misura;Da concordare con la cucina;;12,00;;SI;SI;NO;SI;NO;;NO
+BEVANDA;70;Acqua naturale 75 cl;Acqua nat.;;;2,00;;SI;NO;NO;SI;NO;;NO
+BEVANDA;71;Acqua frizzante 75 cl;Acqua friz.;;;2,00;;SI;NO;NO;SI;NO;;NO
+BEVANDA;72;Coca Cola 33 cl;Coca;Lattina;;3,00;;SI;NO;NO;SI;NO;;NO
+BIRRE;80;Birra alla spina media;Birra media;0,4 l;;5,00;;SI;NO;NO;SI;NO;;NO
+BIRRE;81;Birra artigianale 50 cl;Birra art.;Bottiglia;;7,00;;SI;NO;NO;SI;NO;;NO
+VINI;85;Vino rosso della casa ½ l;Rosso ½;;;8,00;;SI;NO;NO;SI;NO;;NO
+VINI;86;Calice di prosecco;Prosecco;;;5,00;;SI;NO;NO;SI;NO;;NO
+DIGESTIVI;90;Amaro;Amaro;;;4,00;;SI;NO;NO;SI;NO;;NO
+DIGESTIVI;91;Limoncello;Limoncello;;;3,50;;SI;NO;NO;SI;NO;;NO
+DIGESTIVI;92;Caffè espresso;Caffè;;;1,50;;SI;NO;NO;SI;NO;;NO
+DOLCE;66;Tiramisù della casa;Tiramisù;Fatto in casa;Uovo, Lattosio;5,00;;SI;SI;NO;SI;SI;5;NO
+DOLCE;67;Panna cotta;Panna cotta;Ai frutti di bosco;Lattosio;4,50;;SI;SI;NO;SI;NO;;NO
+DOLCE;68;Sorbetto al limone;Sorbetto;;;4,00;;SI;NO;NO;SI;NO;;NO
+MENU_FISSO;95;Menu degustazione;Menu degust.;Antipasto, primo, secondo, dolce;;35,00;;SI;SI;NO;SI;NO;;NO
+PIATTO_GIORNO;99;Zuppa del giorno;Zuppa;Chiedere al cameriere;;9,00;;SI;SI;NO;SI;NO;;NO
+COPERTO;;Coperto adulti;;;;2,00;;SI;NO;NO;SI;NO;;NO
+COPERTO_BAMBINI;;Coperto bambini;;;;1,00;;SI;NO;NO;SI;NO;;NO
+SALA_BAMBINI;;Saletta bambini;;Animazione;;5,00;;SI;NO;NO;SI;NO;;NO

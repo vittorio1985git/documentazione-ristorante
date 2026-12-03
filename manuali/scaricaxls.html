@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu da file</title>
+<style>
+:root {
+  --sfondo: #F3F4F6; --carta: #FFFFFF; --testo: #111827; --testo2: #4B5563; --bordo: #E5E7EB;
+  --blu: #1E3A8A; --blu-chiaro: #EFF6FF; --verde: #166534; --verde-chiaro: #F0FDF4; --rosso: #B91C1C;
+  --rosso-chiaro: #FEF2F2; --giallo-chiaro: #FFFBEB; --giallo: #92400E; --codice: #F9FAFB;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sfondo: #0F172A; --carta: #1E293B; --testo: #F1F5F9; --testo2: #CBD5E1; --bordo: #334155;
+    --blu: #93C5FD; --blu-chiaro: #1E3A5F; --verde: #86EFAC; --verde-chiaro: #14532D; --rosso: #FCA5A5;
+    --rosso-chiaro: #450A0A; --giallo-chiaro: #422006; --giallo: #FCD34D; --codice: #0B1220;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sfondo); color: var(--testo); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: 26px; margin: 8px 0 4px; color: var(--blu); }
+h2 { font-size: 20px; margin: 34px 0 10px; color: var(--blu); border-bottom: 2px solid var(--bordo); padding-bottom: 6px; }
+h3 { font-size: 16px; margin: 20px 0 6px; }
+p, li { color: var(--testo); }
+.sotto { color: var(--testo2); margin: 0 0 16px; }
+.card { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 16px; margin: 12px 0; }
+.pulsanti { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+button { font: inherit; font-weight: 700; color: #fff; border: 0; border-radius: 12px; padding: 14px 12px; cursor: pointer; text-align: left; }
+button small { display: block; font-weight: 400; opacity: .9; font-size: 12.5px; }
+.b-verde { background: #2E7D32; } .b-blu { background: #1565C0; } .b-viola { background: #6B21A8; } .b-grigio { background: #455A64; }
+.indice { columns: 2; column-gap: 24px; margin: 0; padding-left: 18px; }
+@media (max-width: 640px) { .indice { columns: 1; } }
+a { color: var(--blu); }
+.tabella { overflow-x: auto; border: 1px solid var(--bordo); border-radius: 12px; background: var(--carta); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--bordo); }
+th { background: var(--blu-chiaro); color: var(--blu); position: sticky; top: 0; }
+code, .k { font-family: ui-monospace, "Roboto Mono", Consolas, monospace; font-size: 13px; background: var(--codice); border: 1px solid var(--bordo); border-radius: 6px; padding: 1px 5px; white-space: nowrap; }
+.nota { border-left: 4px solid #2563EB; background: var(--blu-chiaro); padding: 10px 14px; border-radius: 0 10px 10px 0; margin: 12px 0; }
+.ok { border-left-color: #16A34A; background: var(--verde-chiaro); }
+.attenzione { border-left-color: #D97706; background: var(--giallo-chiaro); }
+.pericolo { border-left-color: #DC2626; background: var(--rosso-chiaro); }
+ol.passi > li { margin: 6px 0; }
+details { margin: 10px 0; }
+summary { cursor: pointer; font-weight: 700; color: var(--blu); }
+.anteprima td, .anteprima th { white-space: nowrap; font-size: 12.5px; padding: 5px 8px; }
+footer { color: var(--testo2); font-size: 13px; margin-top: 40px; }
+@media print {
+  body { background: #fff; } .pulsanti, details summary { display: none; } details { display: block; }
+  .card, .tabella { break-inside: avoid; } h2 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>📊 Menu da file: modelli, esempio e guida alla compilazione</h1>
+<p class="sotto">Per caricare tutto il menu in una volta (caricamento massivo) dall'app del ristorante o dalla Console Root. Un solo formato, valido in tutte e due. Aggiornato al 02/12/2026.</p>
+
+<div class="card">
+  <h3 style="margin-top:0">📥 Scarica</h3>
+  <div class="pulsanti">
+    <button class="b-verde" onclick="scarica('xls','MODELLO','Modello_Menu.xls')">MODELLO EXCEL (.xls)<small>Con le tendine delle sezioni e SI/NO. Da completare.</small></button>
+    <button class="b-blu" onclick="scarica('csv','MODELLO','Modello_Menu.csv')">MODELLO CSV (.csv)<small>Stesse righe, separate da punto e virgola.</small></button>
+    <button class="b-viola" onclick="scarica('xls','ESEMPIO','Esempio_Menu_Completo.xls')">ESEMPIO COMPLETO (.xls)<small>Un menu vero: 56 voci, tutte le sezioni.</small></button>
+    <button class="b-grigio" onclick="scarica('csv','ESEMPIO','Esempio_Menu_Completo.csv')">ESEMPIO COMPLETO (.csv)<small>Lo stesso esempio in CSV.</small></button>
+  </div>
+  <p class="sotto" style="margin:10px 0 0">Gli stessi quattro file sono già pronti nella cartella di questa pagina. Il modello è identico a quello che scaricano l'app (Importa menu da file → Scarica il modello) e la Root (Modelli CSV / XLS e importazione).</p>
+</div>
+
+<div class="card">
+  <strong>Indice</strong>
+  <ol class="indice">
+    <li><a href="#passi">In 6 passi</a></li>
+    <li><a href="#colonne">Le 15 colonne</a></li>
+    <li><a href="#sezioni">Sezioni ammesse</a></li>
+    <li><a href="#reparti">Reparti: cucina, griglia, pizzeria</a></li>
+    <li><a href="#speciali">Ingredienti, coperti, carni a peso, consigliati</a></li>
+    <li><a href="#numeri">Prezzi, numeri e SI/NO</a></li>
+    <li><a href="#aggiornare">Aggiornare un menu che c'è già</a></li>
+    <li><a href="#salvare">Come salvare il file (Excel, Google Fogli…)</a></li>
+    <li><a href="#importare">Dove si importa e cosa succede</a></li>
+    <li><a href="#errori">Errori frequenti</a></li>
+    <li><a href="#anteprima">Anteprima dell'esempio</a></li>
+  </ol>
+</div>
+
+<h2 id="passi">1. In 6 passi</h2>
+<ol class="passi">
+  <li><b>Scarica il modello</b> (Excel o CSV) o, se preferisci partire da un menu già fatto, l'<b>esempio completo</b>.</li>
+  <li><b>Non toccare la prima riga</b> (i nomi delle colonne). Cancella le righe di esempio che non ti servono.</li>
+  <li><b>Una riga per ogni voce</b>: piatto, bevanda, ingrediente extra, coperto. Compila almeno <code>SEZIONE</code>, <code>NOME</code> e <code>PREZZO</code>; il resto si può lasciare vuoto (valgono i valori predefiniti, <a href="#colonne">vedi tabella</a>).</li>
+  <li>In <code>SEZIONE</code> scegli dalla tendina (o scrivi esattamente) uno dei codici della <a href="#sezioni">tabella delle sezioni</a>. Il foglio <b>Elenchi</b> del file Excel serve alle tendine: non cancellarlo e non scriverci i piatti (l'import legge solo il primo foglio, <b>Menu</b>).</li>
+  <li><b>Salva</b> come <b>CSV UTF-8</b> oppure lascia il formato <b>Foglio di calcolo XML 2003</b> (.xls del modello). Un normale Excel .xlsx <b>non</b> si importa: <a href="#salvare">vedi come salvare</a>.</li>
+  <li><b>Importa</b> dall'app (Titolare → Configurazione → <i>Importa menu da file</i>) o dalla Root (cliente → <i>Menu completo</i> o <i>Solo CSV/XLS</i>) e leggi il riepilogo.</li>
+</ol>
+<div class="nota ok">Prova prima su <b>pochi piatti</b> o sul ristorante di prova: il riepilogo dice quante voci sono nuove, quante aggiornate e quali righe sono state scartate e perché.</div>
+
+<h2 id="colonne">2. Le 15 colonne</h2>
+<p>Le colonne si riconoscono <b>dal nome nella prima riga</b>: l'ordine non conta e quelle che mancano valgono come celle vuote. Maiuscole, spazi e accenti nel nome non contano (<code>Priorità consigliato</code> = <code>PRIORITA_CONSIGLIATO</code>). Senza la riga dei nomi vale l'ordine qui sotto.</p>
+<div class="tabella"><table>
+<thead><tr><th>#</th><th>Colonna</th><th>Cosa scrivere</th><th>Se la lasci vuota (voce nuova)</th><th>Esempio</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>SEZIONE</code></td><td><b>Obbligatoria.</b> Il codice della sezione del menu o della voce speciale (<a href="#sezioni">elenco</a>). Un codice sbagliato scarta la riga.</td><td>Riga ignorata</td><td><code>PRIMO</code></td></tr>
+<tr><td>2</td><td><code>NUMERO_MENU</code></td><td>Il numero del piatto sul menu (solo cifre). Vuoto per ingredienti, coperti e saletta.</td><td>0 (nessun numero)</td><td><code>12</code></td></tr>
+<tr><td>3</td><td><code>NOME</code></td><td><b>Obbligatorio.</b> Il nome come lo vedono cameriere e cliente. Insieme alla sezione identifica la voce: un nome diverso = una voce nuova.</td><td>Riga ignorata</td><td><code>Spaghetti alla carbonara</code></td></tr>
+<tr><td>4</td><td><code>ABBREVIAZIONE_STAMPA</code></td><td>Nome corto stampato sui foglietti di cucina, griglia e pizzeria.</td><td>Si stampa il nome intero</td><td><code>Carbonara</code></td></tr>
+<tr><td>5</td><td><code>DESCRIZIONE</code></td><td>Testo libero: si vede nella scheda del piatto e si usa nella ricerca in Comanda.</td><td>Nessuna descrizione</td><td><code>Ricetta classica</code></td></tr>
+<tr><td>6</td><td><code>INGREDIENTI_BASE</code></td><td>Gli ingredienti già nel piatto, separati da virgola, <b>con gli stessi nomi</b> delle righe <code>INGREDIENTE</code>. Servono per il controllo delle rimozioni in Comanda, per l'avviso "extra già presente" e per segnalare un ingrediente finito.</td><td>Nessun ingrediente</td><td><code>Uovo, Pecorino</code></td></tr>
+<tr><td>7</td><td><code>PREZZO</code></td><td>Prezzo in euro. Per <code>CARNI_SPECIALI</code> è il prezzo <b>all'etto (100 g)</b>; per un <code>INGREDIENTE</code> è il prezzo dell'aggiunta.</td><td>0,00</td><td><code>11,00</code></td></tr>
+<tr><td>8</td><td><code>DETRAZIONE_MENO</code></td><td>Solo per <code>INGREDIENTE</code>: quanto si toglie dal conto se il cliente lo fa togliere (vale se la Root ha acceso la detrazione per rimozione). Scrivila positiva: diventa negativa da sola.</td><td>Nessuna detrazione</td><td><code>1,50</code></td></tr>
+<tr><td>9</td><td><code>USABILE_AGGIUNTA</code></td><td>Per un <code>INGREDIENTE</code>: <code>SI</code> = compare tra le aggiunte (+ Ingrediente); <code>NO</code> = si può solo togliere (es. Glutine, Lattosio).</td><td><code>SI</code></td><td><code>SI</code></td></tr>
+<tr><td>10</td><td><code>INVIA_CUCINA</code></td><td><code>SI</code> se la voce va al reparto Cucina.</td><td><a href="#reparti">Predefinito della sezione</a></td><td><code>SI</code></td></tr>
+<tr><td>11</td><td><code>INVIA_GRIGLIA</code></td><td><code>SI</code> se la voce va al reparto Griglia.</td><td><a href="#reparti">Predefinito della sezione</a></td><td><code>NO</code></td></tr>
+<tr><td>12</td><td><code>DISPONIBILE</code></td><td><code>NO</code> = esaurito/non ordinabile (si riaccende dall'app).</td><td><code>SI</code></td><td><code>SI</code></td></tr>
+<tr><td>13</td><td><code>CONSIGLIATO</code></td><td><code>SI</code> = tra i consigliati proposti al cameriere. Vale solo con una priorità da 1 a 10.</td><td><code>NO</code></td><td><code>SI</code></td></tr>
+<tr><td>14</td><td><code>PRIORITA_CONSIGLIATO</code></td><td>Da 1 (il primo) a 10. Senza priorità valida il consigliato non si accende (il riepilogo lo segnala).</td><td>Nessuna</td><td><code>1</code></td></tr>
+<tr><td>15</td><td><code>INVIA_PIZZA</code></td><td><code>SI</code> se la voce va al reparto Pizza (solo se la Root ha previsto la pizzeria).</td><td><a href="#reparti">Predefinito della sezione</a></td><td><code>SI</code></td></tr>
+</tbody></table></div>
+
+<h2 id="sezioni">3. Sezioni ammesse</h2>
+<p>Scrivi il <b>codice</b> esatto: nel file Excel la <b>tendina</b> della colonna SEZIONE li propone tutti, e il foglio <b>Elenchi</b> (in basso, seconda linguetta) li mostra con il nome che hanno nell'app. Le sezioni che la Root o il ristorante hanno spento si possono importare lo stesso: le voci compaiono quando la sezione viene accesa.</p>
+<div class="tabella"><table>
+<thead><tr><th>Codice da scrivere</th><th>Nell'app</th><th>Reparti di partenza (cella vuota)</th></tr></thead>
+<tbody>
+<tr><td><code>ANTIPASTO</code></td><td>Antipasti</td><td rowspan="13">Cucina e Griglia (quelli previsti dalla Root)</td></tr>
+<tr><td><code>STUZZICHINI</code></td><td>Stuzzichini (polpette, olive, patatine… nel gruppo 🥟 Antipasti se è acceso)</td></tr>
+<tr><td><code>ANGOLO_GASTRONOMICO</code></td><td>Angolo gastronomico</td></tr>
+<tr><td><code>CRUDI</code></td><td>Crudi</td></tr>
+<tr><td><code>PRIMO</code></td><td>Primi</td></tr>
+<tr><td><code>SECONDO</code></td><td>Secondi</td></tr>
+<tr><td><code>CARNI_SPECIALI</code></td><td>Carni a peso (prezzo all'etto)</td></tr>
+<tr><td><code>PANINI</code></td><td>Panini</td></tr>
+<tr><td><code>CONTORNO</code></td><td>Contorni</td></tr>
+<tr><td><code>PIATTI_VEGANI</code></td><td>Vegani</td></tr>
+<tr><td><code>BABY</code></td><td>Baby</td></tr>
+<tr><td><code>SENZA_GLUTINE</code>, <code>SENZA_LATTOSIO</code>, <code>INTOLLERANZE</code></td><td>🛡️ Intolleranze: Senza glutine, Senza lattosio, Intolleranze (in Comanda un'unica pillola con le 3 sotto-schede)</td></tr>
+<tr><td><code>DOLCE</code>, <code>MENU_FISSO</code>, <code>PIATTO_GIORNO</code></td><td>Dolci, Menu fisso, Piatto del giorno</td></tr>
+<tr><td><code>PIZZA</code></td><td>Pizze</td><td>Solo Pizzeria se la Root l'ha prevista; altrimenti Cucina e Griglia</td></tr>
+<tr><td><code>BEVANDA</code>, <code>BIRRE</code>, <code>VINI</code>, <code>DIGESTIVI</code></td><td>Bibite, Birre, Vini, Digestivi (amari, liquori e caffè)</td><td>Nessun reparto (le serve la sala)</td></tr>
+<tr><td><code>INGREDIENTE</code></td><td>Aggiunte e rimozioni (+ / − Ingrediente)</td><td>Cucina e Griglia, e anche Pizzeria se prevista (l'aggiunta segue il piatto)</td></tr>
+<tr><td><code>COPERTO</code></td><td>Coperto adulti (nome con "bambini" = coperto bambini)</td><td rowspan="3">Nessun reparto</td></tr>
+<tr><td><code>COPERTO_BAMBINI</code></td><td>Coperto bambini</td></tr>
+<tr><td><code>SALA_BAMBINI</code></td><td>Saletta bambini</td></tr>
+</tbody></table></div>
+<div class="nota attenzione"><b>Non ammessi</b>: <code>ALTRA_COMANDA</code> (il "piatto personalizzato" si crea solo in Comanda) e qualunque codice scritto diversamente (<code>PRIMI</code>, <code>Antipasti</code>, <code>BIBITE</code>…): la riga viene scartata e indicata nel riepilogo. Unica eccezione: il vecchio codice <code>LIQUORI</code> dei file fatti prima viene accettato e messo nei <b>Digestivi</b>.</div>
+
+<h2 id="reparti">4. Reparti: cucina, griglia, pizzeria</h2>
+<ul>
+  <li>Le tre colonne <code>INVIA_CUCINA</code>, <code>INVIA_GRIGLIA</code>, <code>INVIA_PIZZA</code> dicono a quale reparto va la voce. Si possono accendere anche più reparti.</li>
+  <li>Una voce con <b>tutti e tre a NO</b> non va a nessun reparto: la serve la sala (bevande, coperti…). Resta in Comanda e in Cassa.</li>
+  <li><b>Reparti non previsti dalla Root</b>: restano sempre spenti, qualunque cosa scrivi. Se poi la Root li accende, le voci vanno sistemate dall'app (Configurazione → Menu) o reimportando il file.</li>
+  <li><b>Cella vuota</b>: su una voce <b>nuova</b> vale il predefinito della sezione (tabella sopra, come quando si crea la voce a mano in Configurazione); su una voce <b>che c'è già</b> non cambia nulla.</li>
+  <li><b>Cucina e Griglia unificate</b> (opzione della Root): scrivi pure le colonne come sono, è l'app che manda tutto alla Cucina.</li>
+  <li>Le regole di smistamento della Root (tutto a tutti, la pizzeria vede tutto…) si applicano dopo, sulle comande: il file decide solo dove va ogni voce di partenza.</li>
+</ul>
+
+<h2 id="speciali">5. Ingredienti, coperti, carni a peso, consigliati</h2>
+<h3>🧂 Ingredienti (<code>INGREDIENTE</code>)</h3>
+<ul>
+  <li>Sono le <b>aggiunte</b> (+ Ingrediente) e le <b>rimozioni</b> (− Ingrediente) che il cameriere mette sui piatti.</li>
+  <li><code>PREZZO</code> = costo dell'aggiunta; <code>DETRAZIONE_MENO</code> = sconto quando lo si toglie (solo se la Root ha acceso la detrazione).</li>
+  <li><code>USABILE_AGGIUNTA = NO</code> per gli ingredienti che si possono solo togliere (allergeni come Glutine o Lattosio, a prezzo 0).</li>
+  <li>Il nome deve essere <b>identico</b> a quello scritto in <code>INGREDIENTI_BASE</code> dei piatti.</li>
+</ul>
+<h3>🍽️ Coperti e saletta</h3>
+<ul>
+  <li>Una riga per ciascuno: <code>COPERTO</code> (adulti), <code>COPERTO_BAMBINI</code>, <code>SALA_BAMBINI</code>. Conta solo il <code>PREZZO</code>; il numero di menu viene ignorato.</li>
+  <li>Sono voci fisse: reimportandole si aggiorna il prezzo, non si creano doppioni. I bambini e la saletta compaiono in Cassa solo se la Root ha acceso quelle opzioni.</li>
+</ul>
+<h3>🥩 Carni a peso (<code>CARNI_SPECIALI</code>)</h3>
+<p><code>PREZZO</code> = prezzo per 100 g. Il cameriere (o la Cassa) scrive i grammi e il conto si calcola da solo (es. 5,50 all'etto × 1.000 g = 55,00).</p>
+<h3>⭐ Consigliati</h3>
+<p><code>CONSIGLIATO = SI</code> più <code>PRIORITA_CONSIGLIATO</code> da 1 a 10. Se due voci hanno la stessa priorità compaiono entrambe. Si possono ritoccare dopo dalla pagina Consigliati.</p>
+
+<h2 id="numeri">6. Prezzi, numeri e SI/NO</h2>
+<div class="tabella"><table>
+<thead><tr><th>Cosa</th><th>Accettato</th><th>Non accettato</th></tr></thead>
+<tbody>
+<tr><td>Prezzi</td><td><code>12</code> <code>12,5</code> <code>12,50</code> <code>12.50</code> <code>1.234,50</code> <code>€ 12,00</code> <code>12 EUR</code></td><td>Testo (<code>dodici</code>), prezzi con lettere (<code>12 circa</code>): la riga viene <b>saltata</b> e segnalata.</td></tr>
+<tr><td>SI / NO</td><td><code>SI</code> <code>sì</code> <code>X</code> <code>1</code> = sì · <code>NO</code> <code>N</code> <code>0</code> <code>FALSE</code> = no</td><td>Cella vuota = predefinito (voce nuova) o nessun cambio (voce esistente).</td></tr>
+<tr><td>Numero di menu</td><td>Solo cifre: <code>12</code></td><td>Lettere e simboli vengono tolti.</td></tr>
+<tr><td>Priorità consigliato</td><td>Da <code>1</code> a <code>10</code></td><td>Altri numeri: consigliato non acceso.</td></tr>
+</tbody></table></div>
+<div class="nota">Nei file CSV con separatore <b>virgola</b> un prezzo con la virgola va tra virgolette (<code>"12,50"</code>). Con il <b>punto e virgola</b> (quello del modello e dell'Excel italiano) non serve.</div>
+
+<h2 id="aggiornare">7. Aggiornare un menu che c'è già</h2>
+<ul>
+  <li>Una riga con la stessa <b>SEZIONE + NOME</b> di una voce esistente la <b>aggiorna</b> (maiuscole e minuscole non contano); altrimenti crea una voce nuova.</li>
+  <li>Sulle voci esistenti si cambiano <b>solo le celle piene</b>: per cambiare solo i prezzi basta un file con <code>SEZIONE</code>, <code>NOME</code>, <code>PREZZO</code>.</li>
+  <li><b>Cambiare il nome</b> crea una voce nuova (la vecchia resta: si cancella dall'app).</li>
+  <li>Nell'app puoi scegliere <b>Aggiungi e aggiorna</b> (consigliato) oppure <b>Sostituisci tutto il menu</b> (cancella il menu e carica il file; gli sconti restano). Dalla Root l'import aggiunge e aggiorna sempre.</li>
+</ul>
+<div class="nota pericolo"><b>Sostituisci tutto il menu</b> cancella anche le voci non presenti nel file, con disponibilità, consigliati e scorte di magazzino legate ad esse. Usalo solo con un file completo.</div>
+
+<h2 id="salvare">8. Come salvare il file</h2>
+<div class="tabella"><table>
+<thead><tr><th>Programma</th><th>Come salvare</th></tr></thead>
+<tbody>
+<tr><td>Excel (PC)</td><td>Apri il modello .xls → compila → <b>File → Salva con nome</b> → tipo <b>CSV UTF-8 (delimitato da virgole) (*.csv)</b>. In alternativa salva come <b>Foglio di calcolo XML 2003</b> (mantiene le tendine). <b>Non</b> salvare come "Cartella di lavoro di Excel (.xlsx)".</td></tr>
+<tr><td>Excel su telefono</td><td>Meglio usare il <b>CSV</b>: aprilo, compila, salva lasciando il formato CSV.</td></tr>
+<tr><td>Google Fogli</td><td>File → Importa il CSV o l'xls → compila → <b>File → Scarica → Valori separati da virgola (.csv)</b>.</td></tr>
+<tr><td>LibreOffice / Numbers</td><td>Esporta come <b>CSV</b> con codifica <b>UTF-8</b> e separatore <b>;</b> (o virgola).</td></tr>
+</tbody></table></div>
+<div class="nota attenzione">Se gli accenti escono rovinati (<code>TiramisÃ¹</code>) il CSV non è in UTF-8: risalvalo scegliendo <b>CSV UTF-8</b>. Un file .xlsx viene rifiutato con il messaggio "salva come CSV UTF-8".</div>
+
+<h2 id="importare">9. Dove si importa e cosa succede</h2>
+<h3>📱 Dall'app del ristorante (Titolare)</h3>
+<ol class="passi">
+  <li>Configurazione → <b>Importa menu da CSV / XLS</b> (la card c'è solo se la Root ha acceso il caricamento CSV).</li>
+  <li>Passo 1 <i>Scarica il modello</i> (se serve) → passo 2 <i>Aggiungi e aggiorna</i> o <i>Sostituisci tutto</i> → passo 3 <i>Tocca per scegliere .xls o .csv</i> → <b>IMPORTA</b>.</li>
+  <li>Leggi il riepilogo: voci nuove (✓), aggiornate (↻), righe con sezione non valida (❌), prezzi illeggibili (⚠️), consigliati senza priorità.</li>
+</ol>
+<h3>👑 Dalla Root</h3>
+<ol class="passi">
+  <li>Scegli il ristorante → <b>Menu completo</b> o <b>Solo CSV/XLS</b> → <i>Modelli CSV / XLS e importazione</i>.</li>
+  <li><b>Scegli file .xls o .csv</b>: le voci si aggiungono o aggiornano sul ristorante selezionato.</li>
+  <li>Il messaggio finale dice nuove, aggiornate, righe scartate per prezzo e per sezione non valida.</li>
+</ol>
+<div class="nota ok">Dopo l'import controlla in Configurazione → Menu due o tre voci (prezzo, reparti, ingredienti) e prova una comanda sul ristorante di prova.</div>
+
+<h2 id="errori">10. Errori frequenti</h2>
+<div class="tabella"><table>
+<thead><tr><th>Cosa succede</th><th>Perché</th><th>Cosa fare</th></tr></thead>
+<tbody>
+<tr><td>"Il file è un Excel salvato come .xlsx"</td><td>Salvato nel formato normale di Excel</td><td>Salva come CSV UTF-8 o Foglio XML 2003</td></tr>
+<tr><td>❌ "sezione non valida"</td><td>Codice scritto male (<code>PRIMI</code>, <code>Antipasti</code>)</td><td>Usa i codici della <a href="#sezioni">tabella</a> o la tendina</td></tr>
+<tr><td>⚠️ "prezzo non leggibile"</td><td>Lettere nel prezzo</td><td>Scrivi solo il numero (es. <code>12,50</code>)</td></tr>
+<tr><td>Voci doppie</td><td>Nome scritto in modo diverso dalla volta prima</td><td>Usa lo stesso nome; cancella il doppione dall'app</td></tr>
+<tr><td>Piatto che non arriva al reparto</td><td>Tutti i reparti a <code>NO</code>, o reparto non previsto dalla Root</td><td>Controlla le colonne INVIA_* e i reparti nella Root</td></tr>
+<tr><td>Consigliato non acceso</td><td>Manca la priorità 1–10</td><td>Compila <code>PRIORITA_CONSIGLIATO</code></td></tr>
+<tr><td>Togliere un ingrediente non funziona</td><td>Nome in <code>INGREDIENTI_BASE</code> diverso dalla riga <code>INGREDIENTE</code></td><td>Scrivi i nomi identici</td></tr>
+<tr><td>Accenti rovinati</td><td>CSV non in UTF-8</td><td>Risalva come CSV UTF-8</td></tr>
+<tr><td>Colonne spostate</td><td>Prima riga cancellata o rinominata</td><td>Rimetti la riga dei nomi del modello</td></tr>
+<tr><td>La tendina non propone le sezioni o SI/NO</td><td>Foglio <b>Elenchi</b> cancellato o file vecchio (prima del 02/12)</td><td>Riscarica il modello: le tendine vengono dal foglio Elenchi</td></tr>
+</tbody></table></div>
+
+<h2 id="anteprima">11. Anteprima dell'esempio completo</h2>
+<details>
+  <summary>Mostra le 56 righe dell'esempio</summary>
+  <div class="tabella anteprima" id="anteprima-tabella"></div>
+</details>
+
+<footer>File di modello generati da questa pagina (nessun dato viene inviato in rete). Formato unico dell'import: app <code>ImportaMenuFormato</code>, Root <code>RootImportMenuHelper</code>.</footer>
+</main>
+
+<script>
+const DATI = {"COLONNE": ["SEZIONE", "NUMERO_MENU", "NOME", "ABBREVIAZIONE_STAMPA", "DESCRIZIONE", "INGREDIENTI_BASE", "PREZZO", "DETRAZIONE_MENO", "USABILE_AGGIUNTA", "INVIA_CUCINA", "INVIA_GRIGLIA", "DISPONIBILE", "CONSIGLIATO", "PRIORITA_CONSIGLIATO", "INVIA_PIZZA"], "SEZIONI": ["ANTIPASTO", "STUZZICHINI", "ANGOLO_GASTRONOMICO", "CRUDI", "PRIMO", "PIZZA", "SECONDO", "CARNI_SPECIALI", "PANINI", "CONTORNO", "PIATTI_VEGANI", "BABY", "SENZA_GLUTINE", "SENZA_LATTOSIO", "INTOLLERANZE", "BEVANDA", "BIRRE", "VINI", "DIGESTIVI", "DOLCE", "MENU_FISSO", "PIATTO_GIORNO", "INGREDIENTE", "COPERTO", "COPERTO_BAMBINI", "SALA_BAMBINI"], "NOMI": {"ANTIPASTO": "Antipasti", "STUZZICHINI": "Stuzzichini", "ANGOLO_GASTRONOMICO": "Angolo gastronomico", "CRUDI": "Crudi", "PRIMO": "Primi piatti", "PIZZA": "Pizze", "SECONDO": "Secondi piatti", "CARNI_SPECIALI": "Carni a peso (prezzo all'etto)", "PANINI": "Panini", "CONTORNO": "Contorni", "PIATTI_VEGANI": "Piatti vegani", "BABY": "Menu baby", "SENZA_GLUTINE": "Senza glutine", "SENZA_LATTOSIO": "Senza lattosio", "INTOLLERANZE": "Intolleranze", "BEVANDA": "Bibite", "BIRRE": "Birre", "VINI": "Vini", "DIGESTIVI": "Digestivi", "DOLCE": "Dolci", "MENU_FISSO": "Menu fisso", "PIATTO_GIORNO": "Piatto del giorno", "INGREDIENTE": "Ingredienti (aggiunte e rimozioni)", "COPERTO": "Coperto adulti", "COPERTO_BAMBINI": "Coperto bambini", "SALA_BAMBINI": "Saletta bambini"}, "MODELLO": [["INGREDIENTE", "", "Patatine fritte", "Patatine", "", "", "2,50", "1,50", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["INGREDIENTE", "", "Mozzarella di bufala", "Bufala", "", "", "3,00", "", "SI", "SI", "NO", "SI", "NO", "", "SI"], ["ANTIPASTO", "1", "Antipasto della casa", "Ant. casa", "Tagliere misto", "Salumi, Formaggi", "12,00", "", "SI", "SI", "NO", "SI", "SI", "1", "NO"], ["PRIMO", "10", "Spaghetti alla carbonara", "Carbonara", "Ricetta classica", "Guanciale, Pecorino, Uovo", "11,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["PIZZA", "20", "Margherita", "Margh.", "", "Pomodoro, Mozzarella, Basilico", "7,00", "", "SI", "NO", "NO", "SI", "NO", "", "SI"], ["SECONDO", "30", "Cotoletta alla milanese", "Cotoletta", "Panatura dorata", "Vitello", "14,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["SENZA_GLUTINE", "15", "Penne senza glutine al pomodoro", "Penne s.g.", "Pasta senza glutine", "", "10,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["CARNI_SPECIALI", "40", "Fiorentina", "Fiorentina", "Prezzo all'etto (100 g)", "", "5,50", "", "SI", "NO", "SI", "SI", "NO", "", "NO"], ["CONTORNO", "50", "Patate al forno", "Pat. forno", "Con rosmarino", "", "4,50", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["DOLCE", "60", "Tiramisù della casa", "Tiramisù", "Fatto in casa", "", "5,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["BEVANDA", "70", "Acqua naturale 75 cl", "Acqua nat.", "", "", "2,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["BIRRE", "80", "Birra alla spina media", "Birra media", "0,4 l", "", "5,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["COPERTO", "", "Coperto adulti", "", "", "", "2,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["COPERTO_BAMBINI", "", "Coperto bambini", "", "", "", "1,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["SALA_BAMBINI", "", "Saletta bambini", "", "Animazione", "", "5,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"]], "ESEMPIO": [["INGREDIENTE", "", "Patatine fritte", "Patatine", "", "", "2,50", "1,50", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["INGREDIENTE", "", "Mozzarella di bufala", "Bufala", "", "", "3,00", "2,00", "SI", "SI", "NO", "SI", "NO", "", "SI"], ["INGREDIENTE", "", "Prosciutto crudo", "Crudo", "", "", "3,00", "1,50", "SI", "SI", "NO", "SI", "NO", "", "SI"], ["INGREDIENTE", "", "Funghi porcini", "Porcini", "", "", "3,50", "", "SI", "SI", "NO", "SI", "NO", "", "SI"], ["INGREDIENTE", "", "Uovo", "Uovo", "", "", "1,00", "", "SI", "SI", "SI", "SI", "NO", "", "NO"], ["INGREDIENTE", "", "Cipolla", "Cipolla", "", "", "0,50", "0,50", "SI", "SI", "SI", "SI", "NO", "", "SI"], ["INGREDIENTE", "", "Glutine", "Glutine", "Ingrediente solo da togliere", "", "0,00", "", "NO", "SI", "NO", "SI", "NO", "", "SI"], ["INGREDIENTE", "", "Lattosio", "Lattosio", "Ingrediente solo da togliere", "", "0,00", "", "NO", "SI", "NO", "SI", "NO", "", "SI"], ["ANTIPASTO", "1", "Antipasto della casa", "Ant. casa", "Salumi e formaggi del territorio", "Prosciutto crudo, Mozzarella di bufala", "14,00", "", "SI", "SI", "NO", "SI", "SI", "1", "NO"], ["ANTIPASTO", "2", "Bruschette miste", "Bruschette", "Pomodoro, funghi, crema di olive", "Funghi porcini", "7,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["ANTIPASTO", "3", "Frittura di calamari", "Frittura", "", "", "12,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["STUZZICHINI", "4", "Polpette al sugo", "Polpette", "Polpette di carne al pomodoro", "", "6,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["STUZZICHINI", "6", "Olive ascolane", "Olive asc.", "Olive ripiene fritte", "Glutine", "5,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["ANGOLO_GASTRONOMICO", "5", "Tagliere di formaggi stagionati", "Tag. formaggi", "Con miele e confetture", "", "13,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["CRUDI", "7", "Tartare di manzo", "Tartare", "Battuta al coltello", "Uovo", "16,00", "", "SI", "SI", "NO", "SI", "SI", "3", "NO"], ["PRIMO", "10", "Spaghetti alla carbonara", "Carbonara", "Ricetta classica", "Uovo", "11,00", "", "SI", "SI", "NO", "SI", "SI", "2", "NO"], ["PRIMO", "11", "Tagliatelle ai porcini", "Tagl. porcini", "Pasta fresca", "Funghi porcini", "13,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["PRIMO", "12", "Risotto alla milanese", "Ris. milanese", "Minimo 2 porzioni", "", "12,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["PRIMO", "13", "Lasagne al forno", "Lasagne", "", "Lattosio, Glutine", "11,00", "", "SI", "SI", "NO", "NO", "NO", "", "NO"], ["PIZZA", "20", "Margherita", "Margh.", "", "Mozzarella di bufala, Glutine, Lattosio", "7,00", "", "SI", "NO", "NO", "SI", "NO", "", "SI"], ["PIZZA", "21", "Diavola", "Diavola", "Salame piccante", "Glutine, Lattosio", "8,50", "", "SI", "NO", "NO", "SI", "NO", "", "SI"], ["PIZZA", "22", "Capricciosa", "Capricc.", "", "Prosciutto crudo, Funghi porcini, Glutine", "9,50", "", "SI", "NO", "NO", "SI", "NO", "", "SI"], ["PIZZA", "23", "Calzone fritto", "Calzone", "", "Glutine, Lattosio", "8,00", "", "SI", "NO", "NO", "SI", "NO", "", "SI"], ["SECONDO", "30", "Cotoletta alla milanese", "Cotoletta", "Panatura dorata", "Uovo, Glutine", "14,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["SECONDO", "31", "Grigliata mista", "Grigliata", "Salsiccia, costine, pancetta", "", "16,00", "", "SI", "NO", "SI", "SI", "NO", "", "NO"], ["SECONDO", "32", "Branzino al forno", "Branzino", "", "", "18,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["CARNI_SPECIALI", "40", "Fiorentina", "Fiorentina", "Prezzo all'etto (100 g)", "", "5,50", "", "SI", "NO", "SI", "SI", "SI", "4", "NO"], ["CARNI_SPECIALI", "41", "Tagliata di scottona", "Tagliata", "Prezzo all'etto (100 g)", "", "4,80", "", "SI", "NO", "SI", "SI", "NO", "", "NO"], ["PANINI", "45", "Hamburger classico", "Hamburger", "Con patatine", "Patatine fritte, Cipolla, Glutine", "12,00", "", "SI", "NO", "SI", "SI", "NO", "", "NO"], ["CONTORNO", "50", "Patate al forno", "Pat. forno", "Con rosmarino", "", "4,50", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["CONTORNO", "51", "Verdure grigliate", "Verd. grigl.", "", "", "5,00", "", "SI", "NO", "SI", "SI", "NO", "", "NO"], ["CONTORNO", "52", "Insalata mista", "Insalata", "", "", "4,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["PIATTI_VEGANI", "55", "Burger di legumi", "Burger veg.", "Con verdure grigliate", "Glutine", "12,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["BABY", "58", "Pasta al pomodoro (bambini)", "Pasta bimbi", "Porzione ridotta", "Glutine", "6,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["SENZA_GLUTINE", "60", "Penne senza glutine al pomodoro", "Penne s.g.", "Pasta senza glutine, cotta a parte", "", "10,00", "", "SI", "SI", "NO", "SI", "SI", "6", "NO"], ["SENZA_GLUTINE", "61", "Margherita senza glutine", "Margh. s.g.", "Impasto senza glutine", "Mozzarella di bufala, Lattosio", "9,00", "", "SI", "NO", "NO", "SI", "NO", "", "SI"], ["SENZA_LATTOSIO", "63", "Tagliata con verdure (senza lattosio)", "Tagliata s.l.", "Senza burro né formaggi", "", "17,00", "", "SI", "NO", "SI", "SI", "NO", "", "NO"], ["INTOLLERANZE", "65", "Piatto su misura per intolleranze", "Su misura", "Da concordare con la cucina", "", "12,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["BEVANDA", "70", "Acqua naturale 75 cl", "Acqua nat.", "", "", "2,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["BEVANDA", "71", "Acqua frizzante 75 cl", "Acqua friz.", "", "", "2,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["BEVANDA", "72", "Coca Cola 33 cl", "Coca", "Lattina", "", "3,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["BIRRE", "80", "Birra alla spina media", "Birra media", "0,4 l", "", "5,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["BIRRE", "81", "Birra artigianale 50 cl", "Birra art.", "Bottiglia", "", "7,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["VINI", "85", "Vino rosso della casa ½ l", "Rosso ½", "", "", "8,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["VINI", "86", "Calice di prosecco", "Prosecco", "", "", "5,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["DIGESTIVI", "90", "Amaro", "Amaro", "", "", "4,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["DIGESTIVI", "91", "Limoncello", "Limoncello", "", "", "3,50", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["DIGESTIVI", "92", "Caffè espresso", "Caffè", "", "", "1,50", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["DOLCE", "66", "Tiramisù della casa", "Tiramisù", "Fatto in casa", "Uovo, Lattosio", "5,00", "", "SI", "SI", "NO", "SI", "SI", "5", "NO"], ["DOLCE", "67", "Panna cotta", "Panna cotta", "Ai frutti di bosco", "Lattosio", "4,50", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["DOLCE", "68", "Sorbetto al limone", "Sorbetto", "", "", "4,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["MENU_FISSO", "95", "Menu degustazione", "Menu degust.", "Antipasto, primo, secondo, dolce", "", "35,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["PIATTO_GIORNO", "99", "Zuppa del giorno", "Zuppa", "Chiedere al cameriere", "", "9,00", "", "SI", "SI", "NO", "SI", "NO", "", "NO"], ["COPERTO", "", "Coperto adulti", "", "", "", "2,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["COPERTO_BAMBINI", "", "Coperto bambini", "", "", "", "1,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"], ["SALA_BAMBINI", "", "Saletta bambini", "", "Animazione", "", "5,00", "", "SI", "NO", "NO", "SI", "NO", "", "NO"]]};
+
+function xml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+function tendina(rng, nome) {
+  return '  <DataValidation xmlns="urn:schemas-microsoft-com:office:excel">\n   <Range>' + rng + '</Range>\n   <Type>List</Type>\n   <Value>' + nome + '</Value>\n  </DataValidation>\n';
+}
+// Le tendine rimandano ai nomi del foglio "Elenchi": funzionano anche con Excel in italiano (elenchi separati da ;)
+function nomiTendine(n) {
+  return ' <Names>\n  <NamedRange ss:Name="Sezioni" ss:RefersTo="=Elenchi!R2C1:R' + (n + 1) + 'C1"/>\n'
+    + '  <NamedRange ss:Name="SiNo" ss:RefersTo="=Elenchi!R2C4:R3C4"/>\n </Names>\n';
+}
+function foglioElenchi() {
+  let x = ' <Worksheet ss:Name="Elenchi">\n  <Table>\n'
+    + '   <Column ss:Width="150"/><Column ss:Width="220"/><Column ss:Width="20"/><Column ss:Width="70"/>\n'
+    + '   <Row><Cell ss:StyleID="Intestazione"><Data ss:Type="String">SEZIONE (codice da scrivere)</Data></Cell>'
+    + '<Cell ss:StyleID="Intestazione"><Data ss:Type="String">Nome nell\'app</Data></Cell><Cell/>'
+    + '<Cell ss:StyleID="Intestazione"><Data ss:Type="String">SI / NO</Data></Cell></Row>\n';
+  DATI.SEZIONI.forEach((c, i) => {
+    x += '   <Row><Cell><Data ss:Type="String">' + c + '</Data></Cell><Cell><Data ss:Type="String">' + xml(DATI.NOMI[c]) + '</Data></Cell>';
+    if (i < 2) x += '<Cell/><Cell><Data ss:Type="String">' + (i === 0 ? 'SI' : 'NO') + '</Data></Cell>';
+    x += '</Row>\n';
+  });
+  return x + '  </Table>\n </Worksheet>\n';
+}
+function creaXls(righe) {
+  let x = '<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'
+    + '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"\n xmlns:o="urn:schemas-microsoft-com:office:office"\n'
+    + ' xmlns:x="urn:schemas-microsoft-com:office:excel"\n xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">\n'
+    + ' <Styles>\n  <Style ss:ID="Default" ss:Name="Normal"><NumberFormat ss:Format="@"/></Style>\n'
+    + '  <Style ss:ID="Intestazione"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1E3A8A" ss:Pattern="Solid"/><NumberFormat ss:Format="@"/></Style>\n'
+    + ' </Styles>\n' + nomiTendine(DATI.SEZIONI.length) + ' <Worksheet ss:Name="Menu">\n  <Table>\n';
+  DATI.COLONNE.forEach((c, i) => { x += '   <Column ss:Width="' + ([2, 4, 5].includes(i) ? 160 : 105) + '"/>\n'; });
+  x += '   <Row>\n';
+  DATI.COLONNE.forEach(c => { x += '    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">' + c + '</Data></Cell>\n'; });
+  x += '   </Row>\n';
+  righe.forEach(r => {
+    x += '   <Row>\n';
+    r.forEach(v => { x += v === '' ? '    <Cell/>\n' : '    <Cell><Data ss:Type="String">' + xml(v) + '</Data></Cell>\n'; });
+    x += '   </Row>\n';
+  });
+  x += '  </Table>\n  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">\n'
+    + '   <FreezePanes/><FrozenNoSplit/><SplitHorizontal>1</SplitHorizontal><TopRowBottomPane>1</TopRowBottomPane>\n'
+    + '  </WorksheetOptions>\n';
+  x += tendina('R2C1:R1000C1', 'Sezioni');
+  x += tendina('R2C9:R1000C13', 'SiNo');
+  x += tendina('R2C15:R1000C15', 'SiNo');
+  return x + ' </Worksheet>\n' + foglioElenchi() + '</Workbook>\n';
+}
+function creaCsv(righe) {
+  return '﻿' + DATI.COLONNE.join(';') + '\r\n' + righe.map(r => r.join(';') + '\r\n').join('');
+}
+function scarica(tipo, quale, nome) {
+  const righe = DATI[quale];
+  const testo = tipo === 'xls' ? creaXls(righe) : creaCsv(righe);
+  const blob = new Blob([testo], { type: tipo === 'xls' ? 'application/vnd.ms-excel' : 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+(function anteprima() {
+  const t = document.createElement('table');
+  const th = '<thead><tr>' + DATI.COLONNE.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>';
+  const tb = '<tbody>' + DATI.ESEMPIO.map(r => '<tr>' + r.map(v => '<td>' + xml(v) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+  t.innerHTML = th + tb;
+  document.getElementById('anteprima-tabella').appendChild(t);
+})();
+</script>
+</body>
+</html>

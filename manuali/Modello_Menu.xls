@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal"><NumberFormat ss:Format="@"/></Style>
+  <Style ss:ID="Intestazione"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1E3A8A" ss:Pattern="Solid"/><NumberFormat ss:Format="@"/></Style>
+ </Styles>
+ <Names>
+  <NamedRange ss:Name="Sezioni" ss:RefersTo="=Elenchi!R2C1:R27C1"/>
+  <NamedRange ss:Name="SiNo" ss:RefersTo="=Elenchi!R2C4:R3C4"/>
+ </Names>
+ <Worksheet ss:Name="Menu">
+  <Table>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Row>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">SEZIONE</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">NUMERO_MENU</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">NOME</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">ABBREVIAZIONE_STAMPA</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">DESCRIZIONE</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">INGREDIENTI_BASE</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">PREZZO</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">DETRAZIONE_MENO</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">USABILE_AGGIUNTA</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">INVIA_CUCINA</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">INVIA_GRIGLIA</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">DISPONIBILE</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">CONSIGLIATO</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">PRIORITA_CONSIGLIATO</Data></Cell>
+    <Cell ss:StyleID="Intestazione"><Data ss:Type="String">INVIA_PIZZA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">INGREDIENTE</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">Patatine fritte</Data></Cell>
+    <Cell><Data ss:Type="String">Patatine</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell><Data ss:Type="String">2,50</Data></Cell>
+    <Cell><Data ss:Type="String">1,50</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">INGREDIENTE</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">Mozzarella di bufala</Data></Cell>
+    <Cell><Data ss:Type="String">Bufala</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell><Data ss:Type="String">3,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ANTIPASTO</Data></Cell>
+    <Cell><Data ss:Type="String">1</Data></Cell>
+    <Cell><Data ss:Type="String">Antipasto della casa</Data></Cell>
+    <Cell><Data ss:Type="String">Ant. casa</Data></Cell>
+    <Cell><Data ss:Type="String">Tagliere misto</Data></Cell>
+    <Cell><Data ss:Type="String">Salumi, Formaggi</Data></Cell>
+    <Cell><Data ss:Type="String">12,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">1</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">PRIMO</Data></Cell>
+    <Cell><Data ss:Type="String">10</Data></Cell>
+    <Cell><Data ss:Type="String">Spaghetti alla carbonara</Data></Cell>
+    <Cell><Data ss:Type="String">Carbonara</Data></Cell>
+    <Cell><Data ss:Type="String">Ricetta classica</Data></Cell>
+    <Cell><Data ss:Type="String">Guanciale, Pecorino, Uovo</Data></Cell>
+    <Cell><Data ss:Type="String">11,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">PIZZA</Data></Cell>
+    <Cell><Data ss:Type="String">20</Data></Cell>
+    <Cell><Data ss:Type="String">Margherita</Data></Cell>
+    <Cell><Data ss:Type="String">Margh.</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">Pomodoro, Mozzarella, Basilico</Data></Cell>
+    <Cell><Data ss:Type="String">7,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">SECONDO</Data></Cell>
+    <Cell><Data ss:Type="String">30</Data></Cell>
+    <Cell><Data ss:Type="String">Cotoletta alla milanese</Data></Cell>
+    <Cell><Data ss:Type="String">Cotoletta</Data></Cell>
+    <Cell><Data ss:Type="String">Panatura dorata</Data></Cell>
+    <Cell><Data ss:Type="String">Vitello</Data></Cell>
+    <Cell><Data ss:Type="String">14,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">SENZA_GLUTINE</Data></Cell>
+    <Cell><Data ss:Type="String">15</Data></Cell>
+    <Cell><Data ss:Type="String">Penne senza glutine al pomodoro</Data></Cell>
+    <Cell><Data ss:Type="String">Penne s.g.</Data></Cell>
+    <Cell><Data ss:Type="String">Pasta senza glutine</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">10,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">CARNI_SPECIALI</Data></Cell>
+    <Cell><Data ss:Type="String">40</Data></Cell>
+    <Cell><Data ss:Type="String">Fiorentina</Data></Cell>
+    <Cell><Data ss:Type="String">Fiorentina</Data></Cell>
+    <Cell><Data ss:Type="String">Prezzo all&apos;etto (100 g)</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">5,50</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">CONTORNO</Data></Cell>
+    <Cell><Data ss:Type="String">50</Data></Cell>
+    <Cell><Data ss:Type="String">Patate al forno</Data></Cell>
+    <Cell><Data ss:Type="String">Pat. forno</Data></Cell>
+    <Cell><Data ss:Type="String">Con rosmarino</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">4,50</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">DOLCE</Data></Cell>
+    <Cell><Data ss:Type="String">60</Data></Cell>
+    <Cell><Data ss:Type="String">Tiramisù della casa</Data></Cell>
+    <Cell><Data ss:Type="String">Tiramisù</Data></Cell>
+    <Cell><Data ss:Type="String">Fatto in casa</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">5,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">BEVANDA</Data></Cell>
+    <Cell><Data ss:Type="String">70</Data></Cell>
+    <Cell><Data ss:Type="String">Acqua naturale 75 cl</Data></Cell>
+    <Cell><Data ss:Type="String">Acqua nat.</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell><Data ss:Type="String">2,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">BIRRE</Data></Cell>
+    <Cell><Data ss:Type="String">80</Data></Cell>
+    <Cell><Data ss:Type="String">Birra alla spina media</Data></Cell>
+    <Cell><Data ss:Type="String">Birra media</Data></Cell>
+    <Cell><Data ss:Type="String">0,4 l</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">5,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">COPERTO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">Coperto adulti</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell/>
+    <Cell><Data ss:Type="String">2,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">COPERTO_BAMBINI</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">Coperto bambini</Data></Cell>
+    <Cell/>
+    <Cell/>
+    <Cell/>
+    <Cell><Data ss:Type="String">1,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">SALA_BAMBINI</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">Saletta bambini</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">Animazione</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">5,00</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell><Data ss:Type="String">SI</Data></Cell>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+    <Cell/>
+    <Cell><Data ss:Type="String">NO</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <FreezePanes/><FrozenNoSplit/><SplitHorizontal>1</SplitHorizontal><TopRowBottomPane>1</TopRowBottomPane>
+  </WorksheetOptions>
+  <DataValidation xmlns="urn:schemas-microsoft-com:office:excel">
+   <Range>R2C1:R1000C1</Range>
+   <Type>List</Type>
+   <Value>Sezioni</Value>
+  </DataValidation>
+  <DataValidation xmlns="urn:schemas-microsoft-com:office:excel">
+   <Range>R2C9:R1000C13</Range>
+   <Type>List</Type>
+   <Value>SiNo</Value>
+  </DataValidation>
+  <DataValidation xmlns="urn:schemas-microsoft-com:office:excel">
+   <Range>R2C15:R1000C15</Range>
+   <Type>List</Type>
+   <Value>SiNo</Value>
+  </DataValidation>
+ </Worksheet>
+ <Worksheet ss:Name="Elenchi">
+  <Table>
+   <Column ss:Width="150"/><Column ss:Width="220"/><Column ss:Width="20"/><Column ss:Width="70"/>
+   <Row><Cell ss:StyleID="Intestazione"><Data ss:Type="String">SEZIONE (codice da scrivere)</Data></Cell><Cell ss:StyleID="Intestazione"><Data ss:Type="String">Nome nell'app</Data></Cell><Cell/><Cell ss:StyleID="Intestazione"><Data ss:Type="String">SI / NO</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ANTIPASTO</Data></Cell><Cell><Data ss:Type="String">Antipasti</Data></Cell><Cell/><Cell><Data ss:Type="String">SI</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">STUZZICHINI</Data></Cell><Cell><Data ss:Type="String">Stuzzichini</Data></Cell><Cell/><Cell><Data ss:Type="String">NO</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">ANGOLO_GASTRONOMICO</Data></Cell><Cell><Data ss:Type="String">Angolo gastronomico</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">CRUDI</Data></Cell><Cell><Data ss:Type="String">Crudi</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">PRIMO</Data></Cell><Cell><Data ss:Type="String">Primi piatti</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">PIZZA</Data></Cell><Cell><Data ss:Type="String">Pizze</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">SECONDO</Data></Cell><Cell><Data ss:Type="String">Secondi piatti</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">CARNI_SPECIALI</Data></Cell><Cell><Data ss:Type="String">Carni a peso (prezzo all&apos;etto)</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">PANINI</Data></Cell><Cell><Data ss:Type="String">Panini</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">CONTORNO</Data></Cell><Cell><Data ss:Type="String">Contorni</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">PIATTI_VEGANI</Data></Cell><Cell><Data ss:Type="String">Piatti vegani</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">BABY</Data></Cell><Cell><Data ss:Type="String">Menu baby</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">SENZA_GLUTINE</Data></Cell><Cell><Data ss:Type="String">Senza glutine</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">SENZA_LATTOSIO</Data></Cell><Cell><Data ss:Type="String">Senza lattosio</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">INTOLLERANZE</Data></Cell><Cell><Data ss:Type="String">Intolleranze</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">BEVANDA</Data></Cell><Cell><Data ss:Type="String">Bibite</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">BIRRE</Data></Cell><Cell><Data ss:Type="String">Birre</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">VINI</Data></Cell><Cell><Data ss:Type="String">Vini</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">DIGESTIVI</Data></Cell><Cell><Data ss:Type="String">Digestivi</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">DOLCE</Data></Cell><Cell><Data ss:Type="String">Dolci</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">MENU_FISSO</Data></Cell><Cell><Data ss:Type="String">Menu fisso</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">PIATTO_GIORNO</Data></Cell><Cell><Data ss:Type="String">Piatto del giorno</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">INGREDIENTE</Data></Cell><Cell><Data ss:Type="String">Ingredienti (aggiunte e rimozioni)</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">COPERTO</Data></Cell><Cell><Data ss:Type="String">Coperto adulti</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">COPERTO_BAMBINI</Data></Cell><Cell><Data ss:Type="String">Coperto bambini</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">SALA_BAMBINI</Data></Cell><Cell><Data ss:Type="String">Saletta bambini</Data></Cell></Row>
+  </Table>
+ </Worksheet>
+</Workbook>

@@ -1,0 +1,16 @@
+﻿SEZIONE;NUMERO_MENU;NOME;ABBREVIAZIONE_STAMPA;DESCRIZIONE;INGREDIENTI_BASE;PREZZO;DETRAZIONE_MENO;USABILE_AGGIUNTA;INVIA_CUCINA;INVIA_GRIGLIA;DISPONIBILE;CONSIGLIATO;PRIORITA_CONSIGLIATO;INVIA_PIZZA
+INGREDIENTE;;Patatine fritte;Patatine;;;2,50;1,50;SI;SI;NO;SI;NO;;NO
+INGREDIENTE;;Mozzarella di bufala;Bufala;;;3,00;;SI;SI;NO;SI;NO;;SI
+ANTIPASTO;1;Antipasto della casa;Ant. casa;Tagliere misto;Salumi, Formaggi;12,00;;SI;SI;NO;SI;SI;1;NO
+PRIMO;10;Spaghetti alla carbonara;Carbonara;Ricetta classica;Guanciale, Pecorino, Uovo;11,00;;SI;SI;NO;SI;NO;;NO
+PIZZA;20;Margherita;Margh.;;Pomodoro, Mozzarella, Basilico;7,00;;SI;NO;NO;SI;NO;;SI
+SECONDO;30;Cotoletta alla milanese;Cotoletta;Panatura dorata;Vitello;14,00;;SI;SI;NO;SI;NO;;NO
+SENZA_GLUTINE;15;Penne senza glutine al pomodoro;Penne s.g.;Pasta senza glutine;;10,00;;SI;SI;NO;SI;NO;;NO
+CARNI_SPECIALI;40;Fiorentina;Fiorentina;Prezzo all'etto (100 g);;5,50;;SI;NO;SI;SI;NO;;NO
+CONTORNO;50;Patate al forno;Pat. forno;Con rosmarino;;4,50;;SI;SI;NO;SI;NO;;NO
+DOLCE;60;Tiramisù della casa;Tiramisù;Fatto in casa;;5,00;;SI;SI;NO;SI;NO;;NO
+BEVANDA;70;Acqua naturale 75 cl;Acqua nat.;;;2,00;;SI;NO;NO;SI;NO;;NO
+BIRRE;80;Birra alla spina media;Birra media;0,4 l;;5,00;;SI;NO;NO;SI;NO;;NO
+COPERTO;;Coperto adulti;;;;2,00;;SI;NO;NO;SI;NO;;NO
+COPERTO_BAMBINI;;Coperto bambini;;;;1,00;;SI;NO;NO;SI;NO;;NO
+SALA_BAMBINI;;Saletta bambini;;Animazione;;5,00;;SI;NO;NO;SI;NO;;NO
